@@ -6,7 +6,7 @@
     "profile": "node scripts/sync-profile.js",
     "profile:check": "node scripts/sync-profile.js --check",
     "catalog:check": "node scripts/check-catalog.js",
-    "test": "bash tests/run.sh",
+    "test": "node --test tests/catalog.test.js && bash tests/run.sh",
     "prebuild": "npm run profile",
     "build": "eleventy",
     "start": "npm run profile && eleventy --serve"

@@ -9,6 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
+const { catalogBatchProblems, installsOn } = require("./catalog-lib");
 
 const root = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
@@ -60,7 +61,18 @@ for (const { layer, tool } of entries) {
   if (!installs && !steps && !owned) problems.push(`${id} has no install, install_steps, or installer`);
   if (installs && !tool.cmd && !tool.detect) problems.push(`${id} is installable but has no cmd:/detect:`);
   if (tool.managed && !["catalog", "script"].includes(tool.managed)) problems.push(`${id} managed: must be catalog or script`);
-  if (tool.managed === "catalog" && !installs) problems.push(`${id} is managed: catalog but has no install command`);
+  if (tool.status === "removed") {
+    if (tool.managed !== "catalog") problems.push(`${id} is removed but must stay managed: catalog so leftover installer functions are not run`);
+    for (const os of ["macos", "linux", "windows"]) {
+      if (installsOn(tool, os)) problems.push(`${id} is removed but still installs on ${os}`);
+    }
+  } else if (tool.managed === "catalog" && !installs) problems.push(`${id} is managed: catalog but has no install command`);
+}
+
+problems.push(...catalogBatchProblems(catalog));
+
+if (sh.includes("@modelcontextprotocol/server-github")) {
+  problems.push("install.sh still launches the archived @modelcontextprotocol/server-github package");
 }
 
 const order = catalog.install_order || [];

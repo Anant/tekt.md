@@ -1,0 +1,5 @@
+# Planning docs are git-tracked and linked from ROADMAP.md.
+# They are not site pages. Eleventy's input is the repo root, so without
+# this ignore it would publish them next to the public docs.
+ROADMAP.md
+docs/
