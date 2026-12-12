@@ -30,6 +30,7 @@ if command -v pwsh >/dev/null 2>&1; then
     Write-Host 'powershell parse ok'
   "
   pwsh -NoProfile -File tests/tailscale-discovery.test.ps1
+  pwsh -NoProfile -File tests/tailscale-loader.test.ps1
 else
   echo "pwsh is not installed; PowerShell parse and Tailscale unit tests were not run" >&2
   exit 1

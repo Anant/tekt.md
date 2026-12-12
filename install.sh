@@ -786,14 +786,22 @@ vscode_user_data_dir_for() {
   fi
 }
 
+# Single-quote a path so the printed command survives spaces and quotes.
+vscode_shell_quote() {
+  local s="$1"
+  s="${s//\'/\'\\\'\'}"
+  printf "'%s'" "$s"
+}
+
 vscode_root_warning_lines() {
   local os="$1" euid="$2" spaces="${3:-}"
   vscode_needs_root_flags "$os" "$euid" || return 0
-  local dir
+  local dir quoted
   dir="$(vscode_user_data_dir_for "$os" "$euid" "$spaces")"
+  quoted="$(vscode_shell_quote "$dir")"
   printf '%s\n' \
     "VS Code will not start as a super user." \
-    "Start it with: code --no-sandbox --user-data-dir ${dir}" \
+    "Start it with: code --no-sandbox --user-data-dir ${quoted}" \
     "Use --no-sandbox and a --user-data-dir under /spaces/."
 }
 # vscode-root:end

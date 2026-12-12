@@ -2579,6 +2579,11 @@ function Tekt-Status {
 # copy is available, Install-Winget still uses the canonical id and does not log in.
 # $PSScriptRoot is only joined when it is set. An empty value is the Windows 10
 # failure mode owned by another change, and must not throw here.
+#
+# Callers must dot-source this function (. Import-TailscaleDiscovery). A normal
+# call would define Invoke-TailscaleInstall only in the loader's local scope, so
+# it would vanish on return even though the loader returned $true, and the WinGet
+# fallback would never run.
 function Import-TailscaleDiscovery {
     if ($PSScriptRoot) {
         $helper = Join-Path $PSScriptRoot "scripts\tailscale-discovery.ps1"
@@ -2635,7 +2640,7 @@ function Main {
     Install-RcloneView
     # Tekt.Edge
     Install-CatalogLayer "tekt.edge"
-    if (Import-TailscaleDiscovery) { Invoke-TailscaleInstall } else { Install-Winget "Tailscale" "Tailscale.Tailscale" "tailscale" }
+    if (. Import-TailscaleDiscovery) { Invoke-TailscaleInstall } else { Install-Winget "Tailscale" "Tailscale.Tailscale" "tailscale" }
     Install-Winget "ngrok"          "Ngrok.Ngrok"                "ngrok"
     # Tekt.Iris
     Install-CatalogLayer "tekt.iris"

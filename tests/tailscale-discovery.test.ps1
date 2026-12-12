@@ -30,8 +30,12 @@ Assert-Equal ((Get-TailscaleWingetInstallArgs) -join ' ') 'install --id Tailscal
 Assert-Equal ((Get-TailscaleWingetShowArgs) -join ' ') 'show --id Tailscale.Tailscale --exact --source winget' 'show args'
 
 $msiArgs = @(Get-TailscaleMsiArgumentList -MsiPath 'C:\Temp\tailscale-setup-1.106.5-amd64.msi')
-Assert-Equal ($msiArgs -join '|') '/i|C:\Temp\tailscale-setup-1.106.5-amd64.msi|/qn|/norestart|TS_NOLAUNCH=1' 'msi args'
+Assert-Equal ($msiArgs -join '|') '/i|"C:\Temp\tailscale-setup-1.106.5-amd64.msi"|/qn|/norestart|TS_NOLAUNCH=1' 'msi args'
 Assert-True (($msiArgs -join ' ') -notmatch 'AUTHKEY|auth-key|authkey') 'msi args carry no auth key'
+$spacedMsi = 'C:\Users\Alex Smith\AppData\Local\Temp\tailscale-setup-1.106.5-amd64.msi'
+$spacedArgs = @(Get-TailscaleMsiArgumentList -MsiPath $spacedMsi)
+$spacedLine = $spacedArgs -join ' '
+Assert-Equal $spacedLine "/i `"$spacedMsi`" /qn /norestart TS_NOLAUNCH=1" 'msi path with spaces stays one argument'
 
 Assert-Equal (Get-TailscaleCpuArch -Architecture 'AMD64') 'amd64' 'amd64 arch'
 Assert-Equal (Get-TailscaleCpuArch -Architecture 'ARM64') 'arm64' 'arm64 arch'
@@ -106,6 +110,16 @@ Assert-Decision $fatal 'Failed' $false $false 'nonzero installer code is failed,
 
 $down = Get-TailscaleDownloadFailureDecision -Detail 'offline'
 Assert-Decision $down 'SourceFailure' $false $false 'msi download failure does not loop or log in'
+
+function winget {
+    Write-Output 'No package found matching input criteria'
+    $global:LASTEXITCODE = 14
+}
+$captured = @(Invoke-TailscaleWingetOnce)
+Assert-Equal $captured.Count 1 'winget stdout is not returned with the exit code'
+Assert-Equal "$($captured[0])" '14' 'only the integer exit code is returned'
+$decision = Resolve-TailscaleOutcome -Phase winget -ExitCode $captured[0] -CommandVisible $false -Attempt 1 -MaxAttempts 2
+Assert-Equal $decision.Status 'Failed' 'stdout-stripped code still classifies'
 
 $text = Get-Content -Raw -LiteralPath $helper
 Assert-True ($text -notmatch 'tailscale up') 'helper never runs tailscale up'

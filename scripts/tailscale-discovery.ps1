@@ -139,9 +139,13 @@ function Get-TailscaleMsiArgumentList {
     param([string]$MsiPath)
     # Documented silent install. TS_NOLAUNCH skips the GUI login prompt.
     # No auth key property is set.
+    # Start-Process joins an argument array with spaces and does not quote
+    # elements, so a TEMP path like "C:\Users\Alex Smith\..." must already
+    # contain the quotes Windows Installer expects after /i.
+    $quoted = '"' + ($MsiPath -replace '"', '') + '"'
     return @(
         '/i',
-        $MsiPath,
+        $quoted,
         '/qn',
         '/norestart',
         'TS_NOLAUNCH=1'
@@ -229,13 +233,22 @@ function Resolve-TailscaleOutcome {
     return New-TailscaleDecision -Status $status -Retry $retry -UseMsiFallback $msi -Message $message
 }
 
-function Invoke-TailscaleWingetOnce {
-    # $LASTEXITCODE is captured before any other native command can replace it.
-    $argList = @(Get-TailscaleWingetInstallArgs)
-    & winget @argList
+function Invoke-NativeCaptureExit {
+    param([Parameter(Mandatory = $true)][scriptblock]$Command)
+    # A PowerShell function returns every success-stream object, not only the
+    # value after return. Winget progress and errors on stdout would otherwise
+    # ride along with the exit code and break -ExitCode's int parameter.
+    & $Command | Out-Host
     $code = $LASTEXITCODE
     if ($null -eq $code) { $code = 0 }
     return [int]$code
+}
+
+function Invoke-TailscaleWingetOnce {
+    # $LASTEXITCODE is captured before any other native command can replace it.
+    $argList = @(Get-TailscaleWingetInstallArgs)
+    $command = { & winget @argList }.GetNewClosure()
+    return Invoke-NativeCaptureExit $command
 }
 
 function Invoke-TailscaleMsiFallback {
