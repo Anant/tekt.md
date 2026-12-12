@@ -121,7 +121,9 @@ function Convert-CatalogScalar($raw) {
     # Strip that comment before unquoting, or the quote marks stay in the value
     # and the Windows installer asks for setup_rclone_view-"1.5.32".exe.
     $v = ([string]$raw).Trim()
-    if ($v -match '^"(.*)"\s*(#.*)?$') { return $Matches[1].Replace('\"', '"').Replace('\\', '\') }
+    # Stop at the first unescaped quote. A greedy match would treat a quote in
+    # the comment (`# use "stable" #123`) as the end of the value.
+    if ($v -match '^"((?:[^"\\]|\\.)*)"\s*(#.*)?$') { return $Matches[1].Replace('\"', '"').Replace('\\', '\') }
     $v = ($v -replace '\s+#.*$', '').Trim()
     return $v
 }
@@ -181,29 +183,41 @@ function Get-LocalTektCatalogFile {
     if ($null -eq $ScriptRoot) { $ScriptRoot = "" }
     if ($env:TEKT_CATALOG) {
         $fromEnv = [string]$env:TEKT_CATALOG
-        if ($fromEnv -and (Test-Path -LiteralPath $fromEnv -PathType Leaf)) { return $fromEnv }
+        # FullName follows the shell location. Test-Path would accept .\pins.yaml
+        # after Set-Location, but [IO.File] would then read it from the process
+        # working directory, which Set-Location does not change.
+        if ($fromEnv -and (Test-Path -LiteralPath $fromEnv -PathType Leaf)) {
+            return (Get-Item -LiteralPath $fromEnv).FullName
+        }
     }
     if ($ScriptRoot) {
         $here = Join-Path $ScriptRoot "tekt.catalog.yaml"
-        if (Test-Path -LiteralPath $here -PathType Leaf) { return $here }
+        if (Test-Path -LiteralPath $here -PathType Leaf) { return (Get-Item -LiteralPath $here).FullName }
     }
     return $null
 }
 
 function Get-PublishedTektCatalog {
     # Absolute URL fallback for the one-liner, which has nowhere else to look.
-    $tmp = Join-Path ([IO.Path]::GetTempPath()) "tekt.catalog.$PID.yaml"
-    if (Test-Path -LiteralPath $tmp -PathType Leaf) {
-        if ((Get-Item -LiteralPath $tmp).Length -gt 0) { return $tmp }
+    # $TektPublishedCatalog is cleared at the start of every run, so pin loading
+    # and later catalog reads share one download without keeping a previous
+    # run's file (the temp path is per process, and irm | iex reuses the process).
+    if ($script:TektPublishedCatalog -and (Test-Path -LiteralPath $script:TektPublishedCatalog -PathType Leaf)) {
+        if ((Get-Item -LiteralPath $script:TektPublishedCatalog).Length -gt 0) {
+            return $script:TektPublishedCatalog
+        }
     }
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) "tekt.catalog.$PID.yaml"
     try {
         Invoke-WebRequest -Uri $TektCatalogUrl -OutFile $tmp -UseBasicParsing -ErrorAction Stop
         if ((Test-Path -LiteralPath $tmp -PathType Leaf) -and ((Get-Item -LiteralPath $tmp).Length -gt 0)) {
-            return $tmp
+            $script:TektPublishedCatalog = (Get-Item -LiteralPath $tmp).FullName
+            return $script:TektPublishedCatalog
         }
     } catch {
         if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
     }
+    $script:TektPublishedCatalog = $null
     return $null
 }
 
@@ -238,6 +252,7 @@ $N8nImage    = "docker.n8n.io/n8nio/n8n:latest"
 $RcloneViewWinVersion = "1.5.32"   # winget's Bdrive.RcloneView is stale, so Tekt pins the official installer
 $RcloneViewSetupTimeoutSec = 900   # bound on the explicit GUI installer; the unattended path does not run it
 $catalogPath = $null
+$TektPublishedCatalog = $null   # this run has not downloaded the published catalog yet
 $pinRoot = ""
 if ($PSScriptRoot) { $pinRoot = [string]$PSScriptRoot }
 [void](Import-TektCatalogPins -ScriptRoot $pinRoot)

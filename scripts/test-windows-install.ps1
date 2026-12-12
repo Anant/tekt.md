@@ -77,6 +77,7 @@ function Set-StartProcessStub([scriptblock]$body) {
 }
 
 function Clear-PublishedCatalog {
+    $script:TektPublishedCatalog = $null
     $tmp = Join-Path ([IO.Path]::GetTempPath()) "tekt.catalog.$PID.yaml"
     if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force }
 }
@@ -182,11 +183,12 @@ Check "quoted pins keep the value and drop the trailing comment" {
     $dir = Join-Path ([IO.Path]::GetTempPath()) "tekt-pins-$PID"
     New-Item -ItemType Directory -Force -Path $dir | Out-Null
     $file = Join-Path $dir "tekt.catalog.yaml"
-    [IO.File]::WriteAllText($file, "pins:`n  RCLONEVIEW_WINDOWS_VERSION: `"9.9.9`"   # setup exe`n  MCPHUB_IMAGE: `"example/mcphub:test`"`n")
+    [IO.File]::WriteAllText($file, "pins:`n  RCLONEVIEW_WINDOWS_VERSION: `"9.9.9`"   # setup exe`n  MCPHUB_IMAGE: `"example/mcphub:test`" # use `"stable`" #123`n  N8N_IMAGE: `"say \`"hi\`"`"`n")
     try {
         $pins = Get-CatalogPins $file
         Assert-Eq $pins["RCLONEVIEW_WINDOWS_VERSION"] "9.9.9" "commented pin"
-        Assert-Eq $pins["MCPHUB_IMAGE"] "example/mcphub:test" "quoted pin"
+        Assert-Eq $pins["MCPHUB_IMAGE"] "example/mcphub:test" "quote inside the comment"
+        Assert-Eq $pins["N8N_IMAGE"] "say `"hi`"" "escaped quote"
         $live = Get-CatalogPins (Join-Path $root "tekt.catalog.yaml")
         Assert-Eq $live["RCLONEVIEW_WINDOWS_VERSION"] "1.5.32" "repo windows pin"
         Assert-Eq $live["MCPHUB_IMAGE"] "samanhappy/mcphub:latest" "repo mcphub pin"
@@ -200,9 +202,39 @@ Check "catalog beside the script root is used" {
     Remove-Item Env:TEKT_CATALOG -ErrorAction SilentlyContinue
     try {
         $got = Get-LocalTektCatalogFile -ScriptRoot $root
-        Assert-Eq $got (Join-Path $root "tekt.catalog.yaml") "catalog next to the script"
+        $expected = (Get-Item -LiteralPath (Join-Path $root "tekt.catalog.yaml")).FullName
+        Assert-Eq $got $expected "catalog next to the script"
     } finally {
         if ($saved) { $env:TEKT_CATALOG = $saved }
+    }
+}
+
+Check "relative TEKT_CATALOG is read from the shell location" {
+    $savedEnv = $env:TEKT_CATALOG
+    $savedLoc = (Get-Location).Path
+    $proc = [Environment]::CurrentDirectory
+    $dir = Join-Path ([IO.Path]::GetTempPath()) "tekt-rel-$PID"
+    New-Item -ItemType Directory -Force -Path $dir | Out-Null
+    $file = Join-Path $dir "pins.yaml"
+    [IO.File]::WriteAllText($file, "pins:`n  RCLONEVIEW_WINDOWS_VERSION: `"8.8.8`"`n  MCPHUB_IMAGE: `"example/from-shell:test`"`n")
+    $decoy = Join-Path $proc "pins.yaml"
+    $decoyExisted = Test-Path -LiteralPath $decoy
+    if (-not $decoyExisted) {
+        [IO.File]::WriteAllText($decoy, "pins:`n  RCLONEVIEW_WINDOWS_VERSION: `"0.0.1`"`n  MCPHUB_IMAGE: `"example/from-process:wrong`"`n")
+    }
+    try {
+        Set-Location -LiteralPath $dir
+        $env:TEKT_CATALOG = ".\pins.yaml"
+        $got = Get-LocalTektCatalogFile -ScriptRoot ""
+        Assert-True ([IO.Path]::IsPathRooted($got)) "catalog path is absolute"
+        $pins = Get-CatalogPins $got
+        Assert-Eq $pins["RCLONEVIEW_WINDOWS_VERSION"] "8.8.8" "shell location, not the process directory"
+        Assert-Eq $pins["MCPHUB_IMAGE"] "example/from-shell:test" "image pin"
+    } finally {
+        Set-Location -LiteralPath $savedLoc
+        if (-not $decoyExisted -and (Test-Path -LiteralPath $decoy)) { Remove-Item -LiteralPath $decoy -Force }
+        Remove-Item -LiteralPath $dir -Force -Recurse -ErrorAction SilentlyContinue
+        if ($savedEnv) { $env:TEKT_CATALOG = $savedEnv } else { Remove-Item Env:TEKT_CATALOG -ErrorAction SilentlyContinue }
     }
 }
 
@@ -273,6 +305,38 @@ Check "one-liner loads pins from the published catalog URL" {
     } finally {
         $script:RcloneViewWinVersion = $savedVersion
         $script:McpHubImage = $savedImage
+        if ($saved) { $env:TEKT_CATALOG = $saved } else { Remove-Item Env:TEKT_CATALOG -ErrorAction SilentlyContinue }
+    }
+}
+
+Check "one invocation shares the published catalog and the next fetches again" {
+    $savedVersion = $RcloneViewWinVersion
+    $saved = $env:TEKT_CATALOG
+    Remove-Item Env:TEKT_CATALOG -ErrorAction SilentlyContinue
+    Clear-PublishedCatalog
+    $script:Downloads = 0
+    $script:CatalogBody = "pins:`n  RCLONEVIEW_WINDOWS_VERSION: `"1.0.0`"`n"
+    Set-WebRequestStub {
+        param($Uri, $OutFile)
+        $script:Downloads++
+        [IO.File]::WriteAllText($OutFile, $script:CatalogBody)
+    }
+    try {
+        $first = Get-PublishedTektCatalog
+        Assert-True (Test-TektCatalogPresent $first) "first download"
+        $second = Get-PublishedTektCatalog
+        Assert-Eq $second $first "same path within the run"
+        Assert-True (Import-TektCatalogPins -ScriptRoot "") "pins use the fetch"
+        Assert-Eq $script:Downloads 1 "pin load does not download again"
+        Assert-Eq $RcloneViewWinVersion "1.0.0" "first pin"
+        $script:TektPublishedCatalog = $null
+        $script:CatalogBody = "pins:`n  RCLONEVIEW_WINDOWS_VERSION: `"2.0.0`"`n"
+        Assert-True (Import-TektCatalogPins -ScriptRoot "") "next invocation"
+        Assert-Eq $script:Downloads 2 "next invocation downloads"
+        Assert-Eq $RcloneViewWinVersion "2.0.0" "updated pin"
+    } finally {
+        $script:RcloneViewWinVersion = $savedVersion
+        $script:TektPublishedCatalog = $null
         if ($saved) { $env:TEKT_CATALOG = $saved } else { Remove-Item Env:TEKT_CATALOG -ErrorAction SilentlyContinue }
     }
 }
