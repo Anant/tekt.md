@@ -186,6 +186,7 @@ RcloneView is **freemium** software from Bdrive Inc. The core features are free,
 ## How it works
 
 - Tekt uses [rclone](https://rclone.org) `bisync` for two-way sync. The first sync merges both sides without deleting anything.
+- It needs rclone **1.64 or newer**. Distro packages (Ubuntu 22.04 and 24.04, Debian 12 and 13) ship older ones, so on Linux install rclone from rclone.org (`curl https://rclone.org/install.sh | sudo bash`). Tekt does this for you when it finds an older rclone.
 - If the same file changed in two places, the **newest version wins** and the other is kept next to it with a `.conflict` number, so nothing is lost.
 - System clutter stays out of the shared folder: `.DS_Store`, `Thumbs.db`, Office lock files (`~$…`) and `*.tmp`.
 - Each Space keeps a small `.tekt-space` file with its settings. It stays on your computer and is never uploaded.
