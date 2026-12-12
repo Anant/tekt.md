@@ -719,9 +719,31 @@ install_rclone() {
   fi
   require_sudo
   $SUDO -v
-  curl https://rclone.org/install.sh | $SUDO bash
+  curl https://rclone.org/install.sh | $SUDO bash || true   # exits 3 when the newest rclone is already installed; the check below decides
 
-  success "rclone $(rclone version | head -1 | awk '{print $2}') installed"
+  # The upstream installer writes /usr/bin/rclone on Linux (/usr/local/bin on macOS).
+  # An older copy earlier on PATH - ~/.local/bin is put first by ensure_local_bin -
+  # would still be the one Spaces run, so check the copy that is actually executed.
+  hash -r 2>/dev/null || true
+  local active="" newer="" cand=""
+  active="$(command -v rclone 2>/dev/null || true)"
+  if [ -z "$active" ]; then
+    error "rclone was not found on PATH after the install. Open a new terminal, or add the folder that holds rclone to PATH."
+    return 1
+  fi
+  if ! rclone_version_ok; then
+    for cand in /usr/bin/rclone /usr/local/bin/rclone; do
+      if [ -x "$cand" ] && [ "$cand" != "$active" ]; then newer="$cand"; break; fi
+    done
+    error "rclone is still too old for Spaces: $active is $(rclone version 2>/dev/null | head -1) (needs ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR}+)."
+    if [ -n "$newer" ]; then
+      log "The newer copy is $newer ($("$newer" version 2>/dev/null | head -1)), but $active comes first on PATH."
+    fi
+    log "Fix it by removing or replacing the old copy:  rm $active"
+    if [ -n "$newer" ]; then log "or put its folder first on PATH:  export PATH=\"$(dirname "$newer"):\$PATH\""; fi
+    return 1
+  fi
+  success "rclone $(rclone version | head -1 | awk '{print $2}') installed ($active)"
 }
 
 # =============================================================================
@@ -1869,7 +1891,7 @@ space_add() {
   if ! command_exists rclone || ! rclone_version_ok; then
     install_rclone || true
     if ! command_exists rclone; then error "Spaces need rclone — install it from https://rclone.org/install/ and try again."; return 1; fi
-    if ! rclone_version_ok; then error "Spaces need rclone ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR} or newer (this is $(rclone version | head -1)). Upgrade with:  curl https://rclone.org/install.sh | sudo bash"; return 1; fi
+    if ! rclone_version_ok; then error "Spaces need rclone ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR} or newer (this is $(rclone version | head -1)). Run:  bash install.sh   (it upgrades rclone, and says so if an older copy comes first on PATH)"; return 1; fi
   fi
 
   local dir="$TEKT_SPACES/$name"
@@ -1985,7 +2007,7 @@ space_add() {
 space_sync() {
   local only="${1:-}" dir name remote folder rc=0 any=0
   if ! command_exists rclone; then error "rclone isn't installed. Run the Tekt installer first."; return 1; fi
-  if ! rclone_version_ok; then error "Spaces need rclone ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR} or newer (this is $(rclone version | head -1)). Upgrade with:  curl https://rclone.org/install.sh | sudo bash"; return 1; fi
+  if ! rclone_version_ok; then error "Spaces need rclone ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR} or newer (this is $(rclone version | head -1)). Run:  bash install.sh   (it upgrades rclone, and says so if an older copy comes first on PATH)"; return 1; fi
   space_flags
   for dir in "$TEKT_SPACES"/*/; do
     dir="${dir%/}"
