@@ -8,6 +8,10 @@ permalink: /changelog/index.html
 
 # Changelog
 
+## Unreleased
+
+- **Linux: Spaces check the rclone version (#93).** `bisync --create-empty-src-dirs` needs rclone 1.64+, but Ubuntu and Debian packages ship 1.53-1.60, so every sync failed with "unknown flag". `install.sh` now upgrades an older rclone from rclone.org (or says how), instead of treating any installed rclone as good enough. Listing remotes also falls back to bare names where `--long` is missing.
+
 ## v0.14.0 — Raise messaging + catalog 2026.10
 
 Site and catalog refresh for the raise narrative (#103–#107).
