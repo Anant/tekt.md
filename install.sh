@@ -692,19 +692,58 @@ install_nvm_node() {
 # =============================================================================
 # 7. rclone
 # =============================================================================
+# Spaces use "rclone bisync --create-empty-src-dirs", which first appears in rclone 1.64.
+# Distro packages are older (Ubuntu 22.04: 1.53, Ubuntu 24.04 / Debian 12-13: 1.60), so
+# "rclone is installed" is not enough on Linux - check the version too (#93).
+RCLONE_MIN_MAJOR=1
+RCLONE_MIN_MINOR=64
+
+rclone_version_ok() {   # true when rclone is new enough for Spaces; also true when the version can't be read
+  command_exists rclone || return 1
+  local major="" minor=""
+  read -r major minor <<<"$(rclone version 2>/dev/null | sed -n '1s/^rclone v\{0,1\}\([0-9]\{1,\}\)\.\([0-9]\{1,\}\).*/\1 \2/p')" || true
+  [ -n "$major" ] || return 0
+  [ "$major" -gt "$RCLONE_MIN_MAJOR" ] || { [ "$major" -eq "$RCLONE_MIN_MAJOR" ] && [ "${minor:-0}" -ge "$RCLONE_MIN_MINOR" ]; }
+}
+
 install_rclone() {
   section "rclone"
   if command_exists rclone; then
-    success "rclone already installed — $(rclone version | head -1)"
-    return
+    if rclone_version_ok; then
+      success "rclone already installed — $(rclone version | head -1)"
+      return
+    fi
+    warn "$(rclone version | head -1) is too old for Spaces (needs ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR}+). Upgrading from rclone.org..."
+  else
+    log "Installing rclone from rclone.org..."
   fi
-
-  log "Installing rclone from rclone.org..."
   require_sudo
   $SUDO -v
-  curl https://rclone.org/install.sh | $SUDO bash
+  curl https://rclone.org/install.sh | $SUDO bash || true   # exits 3 when the newest rclone is already installed; the check below decides
 
-  success "rclone $(rclone version | head -1 | awk '{print $2}') installed"
+  # The upstream installer writes /usr/bin/rclone on Linux (/usr/local/bin on macOS).
+  # An older copy earlier on PATH - ~/.local/bin is put first by ensure_local_bin -
+  # would still be the one Spaces run, so check the copy that is actually executed.
+  hash -r 2>/dev/null || true
+  local active="" newer="" cand=""
+  active="$(command -v rclone 2>/dev/null || true)"
+  if [ -z "$active" ]; then
+    error "rclone was not found on PATH after the install. Open a new terminal, or add the folder that holds rclone to PATH."
+    return 1
+  fi
+  if ! rclone_version_ok; then
+    for cand in /usr/bin/rclone /usr/local/bin/rclone; do
+      if [ -x "$cand" ] && [ "$cand" != "$active" ]; then newer="$cand"; break; fi
+    done
+    error "rclone is still too old for Spaces: $active is $(rclone version 2>/dev/null | head -1) (needs ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR}+)."
+    if [ -n "$newer" ]; then
+      log "The newer copy is $newer ($("$newer" version 2>/dev/null | head -1)), but $active comes first on PATH."
+    fi
+    log "Fix it by removing or replacing the old copy:  rm $active"
+    if [ -n "$newer" ]; then log "or put its folder first on PATH:  export PATH=\"$(dirname "$newer"):\$PATH\""; fi
+    return 1
+  fi
+  success "rclone $(rclone version | head -1 | awk '{print $2}') installed ($active)"
 }
 
 # =============================================================================
@@ -1747,9 +1786,13 @@ tekt_share() {
 # rclone bisync. Every Space has the same layout: docs/ knowledge/ skills/.
 # Metadata lives in <space>/.tekt-space (key=value); install.ps1 reads the same.
 # =============================================================================
+rclone_remotes_long() {  # "name:  type" per remote; falls back to bare names where --long is missing
+  rclone listremotes --long 2>/dev/null || rclone listremotes 2>/dev/null || true
+}
+
 rclone_remote_type() {   # the rclone type of a remote, or nothing when there's no such remote
   command_exists rclone || return 0
-  rclone listremotes --long 2>/dev/null | sed -n "s/^$1:[[:space:]]\{1,\}\(.*[^[:space:]]\)[[:space:]]*$/\1/p" | head -1
+  rclone_remotes_long | sed -n "s/^$1:[[:space:]]\{1,\}\(.*[^[:space:]]\)[[:space:]]*$/\1/p" | head -1
 }
 
 rclone_has_remote() {    # a remote rclone already knows about, whoever made it
@@ -1881,7 +1924,7 @@ space_add() {
     echo "    7) S3 (advanced)  8) An rclone remote you already have"
     # storage already connected in rclone is usually the right answer, so show it
     local _mine _rname
-    _mine="$(rclone listremotes --long 2>/dev/null)"
+    _mine="$(rclone_remotes_long)"
     if [ -n "$_mine" ]; then
       echo ""
       echo "  Your rclone remotes:"
@@ -1922,9 +1965,10 @@ space_add() {
     fi
   fi
 
-  if ! command_exists rclone; then
+  if ! command_exists rclone || ! rclone_version_ok; then
     install_rclone || true
     if ! command_exists rclone; then error "Spaces need rclone — install it from https://rclone.org/install/ and try again."; return 1; fi
+    if ! rclone_version_ok; then error "Spaces need rclone ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR} or newer (this is $(rclone version | head -1)). Run:  bash install.sh   (it upgrades rclone, and says so if an older copy comes first on PATH)"; return 1; fi
   fi
 
   local dir="$TEKT_SPACES/$name"
@@ -2040,6 +2084,7 @@ space_add() {
 space_sync() {
   local only="${1:-}" dir name remote folder rc=0 any=0
   if ! command_exists rclone; then error "rclone isn't installed. Run the Tekt installer first."; return 1; fi
+  if ! rclone_version_ok; then error "Spaces need rclone ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR} or newer (this is $(rclone version | head -1)). Run:  bash install.sh   (it upgrades rclone, and says so if an older copy comes first on PATH)"; return 1; fi
   space_flags
   for dir in "$TEKT_SPACES"/*/; do
     dir="${dir%/}"
@@ -2090,7 +2135,7 @@ space_remotes() {
     if [ -n "$used" ]; then printf '  [ok]  %-24s %-10s Space "%s"\n' "$rname" "$rtype" "$used"
     else                printf '  [ ?]  %-24s %-10s not a Space yet\n' "$rname" "$rtype"; fi
   done <<EOF
-$(rclone listremotes --long 2>/dev/null)
+$(rclone_remotes_long)
 EOF
   if [ "$any" = 0 ]; then log "No rclone remotes yet. Add a Space and Tekt will make one:  tekt space add team drive"; return; fi
   echo ""

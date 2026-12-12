@@ -45,6 +45,10 @@
 #         tekt tool remove <server>                    # take Tekt's entry out of every app
 #
 # One-liner: irm https://tekt.md/install.ps1 | iex
+# That one-liner has no script file, so $PSScriptRoot is empty. Version pins
+# come from tekt.catalog.yaml beside this script, from $env:TEKT_CATALOG, or
+# from https://tekt.md/tekt.catalog.yaml. RcloneView's windowed installer is
+# not part of this unattended run; install it later with: tekt space gui
 # Tip: for the full Linux-parity experience, install WSL2 (wsl --install)
 #      and run `bash install.sh` inside it.
 # =============================================================================
@@ -113,8 +117,13 @@ $MidDot        = [string][char]0x00B7
 #                       catalog. Flat 8-space scalars only, so nested maps and
 #                       folded blocks under an entry are ignored.
 function Convert-CatalogScalar($raw) {
+    # Quoted pins often carry a trailing YAML comment (`"1.5.32"  # why`).
+    # Strip that comment before unquoting, or the quote marks stay in the value
+    # and the Windows installer asks for setup_rclone_view-"1.5.32".exe.
     $v = ([string]$raw).Trim()
-    if ($v -match '^"(.*)"$') { return $Matches[1].Replace('\"', '"').Replace('\\', '\') }
+    # Stop at the first unescaped quote. A greedy match would treat a quote in
+    # the comment (`# use "stable" #123`) as the end of the value.
+    if ($v -match '^"((?:[^"\\]|\\.)*)"\s*(#.*)?$') { return $Matches[1].Replace('\"', '"').Replace('\\', '\') }
     $v = ($v -replace '\s+#.*$', '').Trim()
     return $v
 }
@@ -162,18 +171,91 @@ function Get-CatalogInstallEntries($file) {
     return $tools
 }
 
+# -- Catalog location -----------------------------------------------------------
+# $PSScriptRoot is empty when this file is executed via `irm | iex` (there is
+# no script file). Join-Path and Test-Path both reject that empty path and used
+# to abort the one-liner before any install ran. Callers pass the root in, and
+# only join when it is non-empty.
+$TektCatalogUrl = "https://tekt.md/tekt.catalog.yaml"
+
+function Get-LocalTektCatalogFile {
+    param([string]$ScriptRoot = "")
+    if ($null -eq $ScriptRoot) { $ScriptRoot = "" }
+    if ($env:TEKT_CATALOG) {
+        $fromEnv = [string]$env:TEKT_CATALOG
+        # FullName follows the shell location. Test-Path would accept .\pins.yaml
+        # after Set-Location, but [IO.File] would then read it from the process
+        # working directory, which Set-Location does not change.
+        if ($fromEnv -and (Test-Path -LiteralPath $fromEnv -PathType Leaf)) {
+            return (Get-Item -LiteralPath $fromEnv).FullName
+        }
+    }
+    if ($ScriptRoot) {
+        $here = Join-Path $ScriptRoot "tekt.catalog.yaml"
+        if (Test-Path -LiteralPath $here -PathType Leaf) { return (Get-Item -LiteralPath $here).FullName }
+    }
+    return $null
+}
+
+function Get-PublishedTektCatalog {
+    # Absolute URL fallback for the one-liner, which has nowhere else to look.
+    # $TektPublishedCatalog is cleared at the start of every run, so pin loading
+    # and later catalog reads share one download without keeping a previous
+    # run's file (the temp path is per process, and irm | iex reuses the process).
+    if ($script:TektPublishedCatalog -and (Test-Path -LiteralPath $script:TektPublishedCatalog -PathType Leaf)) {
+        if ((Get-Item -LiteralPath $script:TektPublishedCatalog).Length -gt 0) {
+            return $script:TektPublishedCatalog
+        }
+    }
+    $tmp = Join-Path ([IO.Path]::GetTempPath()) "tekt.catalog.$PID.yaml"
+    try {
+        Invoke-WebRequest -Uri $TektCatalogUrl -OutFile $tmp -UseBasicParsing -ErrorAction Stop
+        if ((Test-Path -LiteralPath $tmp -PathType Leaf) -and ((Get-Item -LiteralPath $tmp).Length -gt 0)) {
+            $script:TektPublishedCatalog = (Get-Item -LiteralPath $tmp).FullName
+            return $script:TektPublishedCatalog
+        }
+    } catch {
+        if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+    }
+    $script:TektPublishedCatalog = $null
+    return $null
+}
+
+function Test-TektCatalogPresent($Path) {
+    # Test-Path rejects $null, which is what $catalogPath is when no catalog was found.
+    if (-not $Path) { return $false }
+    return [bool](Test-Path -LiteralPath $Path -PathType Leaf)
+}
+
+function Import-TektCatalogPins {
+    param([string]$ScriptRoot = "")
+    if ($null -eq $ScriptRoot) { $ScriptRoot = "" }
+    $script:catalogPath = Get-LocalTektCatalogFile -ScriptRoot $ScriptRoot
+    # A file-based run (tekt.ps1 copied to ~/.local/bin) keeps the built-in pins
+    # when the catalog is not beside it, so `tekt status` stays offline.
+    # The one-liner has an empty root, so it fetches the published catalog.
+    if (-not $script:catalogPath -and -not $ScriptRoot) {
+        $script:catalogPath = Get-PublishedTektCatalog
+    }
+    if (-not $script:catalogPath) { return $false }
+    $pins = Get-CatalogPins $script:catalogPath
+    if ($pins["MCPHUB_IMAGE"])              { $script:McpHubImage          = $pins["MCPHUB_IMAGE"] }
+    if ($pins["N8N_IMAGE"])                 { $script:N8nImage             = $pins["N8N_IMAGE"] }
+    if ($pins["RCLONEVIEW_WINDOWS_VERSION"]){ $script:RcloneViewWinVersion = $pins["RCLONEVIEW_WINDOWS_VERSION"] }
+    Log "Loaded version pins from tekt.catalog.yaml"
+    return $true
+}
+
 # -- Catalog pins (tekt.catalog.yaml next to this script, if present) ----------
 $McpHubImage = "samanhappy/mcphub:latest"
 $N8nImage    = "docker.n8n.io/n8nio/n8n:latest"
 $RcloneViewWinVersion = "1.5.32"   # winget's Bdrive.RcloneView is stale, so Tekt pins the official installer
-$catalogPath = Join-Path $PSScriptRoot "tekt.catalog.yaml"
-if (Test-Path $catalogPath) {
-    $pins = Get-CatalogPins $catalogPath
-    if ($pins["MCPHUB_IMAGE"])              { $McpHubImage          = $pins["MCPHUB_IMAGE"] }
-    if ($pins["N8N_IMAGE"])                 { $N8nImage             = $pins["N8N_IMAGE"] }
-    if ($pins["RCLONEVIEW_WINDOWS_VERSION"]){ $RcloneViewWinVersion = $pins["RCLONEVIEW_WINDOWS_VERSION"] }
-    Log "Loaded version pins from tekt.catalog.yaml"
-}
+$RcloneViewSetupTimeoutSec = 900   # bound on the explicit GUI installer; the unattended path does not run it
+$catalogPath = $null
+$TektPublishedCatalog = $null   # this run has not downloaded the published catalog yet
+$pinRoot = ""
+if ($PSScriptRoot) { $pinRoot = [string]$PSScriptRoot }
+[void](Import-TektCatalogPins -ScriptRoot $pinRoot)
 
 function Test-Cmd($name) { [bool](Get-Command $name -ErrorAction SilentlyContinue) }
 function Test-ClaudeDesktop {
@@ -213,8 +295,12 @@ function Explain-WingetCode($code) {
     return ""
 }
 
-function Add-InstallResult($label, $ok, [switch]$Pending) {
-    $TektResults.Add([pscustomobject]@{ Label = [string]$label; Ok = [bool]$ok; Pending = [bool]$Pending })
+function Add-InstallResult($label, $ok, [switch]$Pending, [switch]$Deferred) {
+    # Deferred = optional step this run deliberately did not try (RcloneView's GUI).
+    # It is neither installed nor failed.
+    $TektResults.Add([pscustomobject]@{
+        Label = [string]$label; Ok = [bool]$ok; Pending = [bool]$Pending; Deferred = [bool]$Deferred
+    })
 }
 
 # Elevated session? [Security.Principal.WindowsPrincipal] throws off Windows, so that's "no".
@@ -282,9 +368,10 @@ function Install-Winget($label, $id, $cmd) {
 }
 
 function Write-InstallSummary {
-    $ok  = @($TektResults | Where-Object { $_.Ok })
-    $bad = @($TektResults | Where-Object { -not $_.Ok })
-    $wait = @($TektResults | Where-Object { $_.Pending })
+    $ok    = @($TektResults | Where-Object { $_.Ok -and -not $_.Deferred })
+    $bad   = @($TektResults | Where-Object { -not $_.Ok -and -not $_.Deferred })
+    $wait  = @($TektResults | Where-Object { $_.Pending -and -not $_.Deferred })
+    $later = @($TektResults | Where-Object { $_.Deferred })
     Section "Summary"
     $line = "{0} installed, {1} failed" -f $ok.Count, $bad.Count
     if ($bad.Count -eq 0) {
@@ -295,6 +382,9 @@ function Write-InstallSummary {
     }
     if ($wait.Count -gt 0) {
         Log "Open a new PowerShell window to start using: $(($wait | ForEach-Object { $_.Label }) -join ', ')"
+    }
+    if ($later.Count -gt 0) {
+        Log "Optional, left for later: $(($later | ForEach-Object { $_.Label }) -join ', ') - tekt space gui"
     }
 }
 
@@ -858,9 +948,153 @@ function Test-RcloneViewInstalled {
     [bool](Find-RcloneViewExe) -or (@(Get-RcloneViewUninstallEntries).Count -gt 0)
 }
 
+# Documented cancel codes only. Inno Setup uses 2 when the person cancels
+# before files are copied. NSIS installers, including the electron-builder
+# setup this pin downloads, use 2 when the person aborts. 1223 is Win32
+# ERROR_CANCELLED. Any other non-zero code is a failed install, not a cancel.
+# No silent switches are passed: upstream does not document any.
+$RcloneViewCancelCodes = @(2, 1223)
+
+function Test-RcloneViewCancelCode($code) {
+    if ($null -eq $code -or "$code" -eq "") { return $false }
+    return ($RcloneViewCancelCodes -contains [int]$code)
+}
+
+# One poll of the explicit installer. "installed" wins over process lifetime:
+# a successful setup can stay alive as the tray, and that must not look like a hang.
+# This function does not stop or close anything.
+function Get-RcloneViewInstallOutcome {
+    param(
+        [bool]$Installed,
+        [bool]$ProcessExited,
+        $ExitCode,
+        [bool]$TimedOut,
+        [bool]$DownloadFailed,
+        [bool]$StartFailed,
+        [bool]$DetectFailed
+    )
+    if ($DownloadFailed) { return "download-failed" }
+    if ($StartFailed)    { return "start-failed" }
+    if ($DetectFailed)   { return "detect-unavailable" }
+    # Installed wins over the setup process still being alive (the tray).
+    if ($Installed)      { return "installed" }
+    # A process that already exited has a real result. Timeout is only for a
+    # setup that is still open and has not installed RcloneView yet.
+    if ($ProcessExited) {
+        $code = 0
+        if ($null -ne $ExitCode -and "$ExitCode" -ne "") { $code = [int]$ExitCode }
+        if ($code -eq 0) { return "not-detected" }
+        if (Test-RcloneViewCancelCode $code) { return "cancelled" }
+        return "failed"
+    }
+    if ($TimedOut)       { return "timeout" }
+    return "waiting"
+}
+
+function Wait-RcloneViewSetup {
+    param($Process, [int]$TimeoutSec = 900)
+    $start = Get-Date
+    while ($true) {
+        $installed = $false
+        $detectFailed = $false
+        try { $installed = [bool](Test-RcloneViewInstalled) }
+        catch { $detectFailed = $true }
+        $exited = $false
+        $code = $null
+        if ($Process) {
+            try {
+                if ($Process.HasExited) {
+                    $exited = $true
+                    $code = $Process.ExitCode
+                }
+            } catch { }
+        }
+        $timedOut = (((Get-Date) - $start).TotalSeconds -ge $TimeoutSec)
+        $outcome = Get-RcloneViewInstallOutcome -Installed $installed -ProcessExited $exited -ExitCode $code -TimedOut $timedOut -DetectFailed $detectFailed
+        if ($outcome -ne "waiting") {
+            return [pscustomobject]@{ Outcome = $outcome; ExitCode = $code }
+        }
+        Start-Sleep -Seconds 2
+    }
+}
+
+function Publish-RcloneViewOutcome($outcome, $exitCode, $url) {
+    switch ($outcome) {
+        "installed" {
+            Success "RcloneView installed. It's freemium: the core features are free; RcloneView Plus adds scheduling and filters."
+            Add-InstallResult "RcloneView" $true
+        }
+        "download-failed" {
+            Warn "Couldn't download RcloneView ($url). Get it from https://rcloneview.com"
+            Add-InstallResult "RcloneView" $false
+        }
+        "start-failed" {
+            Warn "Couldn't start the RcloneView installer. Run it yourself, or get RcloneView from https://rcloneview.com"
+            Add-InstallResult "RcloneView" $false
+        }
+        "cancelled" {
+            Warn "RcloneView setup was cancelled (exit code $exitCode). Nothing else was changed. Try again: tekt space gui"
+            Add-InstallResult "RcloneView" $false
+        }
+        "failed" {
+            Warn "RcloneView didn't install (installer exit code $exitCode). Try again: tekt space gui"
+            Add-InstallResult "RcloneView" $false
+        }
+        "timeout" {
+            Warn "RcloneView's installer is still open after $RcloneViewSetupTimeoutSec seconds, and Tekt can't see an install yet. Finish that window, or run tekt space gui again. Tekt left it running."
+            Add-InstallResult "RcloneView" $false
+        }
+        "not-detected" {
+            Warn "The RcloneView installer finished, but Tekt can't find RcloneView yet. Look for it in the Start menu."
+            Add-InstallResult "RcloneView" $true -Pending
+        }
+        "detect-unavailable" {
+            Warn "Tekt couldn't check whether RcloneView is installed. Look for it in the Start menu, or run tekt space gui again."
+            Add-InstallResult "RcloneView" $false
+        }
+        default {
+            Warn "RcloneView didn't install ($outcome). Try again: tekt space gui"
+            Add-InstallResult "RcloneView" $false
+        }
+    }
+}
+
+# Unattended Main path. Never downloads or starts the GUI installer, and never
+# closes a copy of RcloneView that is already running.
+function Show-RcloneViewDeferred {
+    Section "RcloneView"
+    $installed = $false
+    $detectFailed = $false
+    try { $installed = [bool](Test-RcloneViewInstalled) }
+    catch { $detectFailed = $true }
+    if ($detectFailed) {
+        Warn "Tekt couldn't check whether RcloneView is installed, so this install leaves it alone. Try: tekt space gui"
+        Add-InstallResult "RcloneView" $false -Deferred
+        return
+    }
+    if ($installed) {
+        Success "RcloneView already installed"
+        Add-InstallResult "RcloneView" $true
+        return
+    }
+    Log "RcloneView is optional. Its installer opens a window and waits for someone to click through, so this install does not run it."
+    Log "When you want the point-and-click window:  tekt space gui"
+    Add-InstallResult "RcloneView" $false -Deferred
+}
+
 function Install-RcloneView {
     Section "RcloneView"
-    if (Test-RcloneViewInstalled) { Success "RcloneView already installed"; Add-InstallResult "RcloneView" $true; return }
+    $installed = $false
+    try { $installed = [bool](Test-RcloneViewInstalled) }
+    catch {
+        Publish-RcloneViewOutcome "detect-unavailable"
+        return
+    }
+    if ($installed) {
+        Success "RcloneView already installed"
+        Add-InstallResult "RcloneView" $true
+        return
+    }
     $ver   = $RcloneViewWinVersion
     $url   = "https://downloads.bdrive.com/rclone_view/builds/setup_rclone_view-$ver.exe"
     $tmp   = if ($env:TEMP) { $env:TEMP } else { [IO.Path]::GetTempPath() }
@@ -869,31 +1103,20 @@ function Install-RcloneView {
     try {
         Invoke-WebRequest -Uri $url -OutFile $setup -UseBasicParsing -ErrorAction Stop
     } catch {
-        Warn "Couldn't download RcloneView ($url). Get it from https://rcloneview.com"
-        Add-InstallResult "RcloneView" $false
+        Publish-RcloneViewOutcome "download-failed" $null $url
         return
     }
     Log "Starting the RcloneView installer - follow the steps in its window."
+    Log "Tekt waits until RcloneView is installed or the installer exits. It does not wait for the tray icon to quit, and it will not close RcloneView."
     try {
-        $proc = Start-Process -FilePath $setup -Wait -PassThru -ErrorAction Stop
+        # No -Wait: after a successful install the setup process can stay alive as the tray.
+        $proc = Start-Process -FilePath $setup -PassThru -ErrorAction Stop
     } catch {
-        Warn "Couldn't start the RcloneView installer ($setup). Run it yourself, or get RcloneView from https://rcloneview.com"
-        Add-InstallResult "RcloneView" $false
+        Publish-RcloneViewOutcome "start-failed"
         return
     }
-    $code = if ($proc -and $proc.PSObject.Properties["ExitCode"]) { $proc.ExitCode } else { 0 }
-    if ($code -ne 0) {
-        Warn "RcloneView didn't install (installer exit code $code - was the setup cancelled?). Try again: tekt space gui"
-        Add-InstallResult "RcloneView" $false
-        return
-    }
-    if (-not (Test-RcloneViewInstalled)) {
-        Warn "The RcloneView installer finished, but Tekt can't find RcloneView yet. Look for it in the Start menu."
-        Add-InstallResult "RcloneView" $true -Pending
-        return
-    }
-    Success "RcloneView installed. It's freemium: the core features are free; RcloneView Plus adds scheduling and filters."
-    Add-InstallResult "RcloneView" $true
+    $wait = Wait-RcloneViewSetup -Process $proc -TimeoutSec $RcloneViewSetupTimeoutSec
+    Publish-RcloneViewOutcome $wait.Outcome $wait.ExitCode $url
 }
 
 function Tekt-Gui {   # tekt gui / tekt space gui
@@ -1765,16 +1988,11 @@ function Skill-New($rawSpace, $rawName) {
 
 # -- Skill shelf: hand-curated skills from the Tekt catalog (tekt skill shelf | add)
 function Get-TektCatalogFile {   # $TEKT_CATALOG, the catalog next to this script, or a fresh copy from tekt.md; $null if none
-    if ($env:TEKT_CATALOG -and (Test-Path -LiteralPath $env:TEKT_CATALOG -PathType Leaf)) { return $env:TEKT_CATALOG }
-    if ($PSScriptRoot) {
-        $here = Join-Path $PSScriptRoot "tekt.catalog.yaml"
-        if (Test-Path -LiteralPath $here -PathType Leaf) { return $here }
-    }
-    $tmp = Join-Path ([IO.Path]::GetTempPath()) "tekt.catalog.$PID.yaml"
-    try {
-        Invoke-WebRequest -Uri "https://tekt.md/tekt.catalog.yaml" -OutFile $tmp -UseBasicParsing -ErrorAction Stop
-        return $tmp
-    } catch { return $null }
+    $root = ""
+    if ($PSScriptRoot) { $root = [string]$PSScriptRoot }
+    $local = Get-LocalTektCatalogFile -ScriptRoot $root
+    if ($local) { return $local }
+    return Get-PublishedTektCatalog
 }
 
 # Entries under skills: as objects { Name, Summary, Source } - plain regex, no YAML module needed.
@@ -2585,8 +2803,11 @@ function Tekt-Status {
 # it would vanish on return even though the loader returned $true, and the WinGet
 # fallback would never run.
 function Import-TailscaleDiscovery {
-    if ($PSScriptRoot) {
-        $helper = Join-Path $PSScriptRoot "scripts\tailscale-discovery.ps1"
+    # Copy the root first. Join-Path must not receive $PSScriptRoot itself:
+    # an empty root is the Windows 10 one-liner failure (#101).
+    $root = $PSScriptRoot
+    if ($root) {
+        $helper = Join-Path $root "scripts\tailscale-discovery.ps1"
         if (Test-Path -LiteralPath $helper) {
             . $helper
             return $true
@@ -2637,7 +2858,7 @@ function Main {
     Install-Winget "rclone"         "Rclone.Rclone"              "rclone"
     Install-Winget "AWS CLI"        "Amazon.AWSCLI"              "aws"
     Install-TektCli
-    Install-RcloneView
+    Show-RcloneViewDeferred
     # Tekt.Edge
     Install-CatalogLayer "tekt.edge"
     if (. Import-TailscaleDiscovery) { Invoke-TailscaleInstall } else { Install-Winget "Tailscale" "Tailscale.Tailscale" "tailscale" }
@@ -2715,7 +2936,7 @@ switch ($Command) {
     "help"   {
         Write-Host "Usage: .\install.ps1 [status|catalog|mcp|ui|share <port>|space ...|skill ...|tool ...|connect [app]|gui|cli|help]"
         Write-Host "       (after 'cli' you can type 'tekt' instead of '.\install.ps1')"
-        Write-Host "  (none)        Install all Tekt tools"
+        Write-Host "  (none)        Install all Tekt tools (RcloneView is optional: space gui)"
         Write-Host "  install <tool> Install one tool from the catalog (see: catalog plan)"
         Write-Host "  catalog plan  What the catalog would install on this computer, layer by layer"
         Write-Host "  status        Check which tools are installed"
@@ -2750,12 +2971,13 @@ switch ($Command) {
         Write-Host "  tool add <server> [space] [--app <app>]  Add one to every AI app (or one); memory can live in a Space"
         Write-Host "  tool remove <server>                  Take Tekt's entry out of every AI app"
         Write-Host ""
+        Write-Host "Windows note: the full install does not run RcloneView's windowed installer. When you want it: tekt space gui"
         Write-Host "Windows note: after installs, restart PowerShell, then run .\install.ps1 status"
     }
     "catalog" {
         if ($Rest.Count -ge 1 -and $Rest[0] -eq "plan") { Show-CatalogPlan }
-        elseif (Test-Path $catalogPath) { Get-Content $catalogPath }
-        else { irm https://tekt.md/tekt.catalog.yaml }
+        elseif (Test-TektCatalogPresent $catalogPath) { Get-Content -LiteralPath $catalogPath }
+        else { irm $TektCatalogUrl }
     }
     "install" {
         # install one tool from the catalog: tekt install <tool>
