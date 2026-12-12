@@ -8,6 +8,11 @@ permalink: /changelog/index.html
 
 # Changelog
 
+## Unreleased
+
+- **Windows Tailscale discovery** (#98). WinGet `--exact` is case-sensitive, so the installer asks for `Tailscale.Tailscale` with `--exact --source winget`. A missing package, a broken source, a privilege failure, a stale PATH, and a pending restart stay distinct. The official signed MSI is a single fallback and does not log in. Linux install behavior is unchanged.
+- **VS Code as root** (#86). On Linux, starting VS Code as super user warns and uses `--no-sandbox` with `--user-data-dir` under Spaces (`/spaces/vscode` when `TEKT_SPACES` is unset).
+
 ## v0.14.0 — Raise messaging + catalog 2026.10
 
 Site and catalog refresh for the raise narrative (#103–#107).
