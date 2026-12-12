@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const {
@@ -55,6 +56,7 @@ test("github launches the official MCP server and leaves the archived package", 
   assert.match(block, /^    command: docker$/m);
   assert.match(block, /^    needs: docker$/m);
   assert.match(block, /^    status: available$/m);
+  assert.match(block, /^    pass_env: "GITHUB_PERSONAL_ACCESS_TOKEN"$/m);
   assert.match(block, /^    args: "run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io\/github\/github-mcp-server:2\.3\.0"$/m);
 
   const launch = mcpLaunch(github);
@@ -87,6 +89,58 @@ test("MCPHub github settings use the official remote server", () => {
   assert.equal(shelf.status, "available");
   assert.match(shelf.note, /official MCP server/i);
   assert.match(shelf.upstream, /GitHub/);
+  assert.equal(catalog.mcp_servers.github.pass_env, "GITHUB_PERSONAL_ACCESS_TOKEN");
+});
+
+test("codex registration inherits the GitHub token name and stores no value", () => {
+  const out = execFileSync("bash", ["-c", `
+    set -euo pipefail
+    export TEKT_SOURCE_ONLY=1
+    source "${root}/install.sh"
+    CODEX_HOME=$(mktemp -d)
+    export CODEX_HOME
+    export GITHUB_PERSONAL_ACCESS_TOKEN=super-secret-token-not-for-files
+    row="$(catalog_tools "${root}/tekt.catalog.yaml" | awk -F '${String.fromCharCode(31)}' '$1=="github"')"
+    TEKT_MCP_PASS_ENV="$(printf '%s' "$row" | awk -F '${String.fromCharCode(31)}' '{ print $8 }')"
+    test "$TEKT_MCP_PASS_ENV" = "GITHUB_PERSONAL_ACCESS_TOKEN"
+    export TEKT_MCP_PASS_ENV
+    mcp_codex add tekt-github "" docker run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server:2.3.0
+    cat "$CODEX_HOME/config.toml"
+    rm -rf "$CODEX_HOME"
+  `], { encoding: "utf8" });
+  assert.match(out, /\[mcp_servers\.tekt-github\]/);
+  assert.match(out, /command = "docker"/);
+  assert.match(out, /env_vars = \["GITHUB_PERSONAL_ACCESS_TOKEN"\]/);
+  assert.equal(out.includes("super-secret-token-not-for-files"), false);
+  assert.equal(out.includes("set-me"), false);
+});
+
+test("MCPHub compose forwards the token name and leaves an existing file alone", () => {
+  const out = execFileSync("bash", ["-c", `
+    set -euo pipefail
+    export TEKT_SOURCE_ONLY=1
+    source "${root}/install.sh"
+    command_exists() { return 1; }
+    TEKT_MCP_DIR=$(mktemp -d)
+    export TEKT_MCP_DIR
+    TEKT_WORKSPACE=$TEKT_MCP_DIR/workspace
+    TEKT_SPACES=$TEKT_MCP_DIR/spaces
+    export GITHUB_PERSONAL_ACCESS_TOKEN=super-secret-token-not-for-files
+    setup_mcphub
+    echo "---SETTINGS---"
+    cat "$TEKT_MCP_DIR/mcp_settings.json"
+    echo "---COMPOSE---"
+    cat "$TEKT_MCP_DIR/docker-compose.yml"
+    printf 'already\\n' > "$TEKT_MCP_DIR/docker-compose.yml"
+    setup_mcphub
+    echo "---EXISTING---"
+    cat "$TEKT_MCP_DIR/docker-compose.yml"
+    rm -rf "$TEKT_MCP_DIR"
+  `], { encoding: "utf8" });
+  assert.match(out, /environment:\n\s+- GITHUB_PERSONAL_ACCESS_TOKEN/);
+  assert.match(out, /Do not paste the token into the file/);
+  assert.match(out, /---EXISTING---\nalready\n/);
+  assert.equal(out.includes("super-secret-token-not-for-files"), false);
 });
 
 test("crush is off the shelf and not installed on any platform", () => {

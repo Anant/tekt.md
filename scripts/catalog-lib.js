@@ -236,6 +236,9 @@ function catalogBatchProblems(catalog) {
       problems.push("github args must forward GITHUB_PERSONAL_ACCESS_TOKEN into the container");
     }
     if (!launch.env.GITHUB_PERSONAL_ACCESS_TOKEN) problems.push("github env must document GITHUB_PERSONAL_ACCESS_TOKEN");
+    if (github.pass_env !== "GITHUB_PERSONAL_ACCESS_TOKEN") {
+      problems.push("github pass_env must name GITHUB_PERSONAL_ACCESS_TOKEN and must not carry a token value");
+    }
     if (!String(github.oauth_args || "").includes("GITHUB_OAUTH_CALLBACK_PORT") || !String(github.oauth_args).includes(GITHUB_MCP_IMAGE)) {
       problems.push("github must document the official OAuth docker args");
     }

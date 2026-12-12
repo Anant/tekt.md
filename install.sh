@@ -1535,6 +1535,8 @@ services:
   mcphub:
     image: ${MCPHUB_IMAGE}
     ports: ["3000:3000"]
+    environment:
+      - GITHUB_PERSONAL_ACCESS_TOKEN
     volumes:
       - ./mcp_settings.json:/app/mcp_settings.json
       - ../workspace:/workspace
@@ -1542,6 +1544,12 @@ services:
     restart: unless-stopped
 EOF
     success "Wrote $TEKT_MCP_DIR/docker-compose.yml"
+    log "MCPHub receives GITHUB_PERSONAL_ACCESS_TOKEN from the shell that starts it. The token is not written into this file."
+  else
+    log "Leaving $TEKT_MCP_DIR/docker-compose.yml as it is."
+    log "GitHub inside MCPHub reads GITHUB_PERSONAL_ACCESS_TOKEN from the container. To forward the one you exported, add this under the mcphub service. Do not paste the token into the file:"
+    log "    environment:"
+    log "      - GITHUB_PERSONAL_ACCESS_TOKEN"
   fi
 
   if command_exists docker && docker compose version &>/dev/null; then
@@ -2342,6 +2350,18 @@ mcp_codex() {        # add|remove <name> <env> [command args...]
   {
     printf '\n[mcp_servers.%s]\ncommand = "%s"\nargs = [%s]\n' "$name" "$cmd" "$args"
     if [ -n "$env" ]; then printf 'env = { %s = "%s" }\n' "${env%%=*}" "$(printf '%s' "${env#*=}" | sed 's/[\\"]/\\&/g')"; fi
+    # pass_env is a list of names to inherit. Codex hides every other variable
+    # from the server process, which would drop GITHUB_PERSONAL_ACCESS_TOKEN
+    # before Docker's -e can forward it. The value is never written here.
+    if [ -n "${TEKT_MCP_PASS_ENV:-}" ]; then
+      local ev="" varname
+      for varname in $TEKT_MCP_PASS_ENV; do
+        case "$varname" in
+          [A-Za-z_][A-Za-z0-9_]*) ev="$ev${ev:+, }\"$varname\"" ;;
+        esac
+      done
+      if [ -n "$ev" ]; then printf 'env_vars = [%s]\n' "$ev"; fi
+    fi
   } >> "$cfg"
 }
 
@@ -2437,7 +2457,7 @@ connect_crush() {
 # =============================================================================
 catalog_tools() {    # name, command, args, needs, space_env, summary, status (\037-separated) for mcp_servers:
   awk '
-    function flush() { if (n != "") print n "\037" c "\037" a "\037" nd "\037" se "\037" s "\037" st; n = ""; c = ""; a = ""; nd = ""; se = ""; s = ""; st = "" }
+    function flush() { if (n != "") print n "\037" c "\037" a "\037" nd "\037" se "\037" s "\037" st "\037" pe; n = ""; c = ""; a = ""; nd = ""; se = ""; s = ""; st = ""; pe = "" }
     function val(line, key) { sub("^    " key ":[ \t]*\"?", "", line); sub("\"[ \t]*$", "", line); return line }
     /^mcp_servers:/ { on = 1; next }
     on && /^[^ #]/ { flush(); on = 0 }
@@ -2448,6 +2468,7 @@ catalog_tools() {    # name, command, args, needs, space_env, summary, status (\
     on && /^    space_env:/ { se = val($0, "space_env"); next }
     on && /^    summary:/   { s  = val($0, "summary"); next }
     on && /^    status:/    { st = val($0, "status"); next }
+    on && /^    pass_env:/  { pe = val($0, "pass_env"); next }
     END { flush() }
   ' "$1"
 }
@@ -2485,7 +2506,7 @@ tool_shelf() {
 }
 
 tool_add() {
-  local name="" space="" only_app="" cat entry cmd args needs senv summary status env="" app added=0
+  local name="" space="" only_app="" cat entry cmd args needs senv summary status passenv="" env="" app added=0
   while [ $# -gt 0 ]; do
     case "$1" in
       --app) only_app="${2:-}"; shift; [ $# -gt 0 ] && shift ;;
@@ -2496,7 +2517,7 @@ tool_add() {
   if ! cat="$(tekt_catalog_file)"; then error "Couldn't read the catalog. Check your connection and try again."; return 1; fi
   entry="$(catalog_tools "$cat" | awk -F '\037' -v n="$name" '$1 == n')"
   if [ -z "$entry" ]; then error "'$name' isn't on the shelf. See:  tekt tool shelf"; return 1; fi
-  IFS=$'\037' read -r _ cmd args needs senv summary status <<<"$entry"
+  IFS=$'\037' read -r _ cmd args needs senv summary status passenv <<<"$entry"
   if [ "$status" = default ]; then log "'$name' is how Tekt connects your Spaces already. Run:  tekt connect"; return 0; fi
   if [ -z "$cmd" ] || [ "$status" != available ]; then warn "'$name' isn't available yet; it's still being curated."; return 1; fi
   if [ -n "$needs" ] && ! command_exists "$needs"; then
@@ -2528,12 +2549,15 @@ tool_add() {
     if [ -n "$only_app" ] && [ "$only_app" != "$app" ]; then continue; fi
     tool_app_present "$app" || continue
     # registered as tekt-<name>, so Tekt never replaces (or removes) a server you added yourself
+    # pass_env is names only (Codex env_vars). It is not a KEY=VALUE.
+    TEKT_MCP_PASS_ENV="${passenv:-}"
     if mcp_apply add "$app" "tekt-$name" "$env" "$cmd" ${argv[@]+"${argv[@]}"} 2>/dev/null; then
       success "$(tool_app_label "$app") can use $name"; added=1
     else
       warn "Couldn't add $name to $(tool_app_label "$app") (its config may have comments or invalid JSON; it was left alone)."
     fi
   done
+  TEKT_MCP_PASS_ENV=""
   if [ "$added" -eq 0 ]; then warn "No AI app found to add it to. Install Claude Code, Codex or another app first."; return 1; fi
   if [ -n "$env" ]; then
     log "Its memory lives in the $space Space (${env#*=}). After  tekt space sync $space  everyone's AI shares it."
@@ -3322,6 +3346,10 @@ main() {
 # =============================================================================
 # Entry point — subcommand dispatch
 # =============================================================================
+# Tests source this file with TEKT_SOURCE_ONLY=1 and call helpers directly.
+if [ "${TEKT_SOURCE_ONLY:-}" = 1 ]; then
+  return 0 2>/dev/null || exit 0
+fi
 case "${1:-}" in
   status)
     tekt_status

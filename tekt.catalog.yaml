@@ -652,6 +652,8 @@ mcp_servers:
     command: docker
     args: "run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server:2.3.0"
     needs: docker
+    # Names only. tekt tool add tells Codex to inherit these; it never writes the value.
+    pass_env: "GITHUB_PERSONAL_ACCESS_TOKEN"
     # Host OAuth login (the image's built-in app). PAT above takes precedence.
     oauth_args: "run -i --rm -p 127.0.0.1:8085:8085 -e GITHUB_OAUTH_CALLBACK_PORT ghcr.io/github/github-mcp-server:2.3.0"
     oauth_env: "GITHUB_OAUTH_CALLBACK_PORT=8085"
