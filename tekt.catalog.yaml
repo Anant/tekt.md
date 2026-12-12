@@ -479,20 +479,21 @@ layers:
         installer_windows: Install-OpenCode
         post_install: "tekt connect gives it your Spaces."
         note: "Open-source terminal coding agent for any provider. tekt connect gives it your Spaces."
+      # Off the shelf (#91): Crush required a waitlist. The entry stays so the
+      # installers, which still ship install_crush / Install-Crush, treat it as
+      # catalog-managed and then skip it — platforms matches no real OS, and
+      # there is no install command. The site hides status: removed.
       - name: crush
         key: crush
         cmd: crush
+        status: removed
         upstream: "Charm (FSL-1.1-MIT)"
         repo: https://github.com/charmbracelet/crush
-        install: "npm install -g @charmland/crush"
-        install_macos: "brew install charmbracelet/tap/crush"
-        install_windows: "winget:charmbracelet.crush"
-        requires_linux: npm
         managed: catalog
+        platforms: "none"
         installer: install_crush
         installer_windows: Install-Crush
-        post_install: "tekt connect adds your Spaces to its crushrc."
-        note: "Charm's terminal AI assistant. tekt connect adds your Spaces to its crushrc."
+        note: "Removed from the shelf (#91). Crush required a waitlist, so Tekt no longer installs or recommends it."
       - name: pi
         key: pi
         cmd: pi
@@ -518,6 +519,20 @@ layers:
         installer_windows: Install-Omp
         post_install: "On first run it picks up the MCP servers and skills you set up for Claude Code and Codex."
         note: "pi with the IDE wired in: LSP, debugger, subagents, shared sessions. Inherits MCP servers and skills from Claude Code and Codex on first run."
+      - name: Devin CLI
+        key: devin
+        cmd: devin
+        upstream: "Cognition — cli.devin.ai"
+        repo: https://github.com/CognitionAI/devin-cli
+        docs: https://docs.devin.ai/cli
+        install: "curl -fsSL https://cli.devin.ai/install.sh | bash"
+        install_macos: "brew install --cask devin-cli"
+        install_alt: "npm install -g devin"
+        install_windows: "irm https://static.devin.ai/cli/setup.ps1 | iex"
+        install_alt_windows: "npm install -g devin"
+        managed: catalog
+        post_install: "Restart the terminal, then run devin in a project directory."
+        note: "Local coding agent with handoff to Devin Cloud. Sign in on first run."
 
   tekt.cloud:
     title: "Chat, Workflows & Command Center"
@@ -579,11 +594,13 @@ layers:
 
 
 # ── Curated MCP servers ───────────────────────────────────────────────────────
-# These four run locally (inside MCPHub), operate on your machine's Tekt
-# workspace, and are exposed through MCPHub's HTTP endpoint — put HTTPS in
-# front with `bash install.sh share` (Tailscale Serve or ngrok).
+# filesystem, fetch, memory and the others run locally (inside MCPHub) and
+# operate on your machine's Tekt workspace. github is GitHub's official MCP
+# server: `tekt tool add github` runs the pinned image on the host, and the
+# MCPHub settings entry talks to the official remote endpoint. Put HTTPS in
+# front of the hub with `bash install.sh share` (Tailscale Serve or ngrok).
 # Swap any entry: edit ~/Tekt/Instances/<host>/mcp/mcp_settings.json and the
-# hub hot-reloads. This list is the default four; add more freely.
+# hub hot-reloads.
 mcp_servers:
   filesystem:
     package: "@modelcontextprotocol/server-filesystem"
@@ -627,11 +644,27 @@ mcp_servers:
     summary: "Current time and time-zone conversions"
     status: available
   github:
-    package: "@modelcontextprotocol/server-github"
-    upstream: "Anthropic / MCP reference servers"
-    repo: https://github.com/modelcontextprotocol/servers-archived/tree/main/src/github
-    summary: "Issues, pull requests and repos through the GitHub API (moving to the official github/github-mcp-server)"
-    status: curating
+    package: "ghcr.io/github/github-mcp-server:2.3.0"
+    version: "2.3.0"
+    upstream: "GitHub — github/github-mcp-server (MIT)"
+    repo: https://github.com/github/github-mcp-server
+    docs: https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/README.md
+    command: docker
+    args: "run -i --rm -e GITHUB_PERSONAL_ACCESS_TOKEN ghcr.io/github/github-mcp-server:2.3.0"
+    needs: docker
+    # Names only. tekt tool add tells Codex to inherit these; it never writes the value.
+    pass_env: "GITHUB_PERSONAL_ACCESS_TOKEN"
+    # Host OAuth login (the image's built-in app). PAT above takes precedence.
+    oauth_args: "run -i --rm -p 127.0.0.1:8085:8085 -e GITHUB_OAUTH_CALLBACK_PORT ghcr.io/github/github-mcp-server:2.3.0"
+    oauth_env: "GITHUB_OAUTH_CALLBACK_PORT=8085"
+    # MCPHub runs inside a container, so it uses the official remote server
+    # instead of starting another docker container. PAT via the Authorization
+    # header; hosts that speak remote OAuth can drop the header.
+    mcphub_type: streamable-http
+    mcphub_url: "https://api.githubcopilot.com/mcp/"
+    mcphub_header: "Authorization: Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
+    summary: "Issues, pull requests and repos through GitHub's official MCP server. Set GITHUB_PERSONAL_ACCESS_TOKEN, or use the documented OAuth login."
+    status: available
     env:
       GITHUB_PERSONAL_ACCESS_TOKEN: "set-me"
 
