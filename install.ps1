@@ -1142,7 +1142,7 @@ function Tekt-Share($port) {
         Log "No tailnet - using ngrok (Ctrl-C to stop)..."
         ngrok http $port
     } else {
-        Warn "Install Tailscale (winget install tailscale.tailscale) or ngrok (winget install Ngrok.Ngrok) first."
+        Warn "Install Tailscale (winget install --id Tailscale.Tailscale --exact --source winget) or ngrok (winget install --id Ngrok.Ngrok -e) first."
     }
 }
 
@@ -2791,6 +2791,39 @@ function Tekt-Status {
     Log "If tools were just installed, pause and restart PowerShell, then run '.\install.ps1 status' again."
 }
 
+# Tailscale package discovery (#98). WinGet --exact is case-sensitive; the id is
+# Tailscale.Tailscale. The outcome classifier lives in scripts/tailscale-discovery.ps1
+# (tested on its own). A one-liner downloads that same file from tekt.md. If neither
+# copy is available, Install-Winget still uses the canonical id and does not log in.
+# $PSScriptRoot is only joined when it is set. An empty value is the Windows 10
+# failure mode owned by another change, and must not throw here.
+#
+# Callers must dot-source this function (. Import-TailscaleDiscovery). A normal
+# call would define Invoke-TailscaleInstall only in the loader's local scope, so
+# it would vanish on return even though the loader returned $true, and the WinGet
+# fallback would never run.
+function Import-TailscaleDiscovery {
+    # Copy the root first. Join-Path must not receive $PSScriptRoot itself:
+    # an empty root is the Windows 10 one-liner failure (#101).
+    $root = $PSScriptRoot
+    if ($root) {
+        $helper = Join-Path $root "scripts\tailscale-discovery.ps1"
+        if (Test-Path -LiteralPath $helper) {
+            . $helper
+            return $true
+        }
+    }
+    try {
+        $resp = Invoke-WebRequest -UseBasicParsing -Uri "https://tekt.md/scripts/tailscale-discovery.ps1"
+        $text = [string]$resp.Content
+        if ($text -match 'function\s+Resolve-TailscaleOutcome') {
+            . ([scriptblock]::Create($text))
+            return $true
+        }
+    } catch { }
+    return $false
+}
+
 # -- Main -----------------------------------------------------------------------
 function Main {
     Write-Host "`nTekt - the utility belt for your AI harness (Windows installer) - https://tekt.md" -ForegroundColor Cyan
@@ -2828,7 +2861,7 @@ function Main {
     Show-RcloneViewDeferred
     # Tekt.Edge
     Install-CatalogLayer "tekt.edge"
-    Install-Winget "Tailscale"      "tailscale.tailscale"        "tailscale"
+    if (. Import-TailscaleDiscovery) { Invoke-TailscaleInstall } else { Install-Winget "Tailscale" "Tailscale.Tailscale" "tailscale" }
     Install-Winget "ngrok"          "Ngrok.Ngrok"                "ngrok"
     # Tekt.Iris
     Install-CatalogLayer "tekt.iris"

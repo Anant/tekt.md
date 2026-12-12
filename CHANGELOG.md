@@ -10,6 +10,8 @@ permalink: /changelog/index.html
 
 ## Unreleased
 
+- **Windows Tailscale discovery** (#98). WinGet `--exact` is case-sensitive, so the installer asks for `Tailscale.Tailscale` with `--exact --source winget`. A missing package, a broken source, a privilege failure, a stale PATH, and a pending restart stay distinct. The official signed MSI is a single fallback and does not log in. Linux install behavior is unchanged.
+- **VS Code as root** (#86). On Linux, starting VS Code as super user warns and uses `--no-sandbox` with `--user-data-dir` under Spaces (`/spaces/vscode` when `TEKT_SPACES` is unset).
 - **Linux: Spaces check the rclone version (#93).** `bisync --create-empty-src-dirs` needs rclone 1.64+, but Ubuntu and Debian packages ship 1.53-1.60, so every sync failed with "unknown flag". `install.sh` now upgrades an older rclone from rclone.org (or says how), instead of treating any installed rclone as good enough. Listing remotes also falls back to bare names where `--long` is missing.
 
 ## v0.14.0 — Raise messaging + catalog 2026.10

@@ -122,6 +122,8 @@ winget install --id Microsoft.VisualStudioCode -e   # Windows
 
 Linux apt/dnf repo setup: [code.visualstudio.com/docs/setup/linux](https://code.visualstudio.com/docs/setup/linux). Recommended extensions: `ms-python.python`, `golang.go`, `anthropics.claude-code`, `dbaeumer.vscode-eslint`, `esbenp.prettier-vscode`.
 
+VS Code will not start as root. On Linux the installer warns once and starts `code` with `--no-sandbox` and `--user-data-dir` under your Spaces directory (`$TEKT_SPACES/vscode`, or `/spaces/vscode` when `TEKT_SPACES` is unset). Both flags are required; the data directory stays on `/spaces/` so root does not write a normal profile.
+
 ## 7. Docker & Docker Compose
 
 The container runtime for the entire `tekt.cloud` layer (MCPHub, LibreChat, n8n) plus MinIO/Postgres in `tekt.base`, and NanoClaw's agent sandboxes.
@@ -168,11 +170,13 @@ curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 # macOS
 brew install --cask tailscale     # or the App Store app
-# Windows
-winget install --id tailscale.tailscale -e
+# Windows — WinGet --exact is case-sensitive; the id is Tailscale.Tailscale
+winget install --id Tailscale.Tailscale --exact --source winget
 ```
 
-First run opens a browser login (free personal plan covers a home lab). Then:
+Installing the client does not join a tailnet and does not log in. Run `tailscale up` yourself when you want to. If `tailscale` is missing from this window after a successful install, open a new terminal (PATH) or reboot when the installer asked for one. If WinGet cannot find the package, the Windows installer tries the official signed MSI from [pkgs.tailscale.com/stable](https://pkgs.tailscale.com/stable/) once (`msiexec /i … /qn /norestart TS_NOLAUNCH=1`) and still does not log in. It does not reset your WinGet sources.
+
+First run of `tailscale up` opens a browser login (free personal plan covers a home lab). Then:
 
 ```bash
 tailscale status                  # see your mesh

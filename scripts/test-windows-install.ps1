@@ -368,7 +368,10 @@ Check "Main defers RcloneView and still installs later tools" {
     if ($calls -notcontains "Show-RcloneViewDeferred") { throw "Main does not defer RcloneView" }
     $text = $main.Extent.Text
     $deferAt = $text.IndexOf("Show-RcloneViewDeferred")
-    $laterAt = $text.IndexOf("tailscale.tailscale")
+    # Tailscale's id is Tailscale.Tailscale (#98). Either the direct WinGet
+    # fallback or Invoke-TailscaleInstall shows the install still follows deferral.
+    $laterAt = $text.IndexOf("Invoke-TailscaleInstall")
+    if ($laterAt -lt 0) { $laterAt = $text.IndexOf("Tailscale.Tailscale") }
     if ($deferAt -lt 0 -or $laterAt -lt 0 -or $deferAt -gt $laterAt) {
         throw "deferring RcloneView must not stop Tailscale and the rest of Main"
     }

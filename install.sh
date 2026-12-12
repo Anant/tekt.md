@@ -807,12 +807,80 @@ install_s3_tools() {
 # =============================================================================
 # 5. Visual Studio Code
 # =============================================================================
+# vscode-root:begin
+# VS Code's Chromium shell refuses to start as root unless both --no-sandbox and
+# --user-data-dir are set (#86). The data directory stays under Spaces, which the
+# cloud stacks mount at /spaces/. Pure helpers: no I/O, safe to extract in tests.
+vscode_needs_root_flags() {
+  # String compare: an empty id must not count as root (`-eq` treats "" as 0).
+  [ "$1" = "linux" ] && [ "$2" = "0" ]
+}
+
+vscode_user_data_dir_for() {
+  local spaces="${3:-}"
+  if [ -n "$spaces" ]; then
+    printf '%s/vscode' "${spaces%/}"
+  else
+    printf '%s' "/spaces/vscode"
+  fi
+}
+
+# Single-quote a path so the printed command survives spaces and quotes.
+vscode_shell_quote() {
+  local s="$1"
+  s="${s//\'/\'\\\'\'}"
+  printf "'%s'" "$s"
+}
+
+vscode_root_warning_lines() {
+  local os="$1" euid="$2" spaces="${3:-}"
+  vscode_needs_root_flags "$os" "$euid" || return 0
+  local dir quoted
+  dir="$(vscode_user_data_dir_for "$os" "$euid" "$spaces")"
+  quoted="$(vscode_shell_quote "$dir")"
+  printf '%s\n' \
+    "VS Code will not start as a super user." \
+    "Start it with: code --no-sandbox --user-data-dir ${quoted}" \
+    "Use --no-sandbox and a --user-data-dir under /spaces/."
+}
+# vscode-root:end
+
+vscode_warn_if_root() {
+  local line warned=0
+  if [ "${TEKT_VSCODE_ROOT_WARNED:-0}" = 1 ]; then
+    return 0
+  fi
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    warn "$line"
+    warned=1
+  done <<EOF
+$(vscode_root_warning_lines "$1" "$2" "${3:-}")
+EOF
+  if [ "$warned" -eq 1 ]; then
+    TEKT_VSCODE_ROOT_WARNED=1
+  fi
+}
+
+vscode_version_text() {
+  local os="$1" euid="$2" spaces="${3:-}"
+  if vscode_needs_root_flags "$os" "$euid"; then
+    local dir
+    dir="$(vscode_user_data_dir_for "$os" "$euid" "$spaces")"
+    mkdir -p "$dir" 2>/dev/null || true
+    code --no-sandbox --user-data-dir "$dir" --version 2>/dev/null | head -1
+  else
+    code --version 2>/dev/null | head -1
+  fi
+}
+
 install_vscode() {
   section "Visual Studio Code"
   local os; os="$(os_type)"
 
   if command_exists code; then
-    success "VSCode already installed — $(code --version | head -1)"
+    vscode_warn_if_root "$os" "$EUID" "${TEKT_SPACES:-}"
+    success "VSCode already installed — $(vscode_version_text "$os" "$EUID" "${TEKT_SPACES:-}")"
     return
   fi
 
@@ -867,6 +935,7 @@ EOF
   fi
 
   success "VSCode installed"
+  vscode_warn_if_root "$os" "$EUID" "${TEKT_SPACES:-}"
 }
 
 # =============================================================================
@@ -3044,7 +3113,10 @@ print_summary() {
         npm)     ver="$(npm --version)" ;;
         rclone)  ver="$(rclone version | head -1 | awk '{print $2}')" ;;
         aws)     ver="$(aws --version | awk '{print $1}')" ;;
-        code)    ver="$(code --version | head -1)" ;;
+        code)
+          vscode_warn_if_root "$(os_type)" "$EUID" "${TEKT_SPACES:-}"
+          ver="$(vscode_version_text "$(os_type)" "$EUID" "${TEKT_SPACES:-}")"
+          ;;
         docker)  ver="$(docker --version 2>/dev/null)$(docker compose version 2>/dev/null && echo ' + Compose')" ;;
         claude)  ver="$(claude --version 2>/dev/null || echo 'installed')" ;;
         *)       ver="installed" ;;
@@ -3146,7 +3218,10 @@ tekt_status() {
         npm)     ver="$(npm --version)" ;;
         rclone)  ver="$(rclone version | head -1 | awk '{print $2}')" ;;
         aws)     ver="$(aws --version | awk '{print $1}')" ;;
-        code)    ver="$(code --version | head -1)" ;;
+        code)
+          vscode_warn_if_root "$(os_type)" "$EUID" "${TEKT_SPACES:-}"
+          ver="$(vscode_version_text "$(os_type)" "$EUID" "${TEKT_SPACES:-}")"
+          ;;
         docker)  ver="$(docker --version 2>/dev/null)" ;;
         claude)  ver="$(claude --version 2>/dev/null || echo 'installed')" ;;
         gh)      ver="$(gh --version 2>/dev/null | head -1)" ;;
