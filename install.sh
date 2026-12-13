@@ -692,19 +692,58 @@ install_nvm_node() {
 # =============================================================================
 # 7. rclone
 # =============================================================================
+# Spaces use "rclone bisync --create-empty-src-dirs", which first appears in rclone 1.64.
+# Distro packages are older (Ubuntu 22.04: 1.53, Ubuntu 24.04 / Debian 12-13: 1.60), so
+# "rclone is installed" is not enough on Linux - check the version too (#93).
+RCLONE_MIN_MAJOR=1
+RCLONE_MIN_MINOR=64
+
+rclone_version_ok() {   # true when rclone is new enough for Spaces; also true when the version can't be read
+  command_exists rclone || return 1
+  local major="" minor=""
+  read -r major minor <<<"$(rclone version 2>/dev/null | sed -n '1s/^rclone v\{0,1\}\([0-9]\{1,\}\)\.\([0-9]\{1,\}\).*/\1 \2/p')" || true
+  [ -n "$major" ] || return 0
+  [ "$major" -gt "$RCLONE_MIN_MAJOR" ] || { [ "$major" -eq "$RCLONE_MIN_MAJOR" ] && [ "${minor:-0}" -ge "$RCLONE_MIN_MINOR" ]; }
+}
+
 install_rclone() {
   section "rclone"
   if command_exists rclone; then
-    success "rclone already installed — $(rclone version | head -1)"
-    return
+    if rclone_version_ok; then
+      success "rclone already installed — $(rclone version | head -1)"
+      return
+    fi
+    warn "$(rclone version | head -1) is too old for Spaces (needs ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR}+). Upgrading from rclone.org..."
+  else
+    log "Installing rclone from rclone.org..."
   fi
-
-  log "Installing rclone from rclone.org..."
   require_sudo
   $SUDO -v
-  curl https://rclone.org/install.sh | $SUDO bash
+  curl https://rclone.org/install.sh | $SUDO bash || true   # exits 3 when the newest rclone is already installed; the check below decides
 
-  success "rclone $(rclone version | head -1 | awk '{print $2}') installed"
+  # The upstream installer writes /usr/bin/rclone on Linux (/usr/local/bin on macOS).
+  # An older copy earlier on PATH - ~/.local/bin is put first by ensure_local_bin -
+  # would still be the one Spaces run, so check the copy that is actually executed.
+  hash -r 2>/dev/null || true
+  local active="" newer="" cand=""
+  active="$(command -v rclone 2>/dev/null || true)"
+  if [ -z "$active" ]; then
+    error "rclone was not found on PATH after the install. Open a new terminal, or add the folder that holds rclone to PATH."
+    return 1
+  fi
+  if ! rclone_version_ok; then
+    for cand in /usr/bin/rclone /usr/local/bin/rclone; do
+      if [ -x "$cand" ] && [ "$cand" != "$active" ]; then newer="$cand"; break; fi
+    done
+    error "rclone is still too old for Spaces: $active is $(rclone version 2>/dev/null | head -1) (needs ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR}+)."
+    if [ -n "$newer" ]; then
+      log "The newer copy is $newer ($("$newer" version 2>/dev/null | head -1)), but $active comes first on PATH."
+    fi
+    log "Fix it by removing or replacing the old copy:  rm $active"
+    if [ -n "$newer" ]; then log "or put its folder first on PATH:  export PATH=\"$(dirname "$newer"):\$PATH\""; fi
+    return 1
+  fi
+  success "rclone $(rclone version | head -1 | awk '{print $2}') installed ($active)"
 }
 
 # =============================================================================
@@ -768,12 +807,80 @@ install_s3_tools() {
 # =============================================================================
 # 5. Visual Studio Code
 # =============================================================================
+# vscode-root:begin
+# VS Code's Chromium shell refuses to start as root unless both --no-sandbox and
+# --user-data-dir are set (#86). The data directory stays under Spaces, which the
+# cloud stacks mount at /spaces/. Pure helpers: no I/O, safe to extract in tests.
+vscode_needs_root_flags() {
+  # String compare: an empty id must not count as root (`-eq` treats "" as 0).
+  [ "$1" = "linux" ] && [ "$2" = "0" ]
+}
+
+vscode_user_data_dir_for() {
+  local spaces="${3:-}"
+  if [ -n "$spaces" ]; then
+    printf '%s/vscode' "${spaces%/}"
+  else
+    printf '%s' "/spaces/vscode"
+  fi
+}
+
+# Single-quote a path so the printed command survives spaces and quotes.
+vscode_shell_quote() {
+  local s="$1"
+  s="${s//\'/\'\\\'\'}"
+  printf "'%s'" "$s"
+}
+
+vscode_root_warning_lines() {
+  local os="$1" euid="$2" spaces="${3:-}"
+  vscode_needs_root_flags "$os" "$euid" || return 0
+  local dir quoted
+  dir="$(vscode_user_data_dir_for "$os" "$euid" "$spaces")"
+  quoted="$(vscode_shell_quote "$dir")"
+  printf '%s\n' \
+    "VS Code will not start as a super user." \
+    "Start it with: code --no-sandbox --user-data-dir ${quoted}" \
+    "Use --no-sandbox and a --user-data-dir under /spaces/."
+}
+# vscode-root:end
+
+vscode_warn_if_root() {
+  local line warned=0
+  if [ "${TEKT_VSCODE_ROOT_WARNED:-0}" = 1 ]; then
+    return 0
+  fi
+  while IFS= read -r line; do
+    [ -n "$line" ] || continue
+    warn "$line"
+    warned=1
+  done <<EOF
+$(vscode_root_warning_lines "$1" "$2" "${3:-}")
+EOF
+  if [ "$warned" -eq 1 ]; then
+    TEKT_VSCODE_ROOT_WARNED=1
+  fi
+}
+
+vscode_version_text() {
+  local os="$1" euid="$2" spaces="${3:-}"
+  if vscode_needs_root_flags "$os" "$euid"; then
+    local dir
+    dir="$(vscode_user_data_dir_for "$os" "$euid" "$spaces")"
+    mkdir -p "$dir" 2>/dev/null || true
+    code --no-sandbox --user-data-dir "$dir" --version 2>/dev/null | head -1
+  else
+    code --version 2>/dev/null | head -1
+  fi
+}
+
 install_vscode() {
   section "Visual Studio Code"
   local os; os="$(os_type)"
 
   if command_exists code; then
-    success "VSCode already installed — $(code --version | head -1)"
+    vscode_warn_if_root "$os" "$EUID" "${TEKT_SPACES:-}"
+    success "VSCode already installed — $(vscode_version_text "$os" "$EUID" "${TEKT_SPACES:-}")"
     return
   fi
 
@@ -828,6 +935,7 @@ EOF
   fi
 
   success "VSCode installed"
+  vscode_warn_if_root "$os" "$EUID" "${TEKT_SPACES:-}"
 }
 
 # =============================================================================
@@ -1516,9 +1624,9 @@ setup_mcphub() {
       "args": ["-y", "@modelcontextprotocol/server-memory"]
     },
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "set-me" }
+      "type": "streamable-http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": { "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}" }
     }
   }
 }
@@ -1535,6 +1643,8 @@ services:
   mcphub:
     image: ${MCPHUB_IMAGE}
     ports: ["3000:3000"]
+    environment:
+      - GITHUB_PERSONAL_ACCESS_TOKEN
     volumes:
       - ./mcp_settings.json:/app/mcp_settings.json
       - ../workspace:/workspace
@@ -1542,6 +1652,12 @@ services:
     restart: unless-stopped
 EOF
     success "Wrote $TEKT_MCP_DIR/docker-compose.yml"
+    log "MCPHub receives GITHUB_PERSONAL_ACCESS_TOKEN from the shell that starts it. The token is not written into this file."
+  else
+    log "Leaving $TEKT_MCP_DIR/docker-compose.yml as it is."
+    log "GitHub inside MCPHub reads GITHUB_PERSONAL_ACCESS_TOKEN from the container. To forward the one you exported, add this under the mcphub service. Do not paste the token into the file:"
+    log "    environment:"
+    log "      - GITHUB_PERSONAL_ACCESS_TOKEN"
   fi
 
   if command_exists docker && docker compose version &>/dev/null; then
@@ -1670,9 +1786,13 @@ tekt_share() {
 # rclone bisync. Every Space has the same layout: docs/ knowledge/ skills/.
 # Metadata lives in <space>/.tekt-space (key=value); install.ps1 reads the same.
 # =============================================================================
+rclone_remotes_long() {  # "name:  type" per remote; falls back to bare names where --long is missing
+  rclone listremotes --long 2>/dev/null || rclone listremotes 2>/dev/null || true
+}
+
 rclone_remote_type() {   # the rclone type of a remote, or nothing when there's no such remote
   command_exists rclone || return 0
-  rclone listremotes --long 2>/dev/null | sed -n "s/^$1:[[:space:]]\{1,\}\(.*[^[:space:]]\)[[:space:]]*$/\1/p" | head -1
+  rclone_remotes_long | sed -n "s/^$1:[[:space:]]\{1,\}\(.*[^[:space:]]\)[[:space:]]*$/\1/p" | head -1
 }
 
 rclone_has_remote() {    # a remote rclone already knows about, whoever made it
@@ -1804,7 +1924,7 @@ space_add() {
     echo "    7) S3 (advanced)  8) An rclone remote you already have"
     # storage already connected in rclone is usually the right answer, so show it
     local _mine _rname
-    _mine="$(rclone listremotes --long 2>/dev/null)"
+    _mine="$(rclone_remotes_long)"
     if [ -n "$_mine" ]; then
       echo ""
       echo "  Your rclone remotes:"
@@ -1845,9 +1965,10 @@ space_add() {
     fi
   fi
 
-  if ! command_exists rclone; then
+  if ! command_exists rclone || ! rclone_version_ok; then
     install_rclone || true
     if ! command_exists rclone; then error "Spaces need rclone — install it from https://rclone.org/install/ and try again."; return 1; fi
+    if ! rclone_version_ok; then error "Spaces need rclone ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR} or newer (this is $(rclone version | head -1)). Run:  bash install.sh   (it upgrades rclone, and says so if an older copy comes first on PATH)"; return 1; fi
   fi
 
   local dir="$TEKT_SPACES/$name"
@@ -1963,6 +2084,7 @@ space_add() {
 space_sync() {
   local only="${1:-}" dir name remote folder rc=0 any=0
   if ! command_exists rclone; then error "rclone isn't installed. Run the Tekt installer first."; return 1; fi
+  if ! rclone_version_ok; then error "Spaces need rclone ${RCLONE_MIN_MAJOR}.${RCLONE_MIN_MINOR} or newer (this is $(rclone version | head -1)). Run:  bash install.sh   (it upgrades rclone, and says so if an older copy comes first on PATH)"; return 1; fi
   space_flags
   for dir in "$TEKT_SPACES"/*/; do
     dir="${dir%/}"
@@ -2013,7 +2135,7 @@ space_remotes() {
     if [ -n "$used" ]; then printf '  [ok]  %-24s %-10s Space "%s"\n' "$rname" "$rtype" "$used"
     else                printf '  [ ?]  %-24s %-10s not a Space yet\n' "$rname" "$rtype"; fi
   done <<EOF
-$(rclone listremotes --long 2>/dev/null)
+$(rclone_remotes_long)
 EOF
   if [ "$any" = 0 ]; then log "No rclone remotes yet. Add a Space and Tekt will make one:  tekt space add team drive"; return; fi
   echo ""
@@ -2342,6 +2464,18 @@ mcp_codex() {        # add|remove <name> <env> [command args...]
   {
     printf '\n[mcp_servers.%s]\ncommand = "%s"\nargs = [%s]\n' "$name" "$cmd" "$args"
     if [ -n "$env" ]; then printf 'env = { %s = "%s" }\n' "${env%%=*}" "$(printf '%s' "${env#*=}" | sed 's/[\\"]/\\&/g')"; fi
+    # pass_env is a list of names to inherit. Codex hides every other variable
+    # from the server process, which would drop GITHUB_PERSONAL_ACCESS_TOKEN
+    # before Docker's -e can forward it. The value is never written here.
+    if [ -n "${TEKT_MCP_PASS_ENV:-}" ]; then
+      local ev="" varname
+      for varname in $TEKT_MCP_PASS_ENV; do
+        case "$varname" in
+          [A-Za-z_][A-Za-z0-9_]*) ev="$ev${ev:+, }\"$varname\"" ;;
+        esac
+      done
+      if [ -n "$ev" ]; then printf 'env_vars = [%s]\n' "$ev"; fi
+    fi
   } >> "$cfg"
 }
 
@@ -2437,7 +2571,7 @@ connect_crush() {
 # =============================================================================
 catalog_tools() {    # name, command, args, needs, space_env, summary, status (\037-separated) for mcp_servers:
   awk '
-    function flush() { if (n != "") print n "\037" c "\037" a "\037" nd "\037" se "\037" s "\037" st; n = ""; c = ""; a = ""; nd = ""; se = ""; s = ""; st = "" }
+    function flush() { if (n != "") print n "\037" c "\037" a "\037" nd "\037" se "\037" s "\037" st "\037" pe; n = ""; c = ""; a = ""; nd = ""; se = ""; s = ""; st = ""; pe = "" }
     function val(line, key) { sub("^    " key ":[ \t]*\"?", "", line); sub("\"[ \t]*$", "", line); return line }
     /^mcp_servers:/ { on = 1; next }
     on && /^[^ #]/ { flush(); on = 0 }
@@ -2448,6 +2582,7 @@ catalog_tools() {    # name, command, args, needs, space_env, summary, status (\
     on && /^    space_env:/ { se = val($0, "space_env"); next }
     on && /^    summary:/   { s  = val($0, "summary"); next }
     on && /^    status:/    { st = val($0, "status"); next }
+    on && /^    pass_env:/  { pe = val($0, "pass_env"); next }
     END { flush() }
   ' "$1"
 }
@@ -2485,7 +2620,7 @@ tool_shelf() {
 }
 
 tool_add() {
-  local name="" space="" only_app="" cat entry cmd args needs senv summary status env="" app added=0
+  local name="" space="" only_app="" cat entry cmd args needs senv summary status passenv="" env="" app added=0
   while [ $# -gt 0 ]; do
     case "$1" in
       --app) only_app="${2:-}"; shift; [ $# -gt 0 ] && shift ;;
@@ -2496,7 +2631,7 @@ tool_add() {
   if ! cat="$(tekt_catalog_file)"; then error "Couldn't read the catalog. Check your connection and try again."; return 1; fi
   entry="$(catalog_tools "$cat" | awk -F '\037' -v n="$name" '$1 == n')"
   if [ -z "$entry" ]; then error "'$name' isn't on the shelf. See:  tekt tool shelf"; return 1; fi
-  IFS=$'\037' read -r _ cmd args needs senv summary status <<<"$entry"
+  IFS=$'\037' read -r _ cmd args needs senv summary status passenv <<<"$entry"
   if [ "$status" = default ]; then log "'$name' is how Tekt connects your Spaces already. Run:  tekt connect"; return 0; fi
   if [ -z "$cmd" ] || [ "$status" != available ]; then warn "'$name' isn't available yet; it's still being curated."; return 1; fi
   if [ -n "$needs" ] && ! command_exists "$needs"; then
@@ -2528,12 +2663,15 @@ tool_add() {
     if [ -n "$only_app" ] && [ "$only_app" != "$app" ]; then continue; fi
     tool_app_present "$app" || continue
     # registered as tekt-<name>, so Tekt never replaces (or removes) a server you added yourself
+    # pass_env is names only (Codex env_vars). It is not a KEY=VALUE.
+    TEKT_MCP_PASS_ENV="${passenv:-}"
     if mcp_apply add "$app" "tekt-$name" "$env" "$cmd" ${argv[@]+"${argv[@]}"} 2>/dev/null; then
       success "$(tool_app_label "$app") can use $name"; added=1
     else
       warn "Couldn't add $name to $(tool_app_label "$app") (its config may have comments or invalid JSON; it was left alone)."
     fi
   done
+  TEKT_MCP_PASS_ENV=""
   if [ "$added" -eq 0 ]; then warn "No AI app found to add it to. Install Claude Code, Codex or another app first."; return 1; fi
   if [ -n "$env" ]; then
     log "Its memory lives in the $space Space (${env#*=}). After  tekt space sync $space  everyone's AI shares it."
@@ -2975,7 +3113,10 @@ print_summary() {
         npm)     ver="$(npm --version)" ;;
         rclone)  ver="$(rclone version | head -1 | awk '{print $2}')" ;;
         aws)     ver="$(aws --version | awk '{print $1}')" ;;
-        code)    ver="$(code --version | head -1)" ;;
+        code)
+          vscode_warn_if_root "$(os_type)" "$EUID" "${TEKT_SPACES:-}"
+          ver="$(vscode_version_text "$(os_type)" "$EUID" "${TEKT_SPACES:-}")"
+          ;;
         docker)  ver="$(docker --version 2>/dev/null)$(docker compose version 2>/dev/null && echo ' + Compose')" ;;
         claude)  ver="$(claude --version 2>/dev/null || echo 'installed')" ;;
         *)       ver="installed" ;;
@@ -3077,7 +3218,10 @@ tekt_status() {
         npm)     ver="$(npm --version)" ;;
         rclone)  ver="$(rclone version | head -1 | awk '{print $2}')" ;;
         aws)     ver="$(aws --version | awk '{print $1}')" ;;
-        code)    ver="$(code --version | head -1)" ;;
+        code)
+          vscode_warn_if_root "$(os_type)" "$EUID" "${TEKT_SPACES:-}"
+          ver="$(vscode_version_text "$(os_type)" "$EUID" "${TEKT_SPACES:-}")"
+          ;;
         docker)  ver="$(docker --version 2>/dev/null)" ;;
         claude)  ver="$(claude --version 2>/dev/null || echo 'installed')" ;;
         gh)      ver="$(gh --version 2>/dev/null | head -1)" ;;
@@ -3322,6 +3466,10 @@ main() {
 # =============================================================================
 # Entry point — subcommand dispatch
 # =============================================================================
+# Tests source this file with TEKT_SOURCE_ONLY=1 and call helpers directly.
+if [ "${TEKT_SOURCE_ONLY:-}" = 1 ]; then
+  return 0 2>/dev/null || exit 0
+fi
 case "${1:-}" in
   status)
     tekt_status

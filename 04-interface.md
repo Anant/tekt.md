@@ -165,7 +165,7 @@ Three tiers, in order of preference:
 | **Funnel (public via Tailscale)** | `tailscale funnel --bg 3080` | Anyone with the URL (HTTPS, Tailscale-terminated) |
 | **ngrok (public, ephemeral)** | `ngrok http 3080` | Anyone with the URL, until you Ctrl-C |
 
-Or just: `bash install.sh share <port>` — Tailscale Serve if your tailnet is up, ngrok otherwise.
+Or just: `bash install.sh share <port>` — Tailscale Serve if your tailnet is up, ngrok otherwise. Installing Tailscale only puts the client on the machine. It does not run `tailscale up` or join a tailnet; `share` uses Serve only when a tailnet is already up.
 
 **Before you share anything:**
 

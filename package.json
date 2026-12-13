@@ -6,6 +6,8 @@
     "profile": "node scripts/sync-profile.js",
     "profile:check": "node scripts/sync-profile.js --check",
     "catalog:check": "node scripts/check-catalog.js",
+    "test": "node --test tests/catalog.test.js && bash tests/run.sh",
+    "test:windows-install": "pwsh -NoProfile -File scripts/test-windows-install.ps1",
     "prebuild": "npm run profile",
     "build": "eleventy",
     "start": "npm run profile && eleventy --serve"

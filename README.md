@@ -74,7 +74,7 @@ Share the `Tekt/team` folder from Google Drive the way you share anything, then 
 
 ## Roadmap
 
-Where the belt is headed: a modular framework of providers, knowledge, agents, communication and cloud. You plug in the models, then orchestrate, build and empower your own workflows. The iteration-by-iteration plan is in [`.manage/2026.09.10.iterations.plan.md`](https://github.com/Anant/tekt.md/blob/main/.manage/2026.09.10.iterations.plan.md).
+Where the belt is headed: a modular framework of providers, knowledge, agents, communication and cloud. You plug in the models, then orchestrate, build and empower your own workflows. The current wave plan is [`ROADMAP.md`](https://github.com/Anant/tekt.md/blob/dev/ROADMAP.md). The iteration-by-iteration plan is in [`.manage/2026.09.10.iterations.plan.md`](https://github.com/Anant/tekt.md/blob/main/.manage/2026.09.10.iterations.plan.md).
 
 ![Tekt framework roadmap: tekt/ai/providers, tekt/knowledge, tekt/agents, tekt/communication, tekt/cloud and tekt/framework](./tekt.roadmap.png)
 
