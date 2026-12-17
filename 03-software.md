@@ -193,20 +193,20 @@ omp
 
 On first run omp inherits the MCP servers and skills already set up for Claude Code and Codex, so `tekt connect` and your shared skills reach it with no extra step. Upstream: [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) (MIT).
 
-## MCP servers — one hub, four locals, HTTPS out
+## MCP servers — one hub, HTTPS out
 
 Instead of wiring MCP servers into each agent and UI separately, Tekt runs **MCPHub** ([samanhappy/mcphub](https://github.com/samanhappy/mcphub), Apache-2.0) as the single aggregation point. Every client — LibreChat, n8n, Claude Code, OpenClaw, ZeroClaw — connects to one Streamable HTTP endpoint and sees every tool.
 
 ### The curated four
 
-Defined in `~/Tekt/Instances/<hostname>/mcp/mcp_settings.json` (created by `bash install.sh` and listed in `tekt.catalog.yaml`). All four run **locally inside the hub**, operating on your machine's Tekt workspace:
+Defined in `~/Tekt/Instances/<hostname>/mcp/mcp_settings.json` (created by `bash install.sh` and listed in `tekt.catalog.yaml`). `filesystem`, `fetch` and `memory` run locally inside the hub, on your machine's Tekt workspace. `github` is GitHub's official MCP server, [`github/github-mcp-server`](https://github.com/github/github-mcp-server). The hub calls its remote endpoint. `tekt tool add github` runs the pinned image `ghcr.io/github/github-mcp-server:2.3.0` on the host, which needs Docker. Set `GITHUB_PERSONAL_ACCESS_TOKEN`, or use the OAuth login documented in the catalog.
 
 | Server | Package | What it gives your agents |
 | --- | --- | --- |
 | `filesystem` | `@modelcontextprotocol/server-filesystem` | Read/write the instance workspace |
 | `fetch` | `mcp-server-fetch` (uvx) | Fetch and convert web content |
 | `memory` | `@modelcontextprotocol/server-memory` | Persistent knowledge-graph memory |
-| `github` | `@modelcontextprotocol/server-github` | Repos, issues, PRs (needs a PAT) |
+| `github` | `github/github-mcp-server` | Repos, issues, PRs (needs a PAT) |
 
 Four is the starting count, not a limit — add or swap servers by editing `mcp_settings.json` (or the dashboard); MCPHub hot-reloads without downtime.
 
@@ -238,9 +238,9 @@ cat > mcp_settings.json <<'EOF'
       "args": ["-y", "@modelcontextprotocol/server-memory"]
     },
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "set-me" }
+      "type": "streamable-http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": { "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}" }
     }
   }
 }
@@ -251,6 +251,8 @@ services:
   mcphub:
     image: samanhappy/mcphub:latest
     ports: ["3000:3000"]
+    environment:
+      - GITHUB_PERSONAL_ACCESS_TOKEN
     volumes:
       - ./mcp_settings.json:/app/mcp_settings.json
       - ../workspace:/workspace
