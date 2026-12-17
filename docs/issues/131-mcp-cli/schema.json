@@ -34,14 +34,14 @@
     "httpsUrl": {
       "type": "string",
       "minLength": 1,
-      "pattern": "^https://\\S+$",
-      "description": "Absolute HTTPS URL."
+      "pattern": "^https://[A-Za-z0-9._~-]+(?::[0-9]+)?(?:[/?#]\\S*)?$",
+      "description": "Absolute HTTPS URL. A port, when present, is digits only."
     },
     "pinnedUrl": {
       "type": "string",
       "minLength": 1,
-      "pattern": "^https://\\S*[0-9a-fA-F]{40}\\S*$",
-      "description": "HTTPS URL that includes the pinned 40-character commit SHA."
+      "pattern": "^https://[A-Za-z0-9._~-]+(?::[0-9]+)?/(?:[^/?#\\s]+/)*?(?:(?:tree|blob|commit)/[0-9a-fA-F]{40}|[^/?#\\s]*@[0-9a-fA-F]{40})(?=/|$|[?#])(?:/[^?#\\s]*)?(?:\\?[^#\\s]*)?(?:#\\S*)?$",
+      "description": "HTTPS URL pinned to a 40-character commit SHA in its own path segment: /tree/, /blob/, or /commit/<sha>, or @<sha>. A branch name, filename, query, or fragment that merely contains 40 hex characters is not a pin."
     },
     "notVerified": {
       "const": "not verified"
@@ -227,7 +227,7 @@
         },
         "not_verified": {
           "type": "array",
-          "description": "Field names whose value is \"not verified\", including nested agent_drivable keys.",
+          "description": "Field names whose value is exactly \"not verified\", including nested agent_drivable keys. Do not list a field that has been filled in.",
           "items": {
             "type": "string",
             "minLength": 1

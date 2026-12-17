@@ -367,3 +367,96 @@ test("invalid YAML exits 1", () => {
   assert.equal(result.status, 1);
   assert.match(result.stderr, /candidates check failed/);
 });
+
+test("full timestamps stay strings and fail the date check", () => {
+  const unquoted = EXAMPLE_YAML.replace(
+    'stars_checked: "2020-06-01"',
+    "stars_checked: 2020-06-01T23:00:00-05:00"
+  );
+  const unquotedResult = check(unquoted, "timestamp-plain.yaml");
+  assert.equal(unquotedResult.status, 1);
+  assert.match(unquotedResult.stderr, /stars_checked/);
+  assert.doesNotMatch(unquotedResult.stderr, /2020-06-02/);
+
+  const quoted = EXAMPLE_YAML.replace(
+    'stars_checked: "2020-06-01"',
+    'stars_checked: "2020-06-01T23:00:00-05:00"'
+  );
+  const quotedResult = check(quoted, "timestamp-quoted.yaml");
+  assert.equal(quotedResult.status, 1);
+  assert.match(quotedResult.stderr, /stars_checked/);
+});
+
+test("pinned URL requires the SHA as its own path segment", () => {
+  const sha = "0123456789abcdef0123456789abcdef01234567";
+  const doc = loadExample();
+  doc.surface = [
+    {
+      harness: "hermes",
+      name: "terminal",
+      type: "builtin-tool",
+      default: "on",
+      source: `https://github.com/example/hermes/blob/backport-${sha}/README.md`,
+    },
+  ];
+  const branch = checkDoc(doc, "branch-sha.yaml");
+  assert.equal(branch.status, 1);
+  assert.match(branch.stderr, /surface\[0\]\.source/);
+
+  doc.surface[0].source = `https://github.com/example/hermes/README.md?rev=${sha}`;
+  const query = checkDoc(doc, "query-sha.yaml");
+  assert.equal(query.status, 1);
+  assert.match(query.stderr, /surface\[0\]\.source/);
+
+  doc.surface[0].source = `https://github.com/example/hermes@${sha}`;
+  const atSha = checkDoc(doc, "at-sha.yaml");
+  assert.equal(atSha.status, 0, atSha.stderr);
+
+  doc.surface[0].source = `https://github.com/example/hermes/commit/${sha}`;
+  const commit = checkDoc(doc, "commit-sha.yaml");
+  assert.equal(commit.status, 0, commit.stderr);
+});
+
+test("not_verified entry for a filled field exits 1", () => {
+  const doc = loadExample();
+  doc.candidates[0].license = "MIT";
+  doc.candidates[0].not_verified = ["license"];
+  const result = checkDoc(doc, "stale-license.yaml");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /not_verified lists "license" but that field is not "not verified"/);
+
+  const nested = loadExample();
+  nested.candidates[0].agent_drivable.noninteractive = "yes";
+  nested.candidates[0].not_verified = ["noninteractive"];
+  const nestedResult = checkDoc(nested, "stale-nested.yaml");
+  assert.equal(nestedResult.status, 1);
+  assert.match(nestedResult.stderr, /not_verified lists "noninteractive" but that field is not "not verified"/);
+});
+
+test("https URL port must be digits", () => {
+  const bad = loadExample();
+  bad.candidates[0].repo = "https://github.com:abc/example/repo";
+  const badResult = checkDoc(bad, "bad-port.yaml");
+  assert.equal(badResult.status, 1);
+  assert.match(badResult.stderr, /candidates\[0\]\.repo/);
+
+  const good = loadExample();
+  good.candidates[0].repo = "https://github.com:443/example/repo";
+  const goodResult = checkDoc(good, "digit-port.yaml");
+  assert.equal(goodResult.status, 0, goodResult.stderr);
+
+  const pinned = loadExample();
+  const sha = "0123456789abcdef0123456789abcdef01234567";
+  pinned.surface = [
+    {
+      harness: "hermes",
+      name: "terminal",
+      type: "builtin-tool",
+      default: "on",
+      source: `https://github.com:abc/example/hermes/blob/${sha}/README.md`,
+    },
+  ];
+  const pinnedResult = checkDoc(pinned, "pinned-bad-port.yaml");
+  assert.equal(pinnedResult.status, 1);
+  assert.match(pinnedResult.stderr, /surface\[0\]\.source/);
+});

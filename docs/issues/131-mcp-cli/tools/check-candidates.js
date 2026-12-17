@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Validates #131 candidate YAML files against schema.json plus the evaluation rules:
 // track A candidates need stars > 100, stars_checked is not in the future, every
-// "not verified" value is listed in not_verified, env entries are names, and no
-// string carries a common token prefix. Duplicate repo values across files are
-// warnings (the same repo may repeat inside one file, as a monorepo does).
+// "not verified" value is listed in not_verified and that list names only those
+// fields, env entries are names, and no string carries a common token prefix.
+// Duplicate repo values across files are warnings (the same repo may repeat
+// inside one file, as a monorepo does).
 //
 //   node docs/issues/131-mcp-cli/tools/check-candidates.js [files...]
 //
@@ -41,20 +42,6 @@ function isIsoDate(value) {
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
-}
-
-// js-yaml turns an unquoted YYYY-MM-DD into a Date. Keep the calendar day in UTC.
-function normalize(value) {
-  if (value instanceof Date) {
-    return Number.isNaN(value.getTime()) ? value : value.toISOString().slice(0, 10);
-  }
-  if (Array.isArray(value)) return value.map(normalize);
-  if (value && typeof value === "object") {
-    const out = {};
-    for (const [key, child] of Object.entries(value)) out[key] = normalize(child);
-    return out;
-  }
-  return value;
 }
 
 function deref(schema, root) {
@@ -209,11 +196,15 @@ function ruleErrors(doc) {
       if (typeof rec.stars_checked === "string" && isIsoDate(rec.stars_checked) && rec.stars_checked > todayIso()) {
         errors.push(`${where}: stars_checked ${rec.stars_checked} is in the future`);
       }
-      const listed = new Set(Array.isArray(rec.not_verified) ? rec.not_verified : []);
+      const listed = new Set(Array.isArray(rec.not_verified) ? rec.not_verified.filter((key) => typeof key === "string") : []);
       const found = [];
       notVerifiedKeys(rec, found);
-      for (const key of found) {
+      const foundSet = new Set(found);
+      for (const key of foundSet) {
         if (!listed.has(key)) errors.push(`${where}: "${key}" is "not verified" but absent from not_verified`);
+      }
+      for (const key of listed) {
+        if (!foundSet.has(key)) errors.push(`${where}: not_verified lists "${key}" but that field is not "not verified"`);
       }
       if (Array.isArray(rec.env)) {
         rec.env.forEach((entry, envIndex) => {
@@ -251,9 +242,11 @@ function displayPath(file) {
 }
 
 function loadDocument(file) {
-  const parsed = yaml.load(fs.readFileSync(file, "utf8"));
+  // JSON_SCHEMA leaves unquoted dates and timestamps as strings. The default
+  // schema turns them into Date objects, and a UTC conversion can shift the day.
+  const parsed = yaml.load(fs.readFileSync(file, "utf8"), { schema: yaml.JSON_SCHEMA });
   if (parsed == null) return { error: "document is empty" };
-  return { doc: normalize(parsed) };
+  return { doc: parsed };
 }
 
 function defaultFiles() {
