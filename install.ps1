@@ -814,14 +814,15 @@ function Setup-McpHub {
     "fetch": { "command": "uvx", "args": ["mcp-server-fetch"] },
     "memory": { "command": "npx", "args": ["-y", "@modelcontextprotocol/server-memory"] },
     "github": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"],
-      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "set-me" }
+      "type": "streamable-http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": { "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}" }
     }
   }
 }
 '@ | Set-Content -Path $settings -Encoding UTF8
         Success "Wrote curated MCP config -> $settings"
+        Log "GitHub uses the official remote server. MCPHub reads GITHUB_PERSONAL_ACCESS_TOKEN from the environment. The token is not written into this file."
     }
 
     $compose = Join-Path $TektMcpDir "docker-compose.yml"
@@ -832,6 +833,8 @@ services:
   mcphub:
     image: $McpHubImage
     ports: ["3000:3000"]
+    environment:
+      - GITHUB_PERSONAL_ACCESS_TOKEN
     volumes:
       - ./mcp_settings.json:/app/mcp_settings.json
       - ../workspace:/workspace
@@ -839,6 +842,12 @@ services:
     restart: unless-stopped
 "@ | Set-Content -Path $compose -Encoding UTF8
         Success "Wrote $compose"
+        Log "MCPHub receives GITHUB_PERSONAL_ACCESS_TOKEN from the shell that starts it. The token is not written into this file."
+    } else {
+        Log "Leaving $compose as it is."
+        Log "GitHub inside MCPHub reads GITHUB_PERSONAL_ACCESS_TOKEN from the container. To forward the one you exported, add this under the mcphub service. Do not paste the token into the file:"
+        Log "    environment:"
+        Log "      - GITHUB_PERSONAL_ACCESS_TOKEN"
     }
 
     if (Test-Cmd "docker") {
