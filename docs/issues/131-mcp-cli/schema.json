@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Anant/tekt.md/blob/dev/docs/issues/131-mcp-cli/schema.json",
+  "title": "tekt.md MCP and CLI evaluation candidate file",
+  "description": "One YAML document for issue 131. snapshot, candidates, and excluded are required. surface is used by track B files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["snapshot", "candidates", "excluded"],
+  "properties": {
+    "snapshot": { "$ref": "#/$defs/snapshot" },
+    "candidates": {
+      "type": "array",
+      "description": "Records still under consideration. Every track A record here must have stars greater than 100; a lower count belongs in excluded.",
+      "items": { "$ref": "#/$defs/record" }
+    },
+    "excluded": {
+      "type": "array",
+      "description": "Records considered and set aside, with exclusion_reason when known.",
+      "items": { "$ref": "#/$defs/record" }
+    },
+    "surface": {
+      "type": "array",
+      "description": "Track B harness surface items. Omit the field on files that do not describe a harness surface.",
+      "items": { "$ref": "#/$defs/surfaceItem" }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Calendar date in YYYY-MM-DD."
+    },
+    "httpsUrl": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://\\S+$",
+      "description": "Absolute HTTPS URL."
+    },
+    "pinnedUrl": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https://\\S*[0-9a-fA-F]{40}\\S*$",
+      "description": "HTTPS URL that includes the pinned 40-character commit SHA."
+    },
+    "notVerified": {
+      "const": "not verified"
+    },
+    "yesNoUnverified": {
+      "enum": ["yes", "no", "not verified"]
+    },
+    "envName": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "description": "Environment variable name only. No value and no '='."
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checked", "method"],
+      "properties": {
+        "checked": {
+          "description": "Date the snapshot was taken.",
+          "$ref": "#/$defs/date"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How this file was produced, including any source that could not be reached."
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One evaluation candidate. A value of \"not verified\" means that field was not read; list the field name in not_verified.",
+      "required": [
+        "name",
+        "repo",
+        "stars",
+        "stars_checked",
+        "license",
+        "install",
+        "platforms",
+        "mcp",
+        "cli",
+        "track",
+        "source"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repo": {
+          "description": "Repository HTTPS URL.",
+          "$ref": "#/$defs/httpsUrl"
+        },
+        "stars": {
+          "description": "Integer star count, or \"not verified\".",
+          "oneOf": [
+            { "type": "integer", "minimum": 0 },
+            { "$ref": "#/$defs/notVerified" }
+          ]
+        },
+        "stars_checked": {
+          "description": "Date the star count was read. Not in the future.",
+          "$ref": "#/$defs/date"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX id from the LICENSE file, or \"not verified\"."
+        },
+        "install": {
+          "type": "string",
+          "minLength": 1,
+          "description": "How to install it, or \"not verified\"."
+        },
+        "platforms": {
+          "description": "Platforms this runs on, or \"not verified\".",
+          "oneOf": [
+            { "$ref": "#/$defs/notVerified" },
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "enum": ["linux", "macos", "windows", "wsl2", "docker", "hosted"]
+              }
+            }
+          ]
+        },
+        "mcp": {
+          "type": "boolean",
+          "description": "True when this is an MCP server."
+        },
+        "cli": {
+          "type": "boolean",
+          "description": "True when a coding agent can drive it from the CLI."
+        },
+        "track": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "One or more of A (popular MCP servers), B (harness surface), and C (agent-drivable CLIs).",
+          "items": { "enum": ["A", "B", "C"] }
+        },
+        "source": {
+          "type": "array",
+          "minItems": 1,
+          "description": "URLs the record was read from.",
+          "items": { "$ref": "#/$defs/httpsUrl" }
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{40}$",
+          "description": "40-character SHA that was read."
+        },
+        "license_class": {
+          "enum": ["osi", "source-available", "proprietary", "unknown"]
+        },
+        "kind": {
+          "enum": ["mcp-server", "cli", "harness", "library", "list"]
+        },
+        "transport": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["stdio", "streamable-http", "sse"] }
+        },
+        "needs_account": {
+          "description": "Whether an account or API key is required, or \"not verified\".",
+          "oneOf": [
+            { "type": "boolean" },
+            { "$ref": "#/$defs/notVerified" }
+          ]
+        },
+        "env": {
+          "type": "array",
+          "description": "Environment variable names only. Omit when unknown.",
+          "items": { "$ref": "#/$defs/envName" }
+        },
+        "maintainer": {
+          "enum": ["vendor-official", "org", "individual"]
+        },
+        "last_push": { "$ref": "#/$defs/date" },
+        "archived": { "type": "boolean" },
+        "stars_scope": {
+          "enum": ["repo", "monorepo"],
+          "description": "repo for a dedicated repository; monorepo when stars belong to a parent repository."
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seen_in": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Harness keys that reference this candidate.",
+          "items": { "enum": ["hermes", "openclaw", "openmausbot", "rakazo"] }
+        },
+        "agent_drivable": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Whether a coding agent can drive this from the terminal.",
+          "properties": {
+            "noninteractive": { "$ref": "#/$defs/yesNoUnverified" },
+            "machine_output": { "$ref": "#/$defs/yesNoUnverified" },
+            "exit_codes": { "$ref": "#/$defs/yesNoUnverified" },
+            "auth_via_env": { "$ref": "#/$defs/yesNoUnverified" }
+          }
+        },
+        "on_shelf": {
+          "type": "string",
+          "minLength": 1,
+          "description": "tekt.catalog.yaml key when this is already on a shelf."
+        },
+        "related_issue": {
+          "type": "string",
+          "pattern": "^#[0-9]+$",
+          "description": "Related issue number, for example \"#112\". Quote it in YAML."
+        },
+        "exclusion_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "not_verified": {
+          "type": "array",
+          "description": "Field names whose value is \"not verified\", including nested agent_drivable keys.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "surfaceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One out-of-the-box tool or CLI capability of a track B harness.",
+      "required": ["harness", "name", "type", "default", "source"],
+      "properties": {
+        "harness": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "builtin-tool",
+            "toolset",
+            "bundled-mcp",
+            "mcp-client",
+            "skill",
+            "cli-command",
+            "external-cli",
+            "plugin"
+          ]
+        },
+        "default": {
+          "enum": ["on", "opt-in", "not verified"]
+        },
+        "source": {
+          "description": "URL of the source that was read, pinned to a commit SHA.",
+          "$ref": "#/$defs/pinnedUrl"
+        }
+      }
+    }
+  }
+}
