@@ -1,0 +1,2117 @@
+# MCP-05 (#136, epic #131): out-of-the-box tool and CLI surface of OpenMausBot and Rakazo.
+# Research artifact, not a catalog change. See ../track-b-openmausbot-rakazo.md.
+# Generated from source reading on 2026-12-17; every source link is pinned to the commit read.
+snapshot:
+  checked: '2026-12-17'
+  method: 'Read source only at pinned commits: milind-soni/OpenMausBot@7272536473671d58babe5bc4b557d2dd73ef65c4 and elie222/rakazo@3eae382bfe082ec9d552476c7aada6805a5408fc
+    (shallow fetch, nothing built, installed or run). Stars, fork flag and dates from the GitHub search API; npm metadata from registry.npmjs.org;
+    licences of external components from their license files at HEAD. OpenMausBot agents-tool defaults come from the pinned catalog goldens (server/drivers/agents-catalog-goldens/profiles.json,
+    ''default'' profile).'
+candidates:
+- name: OpenMausBot
+  repo: https://github.com/milind-soni/OpenMausBot
+  stars: 32650
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install -g openmausbot (Node.js 24+), or npx openmausbot; desktop app; Docker image (Dockerfile, compose.yaml)
+  platforms:
+  - linux
+  - macos
+  - windows
+  - docker
+  - hosted
+  mcp: true
+  cli: true
+  track:
+  - A
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/NOTICE#L1-L2
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/LICENSING.md#L1-L12
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L1-L16
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/mcp-server.md#L1-L14
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/scripts/build-npm-package.mjs#L51
+  - https://registry.npmjs.org/openmausbot
+  commit: 7272536473671d58babe5bc4b557d2dd73ef65c4
+  license_class: osi
+  kind: harness
+  transport:
+  - stdio
+  needs_account: true
+  env:
+  - OPENMAUSBOT_URL
+  - OPENMAUSBOT_TOKEN
+  - OMB_PORT
+  - OMB_DATA_DIR
+  - OPENMAUSBOT_MCP_TIMEOUT_MS
+  maintainer: individual
+  last_push: '2026-12-17'
+  archived: false
+  stars_scope: repo
+  category: agent harness
+  seen_in:
+  - openmausbot
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  notes: 'Upstream, not a mirror: fork=false, the oldest and by far the most-starred OpenMausBot repository (search returned 116 by name, the
+    next at 156 stars is the same owner''s openmausbot-teams); Rakazo''s NOTICE and the npm package both point here. Apache-2.0 except enterprise/,
+    which is source-available under the OpenMausBot Enterprise License (LICENSING.md). The Grok Build engine runs Cursor''s proprietary @cursor/sdk
+    (NOTICE). Needs an AI provider sign-in or key.'
+- name: Rakazo
+  repo: https://github.com/elie222/rakazo
+  stars: 12020
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install --global @rakazo/cli (Node.js 24+) for the CLI; server via published Docker Compose images (install-images.sh, not run
+    here); desktop via winget or Snap
+  platforms:
+  - linux
+  - macos
+  - windows
+  - docker
+  - hosted
+  mcp: true
+  cli: true
+  track:
+  - A
+  - B
+  - C
+  source:
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/NOTICE#L1-L10
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/LICENSE#L1-L3
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/apps/cli/package.json#L19-L21
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/bot-api.md#L109-L153
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/server.json
+  - https://registry.npmjs.org/@rakazo%2fcli
+  commit: 3eae382bfe082ec9d552476c7aada6805a5408fc
+  license_class: osi
+  kind: harness
+  transport:
+  - streamable-http
+  needs_account: true
+  env:
+  - RAKAZO_URL
+  - RAKAZO_API_KEY
+  maintainer: individual
+  last_push: '2026-12-17'
+  archived: false
+  stars_scope: repo
+  category: agent harness
+  seen_in:
+  - rakazo
+  related_issue: '#127'
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  notes: 'Upstream, not a mirror: fork=false, created 2026-08-13, the only Rakazo repository with stars (search returned 140 by name, all others
+    at 0); homepage rakazo.com; server.json and the npm package point here. Exit codes are 0 or 1 only. Its MCP server is remote only (https://app.rakazo.com/api/mcp
+    or a self-hosted /api/mcp); there is no stdio mode.'
+- name: agent-browser
+  repo: https://github.com/vercel-labs/agent-browser
+  stars: 56439
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install -g agent-browser (OpenMausBot image, v0.45.0); sha256-pinned release binary (Rakazo computer image)
+  platforms: not verified
+  mcp: true
+  cli: true
+  track:
+  - A
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L99-L114
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/browser-engine.ts#L678
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L206-L207
+  - https://registry.npmjs.org/agent-browser
+  transport:
+  - stdio
+  kind: cli
+  maintainer: org
+  license_class: osi
+  archived: false
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: OpenMausBot runs it as a stdio MCP server (agent-browser mcp --tools core). license read from the repository's license file at HEAD on
+    2026-12-17.
+  not_verified:
+  - platforms
+- name: GitHub CLI (gh)
+  repo: https://github.com/cli/cli
+  stars: 47594
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: sha256-pinned release binary v2.104.0 in the Rakazo computer image
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L192-L204
+  kind: cli
+  maintainer: vendor-official
+  license_class: osi
+  needs_account: true
+  seen_in:
+  - rakazo
+  notes: Not found in OpenMausBot's Dockerfile. license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: ripgrep
+  repo: https://github.com/BurntSushi/ripgrep
+  stars: 71064
+  stars_checked: '2026-12-17'
+  license: Unlicense OR MIT
+  install: Debian package ripgrep in both images
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L109
+  kind: cli
+  maintainer: individual
+  license_class: osi
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: Dual licensed per COPYING. license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: fd
+  repo: https://github.com/sharkdp/fd
+  stars: 45412
+  stars_checked: '2026-12-17'
+  license: MIT OR Apache-2.0
+  install: Debian package fd-find in both images (linked as fd)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245-L247
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L110
+  kind: cli
+  maintainer: individual
+  license_class: osi
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: LICENSE-MIT and LICENSE-APACHE. license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: jq
+  repo: https://github.com/jqlang/jq
+  stars: 36609
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: Debian package jq in both images
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L101
+  kind: cli
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: COPYING is MIT text plus notices for bundled code; GitHub's API reports NOASSERTION.
+  not_verified:
+  - platforms
+  archived: false
+- name: uv
+  repo: https://github.com/astral-sh/uv
+  stars: 93367
+  stars_checked: '2026-12-17'
+  license: MIT OR Apache-2.0
+  install: release tarball in both images (OpenMausBot 0.13.4; Rakazo 0.12.19, sha256-checked)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L150-L164
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L177-L190
+  kind: cli
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: git
+  repo: https://github.com/git/git
+  stars: 64812
+  stars_checked: '2026-12-17'
+  license: GPL-2.0-only
+  install: Debian package git in both images
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L82-L86
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L100
+  kind: cli
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: github.com/git/git is the project's GitHub mirror; COPYING states GPL version 2 only.
+  not_verified:
+  - platforms
+  archived: false
+- name: FFmpeg
+  repo: https://github.com/FFmpeg/FFmpeg
+  stars: 69703
+  stars_checked: '2026-12-17'
+  license: LGPL-2.1-or-later
+  install: Debian package ffmpeg in the OpenMausBot image (used by the video-studio skill)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L150-L157
+  kind: cli
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - openmausbot
+  notes: 'LICENSE.md: LGPL v2.1+ by default; GPL v2+ when built with --enable-gpl (distribution builds may differ).'
+  not_verified:
+  - platforms
+  archived: false
+- name: pandoc
+  repo: https://github.com/jgm/pandoc
+  stars: 47313
+  stars_checked: '2026-12-17'
+  license: GPL-2.0-or-later
+  install: Debian package pandoc in the Rakazo computer image
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L107
+  kind: cli
+  maintainer: individual
+  license_class: osi
+  seen_in:
+  - rakazo
+  notes: COPYING.md is GPL v2; README badge says GPLv2+.
+  not_verified:
+  - platforms
+  archived: false
+- name: ImageMagick
+  repo: https://github.com/ImageMagick/ImageMagick
+  stars: 18106
+  stars_checked: '2026-12-17'
+  license: ImageMagick
+  install: Debian package imagemagick in the Rakazo computer image
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L77
+  kind: cli
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - rakazo
+  notes: LICENSE is the ImageMagick License (SPDX id ImageMagick).
+  not_verified:
+  - platforms
+  archived: false
+- name: bubblewrap
+  repo: https://github.com/containers/bubblewrap
+  stars: 9926
+  stars_checked: '2026-12-17'
+  license: not verified
+  install: Debian package bubblewrap in the OpenMausBot server image (the bot sandbox)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L250-L256
+  kind: cli
+  maintainer: org
+  seen_in:
+  - openmausbot
+  notes: COPYING holds the LGPL v2.1 text; whether 'or later' applies was not checked.
+  not_verified:
+  - license
+  - platforms
+  archived: false
+- name: Codex CLI
+  repo: https://github.com/openai/codex
+  stars: 138911
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install -g @openai/codex
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/codex.ts#L200-L204
+  - https://registry.npmjs.org/@openai%2fcodex
+  kind: harness
+  maintainer: vendor-official
+  license_class: osi
+  needs_account: true
+  seen_in:
+  - openmausbot
+  notes: OpenMausBot engine; also baked into its Cloud home image. MCP-server mode not examined here. license read from the repository's license
+    file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: Gemini CLI
+  repo: https://github.com/google-gemini/gemini-cli
+  stars: 110035
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install -g @google/gemini-cli
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/gemini.ts#L47-L63
+  kind: harness
+  maintainer: vendor-official
+  license_class: osi
+  needs_account: true
+  env:
+  - GEMINI_API_KEY
+  - GOOGLE_API_KEY
+  seen_in:
+  - openmausbot
+  notes: OpenMausBot ACP engine (gemini --acp). license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: Pi coding agent
+  repo: https://github.com/earendil-works/pi
+  stars: 127513
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: npm install -g @earendil-works/pi-coding-agent (OpenMausBot engine); @earendil-works/pi-agent-core, pi-ai, pi-codemode as libraries
+    (Rakazo)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/pi.ts#L84-L88
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/adapters/package.json#L43-L46
+  kind: harness
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: Rakazo's own bot runtime is built on Pi libraries (packages/adapters/src/runtime/pi). license read from the repository's license file
+    at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: oh-my-pi
+  repo: https://github.com/can1357/oh-my-pi
+  stars: 41315
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: npm install -g @oh-my-pi/pi-coding-agent
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/omp.ts#L44-L53
+  kind: harness
+  maintainer: individual
+  license_class: osi
+  seen_in:
+  - openmausbot
+  notes: license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: Kimi Code CLI
+  repo: https://github.com/MoonshotAI/kimi-code
+  stars: 8459
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash (OpenMausBot's listed installer; npm @moonshot-ai/kimi-code)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/kimi.ts#L570-L582
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-models.md#L301-L348
+  kind: harness
+  maintainer: vendor-official
+  license_class: osi
+  needs_account: true
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: MiniMax Code
+  repo: https://github.com/MiniMax-AI/minimax-code
+  stars: 3741
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: npm install -g @minimax-ai/code
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/minimax-code.ts#L113-L121
+  kind: harness
+  maintainer: vendor-official
+  license_class: osi
+  needs_account: true
+  seen_in:
+  - openmausbot
+  notes: license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: DeepSeek harness (dsh)
+  repo: https://github.com/deepseek-ai/deepseek-harness
+  stars: 296519
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: npm install -g @deepseek-ai/dsh
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/deepseek.ts#L346-L354
+  kind: harness
+  maintainer: vendor-official
+  license_class: osi
+  needs_account: true
+  seen_in:
+  - openmausbot
+  notes: license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: Cline
+  repo: https://github.com/cline/cline
+  stars: 72226
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install -g cline
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/cline.ts#L106-L113
+  kind: harness
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - openmausbot
+  notes: license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: Mistral Vibe
+  repo: https://github.com/mistralai/mistral-vibe
+  stars: 5644
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: curl -LsSf https://mistral.ai/vibe/install.sh | bash (OpenMausBot's listed installer)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/mistral-vibe.ts#L141-L153
+  kind: harness
+  maintainer: vendor-official
+  license_class: osi
+  needs_account: true
+  seen_in:
+  - openmausbot
+  notes: license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: OpenCode
+  repo: https://github.com/anomalyco/opencode
+  stars: 233765
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: npm install -g @opencode/cli
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/opencode-go.ts#L775-L782
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-models.md#L203-L247
+  - https://registry.npmjs.org/@opencode%2fcli
+  kind: harness
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - openmausbot
+  - rakazo
+  notes: Rakazo runs opencode acp with OpenCode's own tools off. license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: Qwen Code
+  repo: https://github.com/QwenLM/qwen-code
+  stars: 31436
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.sh | bash (OpenMausBot's listed
+    installer)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/qwen.ts#L218-L225
+  kind: harness
+  maintainer: vendor-official
+  license_class: osi
+  seen_in:
+  - openmausbot
+  notes: license read from the repository's license file at HEAD on 2026-12-17.
+  not_verified:
+  - platforms
+  archived: false
+- name: Hermes Agent
+  repo: https://github.com/NousResearch/hermes-agent
+  stars: 273785
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash (OpenMausBot's listed installer)
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - B
+  - C
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/hermes.ts#L506-L513
+  kind: harness
+  maintainer: org
+  license_class: osi
+  seen_in:
+  - openmausbot
+  related_issue: '#135'
+  notes: OpenMausBot ACP engine. Its own surface is MCP-04 (#135). LICENSE file is MIT; GitHub's API reports NOASSERTION.
+  not_verified:
+  - platforms
+  archived: false
+excluded:
+- name: Composio (managed connector catalog)
+  repo: https://github.com/ComposioHQ/composio
+  stars: 31626
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: hosted service; enabled with a Composio key (Rakazo COMPOSIO_API_KEY; OpenMausBot Settings key) or OpenMausBot's managed Composio service
+  platforms:
+  - hosted
+  mcp: true
+  cli: false
+  track:
+  - B
+  source:
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/composio.md#L1-L28
+  - https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/composio.md#L64
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L215-L227
+  license_class: proprietary
+  kind: list
+  needs_account: true
+  env:
+  - COMPOSIO_API_KEY
+  - OMB_COMPOSIO_BROKER
+  - OMB_COMPOSIO_BROKER_URL
+  maintainer: vendor-official
+  seen_in:
+  - openmausbot
+  - rakazo
+  exclusion_reason: 'Hosted connector catalog: a managed service, recorded as a hosted dependency, not an open-source candidate.'
+  notes: The MIT licence covers Composio's SDK repository, not the hosted catalog. OpenMausBot's packaged app and built image use an OpenMausBot-run
+    broker for Composio (mcp.mausbot.com) unless OMB_COMPOSIO_BROKER=off or the owner saves their own key.
+- name: Pipedream Connect (managed connector catalog)
+  repo: https://github.com/PipedreamHQ/pipedream
+  stars: 11815
+  stars_checked: '2026-12-17'
+  license: not verified
+  install: hosted service; PIPEDREAM_CLIENT_ID, PIPEDREAM_CLIENT_SECRET, PIPEDREAM_PROJECT_ID, PIPEDREAM_ENVIRONMENT on Rakazo's API and worker
+  platforms:
+  - hosted
+  mcp: false
+  cli: false
+  track:
+  - B
+  source:
+  - https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L216-L218
+  license_class: proprietary
+  kind: list
+  needs_account: true
+  env:
+  - PIPEDREAM_CLIENT_ID
+  - PIPEDREAM_CLIENT_SECRET
+  - PIPEDREAM_PROJECT_ID
+  - PIPEDREAM_ENVIRONMENT
+  maintainer: vendor-official
+  seen_in:
+  - rakazo
+  not_verified:
+  - license
+  exclusion_reason: 'Hosted connector catalog: a managed service, recorded as a hosted dependency, not an open-source candidate.'
+  notes: The GitHub repository holds Pipedream's component registry; GitHub reports NOASSERTION and the licence file was not read.
+surface:
+- harness: openmausbot
+  name: openmausbot (start)
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L59
+- harness: openmausbot
+  name: openmausbot setup
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L60
+- harness: openmausbot
+  name: openmausbot --no-open
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L61
+- harness: openmausbot
+  name: openmausbot --local
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L62
+- harness: openmausbot
+  name: openmausbot --no-pair
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L63
+- harness: openmausbot
+  name: openmausbot pair
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L64
+- harness: openmausbot
+  name: openmausbot devices
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L65
+- harness: openmausbot
+  name: openmausbot serve
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L66
+- harness: openmausbot
+  name: openmausbot account login
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/cli-onboarding.md#L67
+- harness: openmausbot
+  name: openmausbot login
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L45
+- harness: openmausbot
+  name: openmausbot logout
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L46
+- harness: openmausbot
+  name: openmausbot whoami
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L47
+- harness: openmausbot
+  name: openmausbot servers
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L48
+- harness: openmausbot
+  name: openmausbot use
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L49
+- harness: openmausbot
+  name: openmausbot connect
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L158
+- harness: openmausbot
+  name: openmausbot token create|list|revoke
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L159
+- harness: openmausbot
+  name: openmausbot doctor
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L137
+- harness: openmausbot
+  name: openmausbot doctor --host
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L138
+- harness: openmausbot
+  name: openmausbot doctor --data
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L139
+- harness: openmausbot
+  name: openmausbot status
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L140
+- harness: openmausbot
+  name: openmausbot bots|channels|models
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L141
+- harness: openmausbot
+  name: openmausbot bots get
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L142
+- harness: openmausbot
+  name: openmausbot bots delete
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L143
+- harness: openmausbot
+  name: openmausbot bots pause|resume
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L144
+- harness: openmausbot
+  name: openmausbot stop
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L145
+- harness: openmausbot
+  name: openmausbot threads list|clear|delete
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L146
+- harness: openmausbot
+  name: openmausbot threads archive|unarchive
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L147
+- harness: openmausbot
+  name: openmausbot computers list|start|sleep
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L148
+- harness: openmausbot
+  name: openmausbot messages
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L149
+- harness: openmausbot
+  name: openmausbot send
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L150
+- harness: openmausbot
+  name: openmausbot run
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L151
+- harness: openmausbot
+  name: openmausbot wait
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L152
+- harness: openmausbot
+  name: openmausbot interrupt
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L153
+- harness: openmausbot
+  name: openmausbot export
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L154
+- harness: openmausbot
+  name: openmausbot events
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L155
+- harness: openmausbot
+  name: openmausbot team apply|export
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L156
+- harness: openmausbot
+  name: openmausbot engine set|list
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L157
+- harness: openmausbot
+  name: openmausbot new-bot|new-channel|set-model|edit
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L160
+- harness: openmausbot
+  name: openmausbot mcp
+  type: cli-command
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/headless-cli.md#L161
+- harness: openmausbot
+  name: 'OpenMausBot MCP server (stdio; openmausbot mcp, or mcp-server.js in the desktop app): 19 tools'
+  type: bundled-mcp
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/mcp-server.md#L125-L131
+- harness: openmausbot
+  name: agents (OpenMausBot's own tool server, sent to every turn)
+  type: bundled-mcp
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/agents-tool-bridge.md#L3-L4
+- harness: openmausbot
+  name: 'browser (agent-browser run as a stdio MCP server: agent-browser mcp --tools core)'
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/browser-engine.ts#L678
+- harness: openmausbot
+  name: composio (connected apps through OpenMausBot's managed Composio service, or your own Composio key)
+  type: bundled-mcp
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/composio.md#L18-L28
+- harness: openmausbot
+  name: ogb (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: computer (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: data (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: email (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: icloudcalendar (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: device (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: phone (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: dweb (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: openmausbot_connectors (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: openmausbot_phone (reserved built-in MCP server name)
+  type: bundled-mcp
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/shared/mcp-name.ts#L2-L16
+- harness: openmausbot
+  name: agents:tool_result_read
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:list_shared_computers
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:shared_computer
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:list_room_targets
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:coordinate_bots
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:assignment_status
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:list_bots
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:usage_limits
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:list_rooms
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:select_computer
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:list_threads
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:close_thread
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:rename_thread
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:set_main_thread
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:chat_folders
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:run_workflow
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:workflow_edit
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:start_thread
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:swarm
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:list_models
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:vm_exec
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:attach_file
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:show_widget
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:show_draft
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:show_html
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:publish_page
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:unpublish_page
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:pin_widget
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:unpin_widget
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:post_to_room
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:react
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:post_to_thread
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:create_bot
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:list_team_setup
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:list_team_library
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:propose_team_setup
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:propose_bot_deletion
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:manage_room
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:request_credential
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:request_sign_in
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:fill_login
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:send_voice_note
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:x_search
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:research_search
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:research_endpoint
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:research_call
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:decide
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:extract
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:what_changed
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:edit_image
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:generate_image
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:generate_video
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:generate_speech
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:message_person
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:report_bug
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:publish_app
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:check_app_hosting
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:share
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:memory_update
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:retry_thread
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:memory_log
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:session_search
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:trigger_info
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:trigger
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:delete_trigger
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:wait_until
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:list_waits
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:cancel_wait
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:check_back
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:propose_profile
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:propose_model
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:propose_team_memory
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:skills_list
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:skill_manage
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/full.tools-list.json
+- harness: openmausbot
+  name: agents:mcp_server
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents:app_settings
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/agents-catalog-goldens/profiles.json
+- harness: openmausbot
+  name: agents tool bridge (find_tool / use_tool); on without the switch for local-model bots
+  type: toolset
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/agents-tool-bridge.md#L19-L23
+- harness: openmausbot
+  name: per-bot tool selection (native:* / mcp:SERVER:TOOL allow and exclude lists)
+  type: toolset
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/tool-selection.md#L1-L10
+- harness: openmausbot
+  name: 'custom MCP server: command (stdio); allowed, per-call permission cards, result gate'
+  type: mcp-client
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/custom-mcp-servers.md#L587-L591
+- harness: openmausbot
+  name: 'custom MCP server: URL (Streamable HTTP)'
+  type: mcp-client
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/custom-mcp-servers.md#L418-L424
+- harness: openmausbot
+  name: 'custom MCP server: URL (SSE)'
+  type: mcp-client
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/custom-mcp-servers.md#L418-L424
+- harness: openmausbot
+  name: organization-managed MCP allowlist (only when connected to an organization)
+  type: mcp-client
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/custom-mcp-servers.md#L526-L534
+- harness: openmausbot
+  name: Also use my Claude Code MCP servers (inherit the machine's Claude Code setup)
+  type: mcp-client
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/docs/custom-mcp-servers.md#L460-L466
+- harness: openmausbot
+  name: bots may write their own skills
+  type: skill
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/apps/docs/content/docs/features/skills.mdx#L53
+- harness: openmausbot
+  name: learn skills automatically
+  type: skill
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/apps/docs/content/docs/features/skills.mdx#L55
+- harness: openmausbot
+  name: skills library (features.skillsLibrary)
+  type: skill
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/apps/docs/content/docs/features/skills.mdx#L20
+- harness: openmausbot
+  name: 'repo skill: animated-avatar'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/animated-avatar/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: connected-app-pages'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/connected-app-pages/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: create-verification-skill'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/create-verification-skill/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: data-dashboards'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/data-dashboards/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: openmausbot-docs'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/openmausbot-docs/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: phone-connection'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/phone-connection/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: phone-harness'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/phone-harness/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: publish-to-netlify'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/publish-to-netlify/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: script-burgers'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/script-burgers/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: social-posts'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/social-posts/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: video-studio'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/video-studio/SKILL.md
+- harness: openmausbot
+  name: 'repo skill: wrap-api'
+  type: skill
+  default: not verified
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/skills/wrap-api/SKILL.md
+- harness: openmausbot
+  name: Claude Code's own bundled skills, listed by name only in a bot turn (workflow-authoring off)
+  type: skill
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/claude-bundled-skills.ts#L9-L23
+- harness: openmausbot
+  name: 'engine CLI: claude (Claude Code)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/claude.ts#L409
+- harness: openmausbot
+  name: 'engine CLI: codex (OpenAI Codex CLI)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/codex.ts#L200
+- harness: openmausbot
+  name: 'engine CLI: pi (Pi coding agent)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/pi.ts#L84
+- harness: openmausbot
+  name: 'engine CLI: agy (Google Antigravity)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/antigravity.ts#L197
+- harness: openmausbot
+  name: 'engine CLI: Muse Code (Meta)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/muse-code.ts#L266
+- harness: openmausbot
+  name: 'engine CLI: command-code'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/command-code.ts#L112
+- harness: openmausbot
+  name: 'engine CLI: droid (Factory)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/droid.ts#L212
+- harness: openmausbot
+  name: 'engine CLI: grok (xAI Grok CLI)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/grok.ts#L527
+- harness: openmausbot
+  name: 'engine CLI: cline'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/cline.ts#L110
+- harness: openmausbot
+  name: 'engine CLI: dsh (DeepSeek harness)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/deepseek.ts#L350
+- harness: openmausbot
+  name: 'engine CLI: kimi (Kimi Code)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/kimi.ts#L574
+- harness: openmausbot
+  name: 'engine CLI: hermes (Hermes Agent)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/hermes.ts#L509
+- harness: openmausbot
+  name: 'engine CLI: qwen (Qwen Code)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/qwen.ts#L221
+- harness: openmausbot
+  name: 'engine CLI: qodercli (Qoder)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/qoder.ts#L67
+- harness: openmausbot
+  name: 'engine CLI: vibe-acp (Mistral Vibe)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/mistral-vibe.ts#L149
+- harness: openmausbot
+  name: 'engine CLI: omp (oh-my-pi)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/omp.ts#L49
+- harness: openmausbot
+  name: 'engine CLI: gemini (Gemini CLI)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/gemini.ts#L51
+- harness: openmausbot
+  name: 'engine CLI: mcode (MiniMax Code)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/minimax-code.ts#L117
+- harness: openmausbot
+  name: 'engine CLI: copilot (GitHub Copilot CLI)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/copilot.ts#L193
+- harness: openmausbot
+  name: 'engine CLI: kiro-cli (Kiro)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/kiro.ts#L103
+- harness: openmausbot
+  name: 'engine CLI: devin (Devin CLI)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/devin.ts#L118
+- harness: openmausbot
+  name: 'engine CLI: opencode (OpenCode Go)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/acp/opencode-go.ts#L778
+- harness: openmausbot
+  name: 'engine CLI: Grok Build (Cursor @cursor/sdk, proprietary)'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/drivers/grok-build/driver.ts#L166
+- harness: openmausbot
+  name: 'engine CLI: custom ACP agent'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/server/runtime/capabilities.ts#L41
+- harness: openmausbot
+  name: 'server image CLI: git'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L86
+- harness: openmausbot
+  name: 'server image CLI: openssh-client (ssh)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L86
+- harness: openmausbot
+  name: 'server image CLI: curl'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L86
+- harness: openmausbot
+  name: 'server image CLI: agent-browser'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L114
+- harness: openmausbot
+  name: 'server image CLI: Chrome for Testing (amd64) / Debian chromium (arm64)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L113-L119
+- harness: openmausbot
+  name: 'server image CLI: python3'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L157
+- harness: openmausbot
+  name: 'server image CLI: poppler-utils'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L157
+- harness: openmausbot
+  name: 'server image CLI: ffmpeg'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L157
+- harness: openmausbot
+  name: 'server image CLI: tigervnc (Xvnc)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L157
+- harness: openmausbot
+  name: 'server image CLI: bubblewrap (bot sandbox)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L256
+- harness: openmausbot
+  name: 'server image CLI: socat'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L256
+- harness: openmausbot
+  name: 'server image CLI: pnpm'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L159
+- harness: openmausbot
+  name: 'server image CLI: uv / uvx'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L154-L164
+- harness: openmausbot
+  name: 'server image CLI: jq'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245
+- harness: openmausbot
+  name: 'server image CLI: ripgrep (rg)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245
+- harness: openmausbot
+  name: 'server image CLI: fd'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245-L247
+- harness: openmausbot
+  name: 'server image CLI: sqlite3'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245
+- harness: openmausbot
+  name: 'server image CLI: zstd / xz / zip / unzip'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245
+- harness: openmausbot
+  name: 'server image CLI: file / less / procps'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L245
+- harness: openmausbot
+  name: 'server image: optional engine CLIs baked in with --build-arg ENGINES'
+  type: external-cli
+  default: opt-in
+  source: https://github.com/milind-soni/OpenMausBot/blob/7272536473671d58babe5bc4b557d2dd73ef65c4/Dockerfile#L259-L261
+- harness: rakazo
+  name: rakazo login
+  type: cli-command
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/apps/cli/src/main.ts#L12
+- harness: rakazo
+  name: rakazo bots
+  type: cli-command
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/apps/cli/src/main.ts#L13
+- harness: rakazo
+  name: rakazo chat
+  type: cli-command
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/apps/cli/src/main.ts#L14
+- harness: rakazo
+  name: rakazo task create
+  type: cli-command
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/apps/cli/src/main.ts#L15
+- harness: rakazo
+  name: rakazo task get
+  type: cli-command
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/apps/cli/src/main.ts#L16
+- harness: rakazo
+  name: rakazo task wait
+  type: cli-command
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/apps/cli/src/main.ts#L17
+- harness: rakazo
+  name: rakazo task send
+  type: cli-command
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/apps/cli/src/main.ts#L18
+- harness: rakazo
+  name: 'server admin CLI: node dist/cli/admin.js (e.g. messaging access grant|revoke)'
+  type: cli-command
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L264-L269
+- harness: rakazo
+  name: 'Rakazo MCP server (Streamable HTTP at /api/mcp): list_bots, create_task, get_task, send_task_message'
+  type: bundled-mcp
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/bot-api.md#L109-L132
+- harness: rakazo
+  name: OpenAI-compatible endpoint (/api/v1; models are bots)
+  type: plugin
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/bot-api.md#L29-L35
+- harness: rakazo
+  name: Parallel MCP web search (WEB_PROVIDER=parallel,keyless-http in new .env templates)
+  type: bundled-mcp
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L8-L13
+- harness: rakazo
+  name: Keenable MCP web search (WEB_PROVIDER=keenable)
+  type: bundled-mcp
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L19
+- harness: rakazo
+  name: builtin group computer + browser (computer_observe, computer_act, browser_navigate, browser_snapshot, browser_act)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L24-L28
+- harness: rakazo
+  name: builtin group files + shell (list_files, read_file, write_file, attach_file, shell, sandbox)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L29-L34
+- harness: rakazo
+  name: builtin group user computer, desktop app 'This computer' (user_computer_list|shell|observe|act, open_path, launch_app, request_takeover)
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-sandbox-providers.md#L58
+- harness: rakazo
+  name: builtin user computer tool names (as above)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L35-L41
+- harness: rakazo
+  name: builtin group ask + secrets (ask_user, connect_app, message_user, request_secret, generate_secret, list_secrets, secret_request, forget_secret)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L42-L49
+- harness: rakazo
+  name: builtin group pages + media (render_plot, show_products, save_page, generate_image, generate_video)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L50-L54
+- harness: rakazo
+  name: builtin add_mcp_server / remove_mcp_server (remote servers only; bots never add stdio)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L55-L56
+- harness: rakazo
+  name: builtin group memory (remember, read_memory_archive, delete_shared_memory, suggest_team_learning)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L57-L60
+- harness: rakazo
+  name: builtin group memory provider (save_memory, recall_memory, forget_memory, reflect_memory)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L100-L103
+- harness: rakazo
+  name: builtin web_search / web_fetch (DuckDuckGo HTML + local Readability when WEB_PROVIDER is unset)
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L8-L9
+- harness: rakazo
+  name: builtin service_call (paid data services)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L63
+- harness: rakazo
+  name: builtin group cloud coding agents (cloud_agent_launch|status|reply|cancel); CLOUD_AGENT_PROVIDER=none by default
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L428
+- harness: rakazo
+  name: builtin cloud coding agent tool names (as above)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L64-L67
+- harness: rakazo
+  name: builtin group payments (request_purchase, purchase_status, paid_request)
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L68-L70
+- harness: rakazo
+  name: builtin connect_credential_proxy
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L71
+- harness: rakazo
+  name: builtin group history + meetings + team chat (search_history, read_history, read_meeting_transcript, broadcast_team_chat_reply, get_team_chat_message_link,
+    delete_team_chat_message)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L72-L77
+- harness: rakazo
+  name: builtin group Apple/desktop personal data (calendars, reminders, notes, contacts, Mac Messages, Mac Mail, location, phone app usage)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L78-L95
+- harness: rakazo
+  name: builtin group email (read_email, delete_email, claim_email_address, send_email)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L96-L99
+- harness: rakazo
+  name: builtin group planning (task_catalog, scratchpad_*, board tickets, collections, workspace_calendar, schedule_*, routine_items)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L104-L123
+- harness: rakazo
+  name: builtin group calls (end_call, call_user, place_call, read_phone_call)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L124-L127
+- harness: rakazo
+  name: builtin group skills (skill_read, skill_create, skill_update, skill_delete)
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L128-L131
+- harness: rakazo
+  name: builtin group subagents + bots + fleet (run_subagent, stop_subagent, create_space, spawn_bot, update_bot, 7 fleet tools, archive_bot,
+    message_bot, handoff_to_bot, post_to_group)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L132-L141
+- harness: rakazo
+  name: builtin group settings + feedback (update_preferences, suggest_approval_rule, feedback)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L142-L144
+- harness: rakazo
+  name: builtin group agent connections (connect_agent, respond_agent_connection, message_agent)
+  type: builtin-tool
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L145-L147
+- harness: rakazo
+  name: code mode (JavaScript over connectors in Deno + QuickJS; CODE_MODE_DENO unset disables it)
+  type: builtin-tool
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/code-mode.md#L7
+- harness: rakazo
+  name: lazy tool loading bridge (core tools listed; the rest through find_tool / use_tool)
+  type: toolset
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/adapters/src/tools/builtin-tool-bridge.ts#L27-L33
+- harness: rakazo
+  name: per-bot disabled built-in tools list
+  type: toolset
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/packages/contracts/src/bots/builtin-tools.ts#L22-L23
+- harness: rakazo
+  name: remote MCP server over public HTTPS (anyone can add)
+  type: mcp-client
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L72-L73
+- harness: rakazo
+  name: OpenAPI / GraphQL connectors
+  type: mcp-client
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/README.md#L178
+- harness: rakazo
+  name: MCP/connector endpoints on localhost, LAN or Docker network (MCP_ALLOW_PRIVATE_ENDPOINT=true)
+  type: mcp-client
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L72-L76
+- harness: rakazo
+  name: local stdio MCP (MCP_STDIO_ENABLED=true + MCP_STDIO_ALLOWED_COMMANDS; server admins only; npx is the only package launcher)
+  type: mcp-client
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L148-L192
+- harness: rakazo
+  name: Executor personal tool gateway (MCP connection)
+  type: mcp-client
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L223-L225
+- harness: rakazo
+  name: Composio Connect personal MCP (connect.composio.dev/mcp)
+  type: mcp-client
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L225-L227
+- harness: rakazo
+  name: T3 Code connection for cloud agents (per user)
+  type: mcp-client
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L442
+- harness: rakazo
+  name: Composio managed app catalog (COMPOSIO_API_KEY)
+  type: toolset
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L215-L216
+- harness: rakazo
+  name: Pipedream Connect managed app catalog (PIPEDREAM_*)
+  type: toolset
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L216-L218
+- harness: rakazo
+  name: DigitalOcean Action Gateway (DIGITALOCEAN_ACTION_GATEWAY_TOKEN)
+  type: toolset
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L218-L221
+- harness: rakazo
+  name: integrations.sh-compatible catalog (INTEGRATIONS_CATALOG_URL); public MCP directory search on demand
+  type: toolset
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L244-L247
+- harness: rakazo
+  name: 'skills library: write, Browse, From GitHub (instructions only; scripts not run)'
+  type: skill
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/skills.md#L13-L27
+- harness: rakazo
+  name: bots save skills ('save that as a skill')
+  type: skill
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/skills.md#L29-L33
+- harness: rakazo
+  name: teach a task by showing it (web and desktop)
+  type: skill
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/skills.md#L35-L49
+- harness: rakazo
+  name: 'bundled bot skills: none (skills-lock.json is empty; .agents/skills are contributor skills)'
+  type: skill
+  default: not verified
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/skills-lock.json
+- harness: rakazo
+  name: plugins (skill sets + a pointer to a hosted MCP server; repository code is never run)
+  type: plugin
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/build-a-plugin.md
+- harness: rakazo
+  name: claude (Claude Code CLI as the deployment model; its own tools off)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-models.md#L157-L201
+- harness: rakazo
+  name: opencode acp (OpenCode CLI; its own tools off)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-models.md#L203-L247
+- harness: rakazo
+  name: agy acp (Antigravity CLI; its own tools off)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-models.md#L249-L299
+- harness: rakazo
+  name: kimi acp (Kimi Code CLI; its own tools off)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-models.md#L301-L348
+- harness: rakazo
+  name: deno (code mode runner)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/code-mode.md#L7
+- harness: rakazo
+  name: npx (only package launcher allowed for stdio MCP)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L173-L184
+- harness: rakazo
+  name: ssh (in the app image; allowlist it to run stdio MCP on another machine)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/docs/self-host-integrations.md#L184-L188
+- harness: rakazo
+  name: 'computer image CLI: git'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L100
+- harness: rakazo
+  name: 'computer image CLI: jq'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L101
+- harness: rakazo
+  name: 'computer image CLI: openssh-client'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L102
+- harness: rakazo
+  name: 'computer image CLI: curl'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L99
+- harness: rakazo
+  name: 'computer image CLI: pandoc'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L107
+- harness: rakazo
+  name: 'computer image CLI: ripgrep (rg)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L109
+- harness: rakazo
+  name: 'computer image CLI: fd'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L110
+- harness: rakazo
+  name: 'computer image CLI: sqlite3'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L112
+- harness: rakazo
+  name: 'computer image CLI: imagemagick'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L77
+- harness: rakazo
+  name: 'computer image CLI: poppler-utils'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L106
+- harness: rakazo
+  name: 'computer image CLI: python3'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L80
+- harness: rakazo
+  name: 'computer image CLI: xdotool / wmctrl / xterm (desktop control)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L72-L74
+- harness: rakazo
+  name: 'computer image CLI: uv / uvx (sha256-pinned)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L177-L190
+- harness: rakazo
+  name: 'computer image CLI: gh (GitHub CLI, sha256-pinned)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L192-L204
+- harness: rakazo
+  name: 'computer image CLI: agent-browser (sha256-pinned)'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L206-L207
+- harness: rakazo
+  name: 'computer image CLI: Google Chrome (amd64) / Chromium (arm64), BROWSER=auto'
+  type: external-cli
+  default: 'on'
+  source: https://github.com/elie222/rakazo/blob/3eae382bfe082ec9d552476c7aada6805a5408fc/infra/sandboxes/computer/Dockerfile#L1-L6

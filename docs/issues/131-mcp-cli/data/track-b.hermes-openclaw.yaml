@@ -1,0 +1,1714 @@
+snapshot:
+  checked: '2026-12-17'
+  method: Read-only shallow clones at pinned commits (NousResearch/hermes-agent@5fc5c88a30a22165b250b86b05bd68db483fa38f,
+    openclaw/openclaw@7da08a5324d4039c8885b60f46500623808723d4) plus GitHub GraphQL/REST metadata lookup on 2026-12-17; no
+    installers or harnesses executed.
+candidates:
+- name: Hermes Agent
+  repo: https://github.com/NousResearch/hermes-agent
+  commit: 5fc5c88a30a22165b250b86b05bd68db483fa38f
+  stars: 273785
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: harness
+  install: Python 3.11+ package / uv-managed CLI (hermes / hermes-agent); already cataloged in tekt.catalog.yaml
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  - docker
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  - streamable-http
+  - sse
+  needs_account: true
+  env:
+  - OPENROUTER_API_KEY
+  - OPENAI_API_KEY
+  - ANTHROPIC_API_KEY
+  - FIRECRAWL_API_KEY
+  - EXA_API_KEY
+  - PARALLEL_API_KEY
+  - KEENABLE_API_KEY
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: agent-harness
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/LICENSE
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/apps/docs/content/en/reference/cli-commands.md
+  notes: MIT license verified from repo LICENSE file (GitHub API reports NOASSERTION). Headless agent-drivable CLI via `hermes
+    -z`, `hermes chat --oneshot -q`, and `--format stream-json`. Also acts as an MCP client (stdio/HTTP/SSE + OAuth + include/exclude
+    tool filtering) and internal stdio MCP server (`hermes-tools`) for Codex runtime.
+  on_shelf: hermes
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: OpenClaw
+  repo: https://github.com/openclaw/openclaw
+  commit: 7da08a5324d4039c8885b60f46500623808723d4
+  stars: 396351
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: harness
+  install: npm/pnpm Node.js CLI (`openclaw`); already cataloged in tekt.catalog.yaml
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  - docker
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  - streamable-http
+  - sse
+  needs_account: true
+  env:
+  - OPENAI_API_KEY
+  - ANTHROPIC_API_KEY
+  - GEMINI_API_KEY
+  - OPENROUTER_API_KEY
+  - OPENCLAW_GATEWAY_TOKEN
+  - BRAVE_API_KEY
+  - PERPLEXITY_API_KEY
+  - FIRECRAWL_API_KEY
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: agent-harness
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/LICENSE
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/cli/agent.md
+  notes: Headless agent-drivable CLI via `openclaw agent exec` (`--json`, `--isolated`, `--cwd`, `--auth-env-only`, `--code-mode`).
+    Full MCP client (stdio/Streamable HTTP/SSE + OAuth + allow/deny) and MCP server (`openclaw mcp serve`).
+  on_shelf: openclaw
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Exa MCP Server
+  repo: https://github.com/exa-labs/exa-mcp-server
+  stars: 5344
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: mcp-server
+  install: npx -y exa-mcp-server or remote Streamable HTTP endpoint https://mcp.exa.ai/mcp
+  platforms:
+  - linux
+  - macos
+  - windows
+  - hosted
+  mcp: true
+  cli: false
+  transport:
+  - stdio
+  - streamable-http
+  needs_account: false
+  env:
+  - EXA_API_KEY
+  maintainer: vendor-official
+  last_push: '2026-12-13'
+  archived: false
+  category: web-search
+  track:
+  - A
+  - B
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/plugins/web/keyless_mcp.py
+  - https://github.com/exa-labs/exa-mcp-server
+  notes: Referenced directly in Hermes `plugins/web/keyless_mcp.py` as a keyless hosted MCP web-search backend (`https://mcp.exa.ai/mcp`),
+    with optional `EXA_API_KEY` for higher limits.
+- name: Hugging Face MCP Server
+  repo: https://github.com/huggingface/hf-mcp-server
+  stars: 332
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: mcp-server
+  install: npx -y @llmindset/hf-mcp-server or remote Streamable HTTP endpoint https://huggingface.co/mcp
+  platforms:
+  - linux
+  - macos
+  - windows
+  - hosted
+  mcp: true
+  cli: false
+  transport:
+  - stdio
+  - streamable-http
+  needs_account: true
+  env:
+  - HF_TOKEN
+  maintainer: vendor-official
+  last_push: '2026-12-16'
+  archived: false
+  category: ml-hub
+  track:
+  - A
+  - B
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/extensions/huggingface/openclaw.plugin.json
+  - https://github.com/huggingface/hf-mcp-server
+  notes: 'Declared as an opt-in (`enabled: false`) bundled MCP server (`https://huggingface.co/mcp`, Streamable HTTP + OAuth)
+    in OpenClaw''s default-enabled `huggingface` extension.'
+- name: ripgrep
+  repo: https://github.com/BurntSushi/ripgrep
+  stars: 71064
+  stars_checked: '2026-12-17'
+  license: Unlicense
+  license_class: osi
+  kind: cli
+  install: brew install ripgrep | apt install ripgrep | cargo install ripgrep | winget install BurntSushi.ripgrep.MSVC
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: individual
+  last_push: '2026-11-24'
+  archived: false
+  category: code-search
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/tools/builtin/files/search.py
+  - https://github.com/BurntSushi/ripgrep
+  notes: Dual-licensed Unlicense/MIT. Invoked by Hermes `search_files` when `rg` is available on PATH; supports `--json` structured
+    output.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Git
+  repo: https://github.com/git/git
+  stars: 64812
+  stars_checked: '2026-12-17'
+  license: GPL-2.0-only
+  license_class: osi
+  kind: cli
+  install: System package manager (apt/dnf/brew/winget)
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: vcs
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/gh-issues/SKILL.md
+  - https://github.com/git/git/blob/master/COPYING
+  notes: GPL-2.0-only verified from COPYING. Used by both harnesses for worktrees, skills sync/install, backups, and issue/PR
+    skills.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: GitHub CLI (gh)
+  repo: https://github.com/cli/cli
+  stars: 47594
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install gh | apt install gh | winget install GitHub.cli
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: true
+  env:
+  - GH_TOKEN
+  - GITHUB_TOKEN
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: forge-cli
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/skills/github/github-cli/SKILL.md
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/github/SKILL.md
+  notes: Wrapped by bundled skills in both Hermes and OpenClaw; supports `--json` and non-interactive token auth. Already
+    on Tekt shelf.
+  on_shelf: gh
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Docker CLI
+  repo: https://github.com/docker/cli
+  stars: 6174
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  license_class: osi
+  kind: cli
+  install: Docker Engine / Docker Desktop or system package manager
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env:
+  - DOCKER_HOST
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: containers
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/apps/docs/content/en/reference/tools-reference.md
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/cli/index.md
+  notes: Used as Hermes terminal container backend and OpenClaw `--container` / sandbox runtime.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Podman
+  repo: https://github.com/podman-container-tools/podman
+  stars: 33538
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  license_class: osi
+  kind: cli
+  install: brew install podman | apt install podman | dnf install podman | winget install RedHat.Podman
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: containers
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/cli/index.md
+  - https://github.com/podman-container-tools/podman
+  notes: Supported rootless container backend for OpenClaw `--container` and sandboxed runs.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: tmux
+  repo: https://github.com/tmux/tmux
+  stars: 50945
+  stars_checked: '2026-12-17'
+  license: ISC
+  license_class: osi
+  kind: cli
+  install: brew install tmux | apt install tmux
+  platforms:
+  - linux
+  - macos
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: terminal-multiplexer
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/tmux/SKILL.md
+  - https://github.com/tmux/tmux
+  notes: Wrapped by OpenClaw's bundled `tmux` skill for driving interactive TUIs and long-running background sessions.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: FFmpeg
+  repo: https://github.com/FFmpeg/FFmpeg
+  stars: 69704
+  stars_checked: '2026-12-17'
+  license: LGPL-2.1-or-later
+  license_class: osi
+  kind: cli
+  install: brew install ffmpeg | apt install ffmpeg | winget install Gyan.FFmpeg
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: media
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/creative/ai-presenter-video/SKILL.md
+  - https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md
+  notes: LGPL-2.1-or-later verified from LICENSE.md (optional GPL components exist). Used by Hermes video preparation and
+    creative optional skills.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: jq
+  repo: https://github.com/jqlang/jq
+  stars: 36609
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install jq | apt install jq | winget install jqlang.jq
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: data-processing
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/trello/SKILL.md
+  - https://github.com/jqlang/jq/blob/master/COPYING
+  notes: MIT license verified from COPYING. Required by multiple REST/JSON skills in both Hermes and OpenClaw.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: curl
+  repo: https://github.com/curl/curl
+  stars: 43843
+  stars_checked: '2026-12-17'
+  license: curl
+  license_class: osi
+  kind: cli
+  install: Pre-installed on most OSes; brew install curl | apt install curl
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: http-client
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/weather/SKILL.md
+  - https://github.com/curl/curl/blob/master/COPYING
+  notes: SPDX `curl` license verified from COPYING. Used across API-wrapping skills in both harnesses.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Tailscale
+  repo: https://github.com/tailscale/tailscale
+  stars: 40996
+  stars_checked: '2026-12-17'
+  license: BSD-3-Clause
+  license_class: osi
+  kind: cli
+  install: System package / brew install tailscale
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  - docker
+  mcp: false
+  cli: true
+  needs_account: true
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: networking
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/src/infra/tailscale-route-owner.worker.ts
+  - https://github.com/tailscale/tailscale
+  notes: Invoked directly by OpenClaw gateway remote-access/Tailscale Serve/Funnel integration.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  not_verified:
+  - auth_via_env
+- name: llama.cpp
+  repo: https://github.com/ggml-org/llama.cpp
+  stars: 139540
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install llama.cpp | build from source | release binaries
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  - docker
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: local-inference
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/extensions/llama-cpp/openclaw.plugin.json
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/mlops/inference/llama-cpp/SKILL.md
+  notes: OpenClaw ships a default-enabled `llama-cpp` provider extension for managed local `llama-server`; Hermes ships an
+    optional `llama-cpp` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: CUA (cua-driver)
+  repo: https://github.com/trycua/cua
+  stars: 36184
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: npm install @trycua/cua-driver (bundled by OpenClaw `cua-computer` extension; external binary for Hermes `computer_use`)
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  needs_account: false
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: computer-use
+  track:
+  - A
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/extensions/cua-computer/package.json
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/apps/docs/content/en/reference/tools-reference.md
+  notes: Cross-platform desktop automation driver (`@trycua/cua-driver`) used by both Hermes `computer_use` and OpenClaw's
+    default-enabled `cua-computer` extension.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: mcporter
+  repo: https://github.com/openclaw/mcporter
+  stars: 5173
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: npm install -g mcporter | npx mcporter
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  - streamable-http
+  - sse
+  needs_account: false
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: mcp-cli
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/mcporter/SKILL.md
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/mcp/mcporter/SKILL.md
+  notes: CLI bridge to list, configure, authenticate, and call MCP servers directly from the shell with JSON output. Wrapped
+    by both OpenClaw (bundled skill) and Hermes (optional skill).
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Himalaya
+  repo: https://github.com/pimalaya/himalaya
+  stars: 7870
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  license_class: osi
+  kind: cli
+  install: brew install himalaya | cargo install himalaya
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: true
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: email
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/skills/email/himalaya/SKILL.md
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/himalaya/SKILL.md
+  notes: IMAP/SMTP email CLI with `--output json` support; wrapped as a bundled skill in both Hermes and OpenClaw.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  not_verified:
+  - auth_via_env
+- name: xurl
+  repo: https://github.com/xdevplatform/xurl
+  stars: 1415
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install --cask xdevplatform/tap/xurl | go install github.com/xdevplatform/xurl@latest
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: true
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-16'
+  archived: false
+  category: social-api
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/skills/social-media/xurl/SKILL.md
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/xurl/SKILL.md
+  notes: Official X API CLI (curl-like authenticated requests); wrapped as a bundled skill in both Hermes and OpenClaw.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  not_verified:
+  - auth_via_env
+- name: ast-grep
+  repo: https://github.com/ast-grep/ast-grep
+  stars: 17120
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install ast-grep | npm install -g @ast-grep/cli | cargo install ast-grep
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: code-search
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/software-development/ast-grep/SKILL.md
+  - https://github.com/ast-grep/ast-grep
+  notes: AST-aware structural code search, lint, and rewrite CLI (`sg` / `ast-grep`) with `--json` output; wrapped by a Hermes
+    optional skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: OpenAI Codex CLI
+  repo: https://github.com/openai/codex
+  stars: 138912
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  license_class: osi
+  kind: harness
+  install: npm install -g @openai/codex | brew install --cask codex
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  - streamable-http
+  needs_account: true
+  env:
+  - OPENAI_API_KEY
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: coding-agent
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/coding-agent/SKILL.md
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/agent/transports/hermes_tools_mcp_server.py
+  notes: Wrapped by both Hermes and OpenClaw as a delegated coding agent CLI (`codex exec`). Already on Tekt shelf.
+  on_shelf: codex
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: OpenCode
+  repo: https://github.com/anomalyco/opencode
+  stars: 233766
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: harness
+  install: brew install anomalyco/tap/opencode | npm install -g opencode-ai
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  - streamable-http
+  needs_account: true
+  env:
+  - ANTHROPIC_API_KEY
+  - OPENAI_API_KEY
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: coding-agent
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/coding-agent/SKILL.md
+  - https://github.com/anomalyco/opencode
+  notes: Wrapped by OpenClaw `coding-agent` skill and Hermes optional `opencode` skill. Already on Tekt shelf.
+  on_shelf: opencode
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Gemini CLI
+  repo: https://github.com/google-gemini/gemini-cli
+  stars: 110035
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  license_class: osi
+  kind: harness
+  install: npm install -g @google/gemini-cli | brew install gemini-cli
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  - streamable-http
+  - sse
+  needs_account: true
+  env:
+  - GEMINI_API_KEY
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: coding-agent
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/gemini/SKILL.md
+  - https://github.com/google-gemini/gemini-cli
+  notes: Wrapped by OpenClaw's bundled `gemini` skill for one-shot headless coding/Q&A.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: OpenAI Whisper
+  repo: https://github.com/openai/whisper
+  stars: 114973
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: pip install openai-whisper | brew install openai-whisper
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-08-31'
+  archived: false
+  category: audio-transcription
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/openai-whisper/SKILL.md
+  - https://github.com/openai/whisper
+  notes: Local speech-to-text CLI (no API key required); wrapped by OpenClaw's bundled `openai-whisper` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: FastMCP
+  repo: https://github.com/PrefectHQ/fastmcp
+  stars: 29042
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  license_class: osi
+  kind: cli
+  install: uv pip install fastmcp | pip install fastmcp
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  - streamable-http
+  - sse
+  needs_account: false
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: mcp-framework
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/mcp/fastmcp/SKILL.md
+  - https://github.com/PrefectHQ/fastmcp
+  notes: Python MCP server framework and `fastmcp` CLI for scaffolding, inspecting, and running MCP servers; wrapped by Hermes
+    optional skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Scrapling
+  repo: https://github.com/D4Vinci/Scrapling
+  stars: 109731
+  stars_checked: '2026-12-17'
+  license: BSD-3-Clause
+  license_class: osi
+  kind: cli
+  install: pip install scrapling[all]
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  - streamable-http
+  needs_account: false
+  env: []
+  maintainer: individual
+  last_push: '2026-12-13'
+  archived: false
+  category: web-scraping
+  track:
+  - A
+  - B
+  - C
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/research/scrapling/SKILL.md
+  - https://github.com/D4Vinci/Scrapling
+  notes: Adaptive web scraping CLI and built-in MCP server; wrapped by Hermes optional `scrapling` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Sherlock
+  repo: https://github.com/sherlock-project/sherlock
+  stars: 123235
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: pipx install sherlock-project | brew install sherlock
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  - docker
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-17'
+  archived: false
+  category: osint
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/security/sherlock/SKILL.md
+  - https://github.com/sherlock-project/sherlock
+  notes: Username lookup CLI across social networks; wrapped by Hermes optional `sherlock` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: gogcli (gog)
+  repo: https://github.com/openclaw/gogcli
+  stars: 8666
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install steipete/tap/gogcli
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: true
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-12'
+  archived: false
+  category: productivity
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/gog/SKILL.md
+  - https://github.com/openclaw/gogcli
+  notes: Google Workspace CLI (Gmail, Calendar, Drive, Contacts, Sheets, Docs); wrapped by OpenClaw bundled `gog` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  not_verified:
+  - auth_via_env
+- name: spotify_player
+  repo: https://github.com/aome510/spotify-player
+  stars: 7354
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install spotify_player | cargo install spotify_player
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: true
+  env: []
+  maintainer: individual
+  last_push: '2026-11-17'
+  archived: false
+  category: media
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/spotify-player/SKILL.md
+  - https://github.com/aome510/spotify-player
+  notes: Terminal Spotify client with CLI playback/search subcommands; wrapped by OpenClaw bundled `spotify-player` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  not_verified:
+  - auth_via_env
+  - machine_output
+- name: summarize
+  repo: https://github.com/steipete/summarize
+  stars: 6910
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install steipete/tap/summarize | npm install -g @steipete/summarize
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: true
+  env:
+  - OPENAI_API_KEY
+  - ANTHROPIC_API_KEY
+  - GEMINI_API_KEY
+  maintainer: individual
+  last_push: '2026-12-16'
+  archived: false
+  category: summarization
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/summarize/SKILL.md
+  - https://github.com/steipete/summarize
+  notes: URL, PDF, audio, and YouTube summarization CLI; wrapped by OpenClaw bundled `summarize` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: Peekaboo
+  repo: https://github.com/openclaw/Peekaboo
+  stars: 5635
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install steipete/tap/peekaboo
+  platforms:
+  - macos
+  mcp: true
+  cli: true
+  transport:
+  - stdio
+  needs_account: false
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: ui-automation
+  track:
+  - A
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/peekaboo/SKILL.md
+  - https://github.com/openclaw/Peekaboo
+  notes: macOS screenshot and UI automation CLI/MCP server; wrapped by OpenClaw bundled `peekaboo` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: imsg
+  repo: https://github.com/openclaw/imsg
+  stars: 1438
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install steipete/tap/imsg
+  platforms:
+  - macos
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: messaging
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/skills/apple/imessage/SKILL.md
+  - https://github.com/openclaw/imsg
+  notes: macOS iMessage/SMS CLI; wrapped by Hermes bundled `imessage` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: remindctl
+  repo: https://github.com/openclaw/remindctl
+  stars: 439
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install steipete/tap/remindctl
+  platforms:
+  - macos
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-16'
+  archived: false
+  category: productivity
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/skills/apple/apple-reminders/SKILL.md
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/apple-reminders/SKILL.md
+  notes: Apple Reminders CLI with `--json` output; wrapped as a bundled skill in both Hermes and OpenClaw.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: memo
+  repo: https://github.com/antoniorodr/memo
+  stars: 375
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  license_class: osi
+  kind: cli
+  install: brew tap antoniorodr/memo && brew install antoniorodr/memo/memo
+  platforms:
+  - macos
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: individual
+  last_push: '2026-11-26'
+  archived: false
+  category: notes
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/skills/apple/apple-notes/SKILL.md
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/apple-notes/SKILL.md
+  notes: Apple Notes CLI; wrapped as a bundled skill in both Hermes and OpenClaw.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: goplaces
+  repo: https://github.com/openclaw/goplaces
+  stars: 268
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install steipete/tap/goplaces
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: true
+  env:
+  - GOOGLE_PLACES_API_KEY
+  maintainer: vendor-official
+  last_push: '2026-12-15'
+  archived: false
+  category: maps-places
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/goplaces/SKILL.md
+  - https://github.com/openclaw/goplaces
+  notes: Google Places API CLI with `--json` output; wrapped by OpenClaw bundled `goplaces` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: openhue-cli
+  repo: https://github.com/openhue/openhue-cli
+  stars: 165
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  license_class: osi
+  kind: cli
+  install: brew install openhue/cli/openhue-cli
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: org
+  last_push: '2026-12-15'
+  archived: false
+  category: smart-home
+  track:
+  - B
+  - C
+  seen_in:
+  - hermes
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/openhue/SKILL.md
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/smart-home/openhue/SKILL.md
+  notes: Philips Hue bridge CLI; wrapped by OpenClaw (bundled) and Hermes (optional).
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: blogwatcher
+  repo: https://github.com/Hyaxia/blogwatcher
+  stars: 151
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: go install github.com/Hyaxia/blogwatcher/cmd/blogwatcher@latest
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: individual
+  last_push: '2026-08-31'
+  archived: false
+  category: rss-feeds
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/blogwatcher/SKILL.md
+  - https://github.com/Hyaxia/blogwatcher
+  notes: RSS/Atom blog watcher CLI; wrapped by OpenClaw bundled `blogwatcher` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: gifgrep
+  repo: https://github.com/steipete/gifgrep
+  stars: 141
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install steipete/tap/gifgrep
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: false
+  env:
+  - GIPHY_API_KEY
+  - TENOR_API_KEY
+  maintainer: individual
+  last_push: '2026-10-23'
+  archived: false
+  category: media
+  track:
+  - B
+  - C
+  seen_in:
+  - openclaw
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/gifgrep/SKILL.md
+  - https://github.com/steipete/gifgrep
+  notes: GIF search and frame/sheet extraction CLI; wrapped by OpenClaw bundled `gifgrep` skill.
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+excluded:
+- name: Claude Code CLI
+  repo: https://github.com/anthropics/claude-code
+  stars: 159506
+  stars_checked: '2026-12-17'
+  license: not verified
+  license_class: proprietary
+  kind: harness
+  install: npm install -g @anthropic-ai/claude-code
+  platforms:
+  - linux
+  - macos
+  - windows
+  - wsl2
+  mcp: true
+  cli: true
+  needs_account: true
+  env:
+  - ANTHROPIC_API_KEY
+  maintainer: vendor-official
+  last_push: '2026-12-17'
+  archived: false
+  category: coding-agent
+  track:
+  - B
+  seen_in:
+  - hermes
+  - openclaw
+  not_verified:
+  - license
+  exclusion_reason: Proprietary commercial license (Anthropic Commercial Terms of Service, no SPDX OSI license). Wrapped by
+    Hermes and OpenClaw skills and already on Tekt shelf.
+  source:
+  - https://github.com/anthropics/claude-code/blob/main/LICENSE.md
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/coding-agent/SKILL.md
+  on_shelf: claude-code
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+- name: songsee
+  repo: https://github.com/openclaw/songsee
+  stars: 89
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: brew install steipete/tap/songsee
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: vendor-official
+  last_push: '2026-12-12'
+  archived: false
+  category: media
+  track:
+  - B
+  seen_in:
+  - hermes
+  - openclaw
+  exclusion_reason: Below 100-star threshold (89 stars as of 2026-12-17); wrapped by OpenClaw bundled `songsee` and Hermes
+    optional `songsee` skills.
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/songsee/SKILL.md
+  - https://github.com/openclaw/songsee
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: blogwatcher-cli
+  repo: https://github.com/JulienTant/blogwatcher-cli
+  stars: 36
+  stars_checked: '2026-12-17'
+  license: MIT
+  license_class: osi
+  kind: cli
+  install: go install github.com/JulienTant/blogwatcher-cli@latest
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: individual
+  last_push: '2026-05-19'
+  archived: false
+  category: rss-feeds
+  track:
+  - B
+  seen_in:
+  - hermes
+  exclusion_reason: Below 100-star threshold (36 stars as of 2026-12-17); wrapped by Hermes optional `blogwatcher` skill.
+  source:
+  - https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/optional-skills/productivity/blogwatcher/SKILL.md
+  - https://github.com/JulienTant/blogwatcher-cli
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  not_verified:
+  - machine_output
+- name: things3-cli
+  repo: https://github.com/ossianhempel/things3-cli
+  stars: 127
+  stars_checked: '2026-12-17'
+  license: not verified
+  license_class: unknown
+  kind: cli
+  install: go install github.com/ossianhempel/things3-cli/cmd/things@latest
+  platforms:
+  - macos
+  mcp: false
+  cli: true
+  needs_account: false
+  env: []
+  maintainer: individual
+  last_push: '2026-10-04'
+  archived: false
+  category: productivity
+  track:
+  - B
+  seen_in:
+  - openclaw
+  not_verified:
+  - license
+  - machine_output
+  exclusion_reason: No SPDX license detected by GitHub API (license not verified); macOS-only wrapper for proprietary Things
+    3 app.
+  source:
+  - https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/skills/things-mac/SKILL.md
+  - https://github.com/ossianhempel/things3-cli
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+surface:
+- harness: hermes
+  name: core built-in tools (40 core tools in _HERMES_CORE_TOOLS)
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/tools/toolsets.py
+- harness: hermes
+  name: hermes-cli default toolset (50 named toolsets total)
+  type: toolset
+  default: 'on'
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/apps/docs/content/en/reference/toolsets-reference.md
+- harness: hermes
+  name: default-off opt-in toolsets (8 toolsets in _DEFAULT_OFF_TOOLSETS)
+  type: toolset
+  default: opt-in
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/tools/toolsets.py
+- harness: hermes
+  name: MCP client (stdio, streamable-http, sse, OAuth, include/exclude filters)
+  type: mcp-client
+  default: 'on'
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/apps/docs/content/en/reference/mcp-config-reference.md
+- harness: hermes
+  name: hermes-tools internal stdio MCP server (Codex runtime bridge)
+  type: bundled-mcp
+  default: opt-in
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/agent/transports/hermes_tools_mcp_server.py
+- harness: hermes
+  name: keyless web search MCP backends (Exa, Parallel)
+  type: bundled-mcp
+  default: opt-in
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/plugins/web/keyless_mcp.py
+- harness: hermes
+  name: bundled skills (43 skills synced to ~/.hermes/skills/)
+  type: skill
+  default: 'on'
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/apps/docs/content/en/reference/skills-catalog.md
+- harness: hermes
+  name: optional skills (142 skills in optional-skills/)
+  type: skill
+  default: opt-in
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/apps/docs/content/en/reference/optional-skills-catalog.md
+- harness: hermes
+  name: hermes-mobile-app-connector default plugin (16 mobile tools)
+  type: plugin
+  default: 'on'
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/hermes_cli/default_plugins.py
+- harness: hermes
+  name: plugin catalog (3,170 opt-in catalog entries)
+  type: plugin
+  default: opt-in
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/hermes_cli/default_plugins.py
+- harness: hermes
+  name: 'hermes CLI (interactive + headless: -z, chat --oneshot -q, --format stream-json, acp, serve, mcp, skills, plugins,
+    tools)'
+  type: cli-command
+  default: 'on'
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/apps/docs/content/en/reference/cli-commands.md
+- harness: hermes
+  name: direct external CLIs (rg, git, docker, pdftotext, ffmpeg, cua-driver)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/NousResearch/hermes-agent/blob/5fc5c88a30a22165b250b86b05bd68db483fa38f/tools/builtin/files/search.py
+- harness: openclaw
+  name: core built-in tools (64 definitions in CORE_TOOL_DEFINITIONS + 9 runtime-only)
+  type: builtin-tool
+  default: 'on'
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/src/agents/core-tool-facts.ts
+- harness: openclaw
+  name: 'tool profiles & groups (4 profiles: minimal/coding/messaging/full; 14 groups)'
+  type: toolset
+  default: 'on'
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/gateway/config-tools/tool-policy.md
+- harness: openclaw
+  name: 'MCP client (mcp.servers: stdio, streamable-http, sse, OAuth, allow/deny)'
+  type: mcp-client
+  default: 'on'
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/tools/mcp.md
+- harness: openclaw
+  name: openclaw mcp serve (inbound MCP server exposing OpenClaw conversations/tools)
+  type: bundled-mcp
+  default: opt-in
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/cli/mcp.md
+- harness: openclaw
+  name: Hugging Face MCP server (declared in huggingface extension)
+  type: bundled-mcp
+  default: opt-in
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/extensions/huggingface/openclaw.plugin.json
+- harness: openclaw
+  name: mcp-events & mcp-relay bundled plugins
+  type: plugin
+  default: opt-in
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/automation/mcp-events.md
+- harness: openclaw
+  name: bundled extensions enabledByDefault (94 of 186 manifests)
+  type: plugin
+  default: 'on'
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/extensions/browser/openclaw.plugin.json
+- harness: openclaw
+  name: bundled extensions opt-in (92 of 186 manifests)
+  type: plugin
+  default: opt-in
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/extensions/mcp-events/openclaw.plugin.json
+- harness: openclaw
+  name: bundled skills (52 skills under skills/; 51 default-loaded, 1 opt-in)
+  type: skill
+  default: 'on'
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/tools/skills.md
+- harness: openclaw
+  name: openclaw CLI (40+ top-level commands; headless `agent exec`)
+  type: cli-command
+  default: 'on'
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/cli/agent.md
+- harness: openclaw
+  name: direct external CLIs (git, docker, podman, tailscale, llama-server, cua-driver, chromium)
+  type: external-cli
+  default: opt-in
+  source: https://github.com/openclaw/openclaw/blob/7da08a5324d4039c8885b60f46500623808723d4/docs/cli/index.md
