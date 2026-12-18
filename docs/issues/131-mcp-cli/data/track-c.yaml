@@ -1,0 +1,1695 @@
+snapshot:
+  checked: '2026-12-17'
+  method: GitHub repository and license APIs, GitLab project API for glab, upstream docs, Homebrew recipes and tldr examples. Documentation only.
+candidates:
+- name: rg
+  repo: https://github.com/BurntSushi/ripgrep
+  stars: 71064
+  stars_checked: '2026-12-17'
+  license: Unlicense
+  install: brew install ripgrep
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Search
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/BurntSushi/ripgrep
+  - https://api.github.com/repos/BurntSushi/ripgrep
+  - https://github.com/BurntSushi/ripgrep/blob/master/UNLICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/r/ripgrep.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/rg.md?plain=1#L9
+  - https://github.com/BurntSushi/ripgrep/blob/HEAD/crates/core/flags/defs.rs#L3759
+  - https://github.com/BurntSushi/ripgrep/blob/HEAD/crates/core/flags/doc/template.rg.1#L127-L130
+  not_verified:
+  - auth_via_env
+  notes: |-
+    noninteractive (pattern) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/rg.md?plain=1#L9
+    machine_output (JSON_Lines) https://github.com/BurntSushi/ripgrep/blob/HEAD/crates/core/flags/defs.rs#L3759
+    exit_codes (match_status) https://github.com/BurntSushi/ripgrep/blob/HEAD/crates/core/flags/doc/template.rg.1#L127-L130
+- name: fd
+  repo: https://github.com/sharkdp/fd
+  stars: 45412
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install fd
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Search
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/sharkdp/fd
+  - https://api.github.com/repos/sharkdp/fd
+  - https://github.com/sharkdp/fd/blob/master/LICENSE-APACHE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/f/fd.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/fd.md?plain=1#L9
+  - https://github.com/sharkdp/fd/blob/HEAD/doc/fd.1#L157-L159
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (regex) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/fd.md?plain=1#L9
+    machine_output (--print0) https://github.com/sharkdp/fd/blob/HEAD/doc/fd.1#L157-L159
+- name: jq
+  repo: https://github.com/jqlang/jq
+  stars: 36609
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install jq
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Structured data
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/jqlang/jq
+  - https://api.github.com/repos/jqlang/jq
+  - https://github.com/jqlang/jq/blob/master/COPYING
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/j/jq.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/jq.md?plain=1#L8
+  - https://github.com/jqlang/jq/blob/HEAD/docs/content/manual/v1.7/manual.yml#L134-L136
+  - https://github.com/jqlang/jq/blob/HEAD/docs/content/manual/v1.7/manual.yml#L277-L284
+  not_verified:
+  - auth_via_env
+  notes: |-
+    noninteractive (file) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/jq.md?plain=1#L8
+    machine_output (JSON) https://github.com/jqlang/jq/blob/HEAD/docs/content/manual/v1.7/manual.yml#L134-L136
+    exit_codes (-e) https://github.com/jqlang/jq/blob/HEAD/docs/content/manual/v1.7/manual.yml#L277-L284
+- name: yq
+  repo: https://github.com/mikefarah/yq
+  stars: 16472
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install yq
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Structured data
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/mikefarah/yq
+  - https://api.github.com/repos/mikefarah/yq
+  - https://github.com/mikefarah/yq/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/y/yq.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/yq.md?plain=1#L8
+  - https://github.com/mikefarah/yq/blob/HEAD/README.md?plain=1#L434
+  - https://github.com/mikefarah/yq/blob/HEAD/README.md?plain=1#L417
+  not_verified:
+  - auth_via_env
+  notes: |-
+    noninteractive (eval) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/yq.md?plain=1#L8
+    machine_output (JSON) https://github.com/mikefarah/yq/blob/HEAD/README.md?plain=1#L434
+    exit_codes (-e) https://github.com/mikefarah/yq/blob/HEAD/README.md?plain=1#L417
+- name: ast-grep
+  repo: https://github.com/ast-grep/ast-grep
+  stars: 17120
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install ast-grep
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Code structure
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/ast-grep/ast-grep
+  - https://api.github.com/repos/ast-grep/ast-grep
+  - https://github.com/ast-grep/ast-grep/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/a/ast-grep.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/ast-grep.md?plain=1#L8
+  - https://github.com/ast-grep/ast-grep/blob/HEAD/crates/cli/src/utils/args.rs#L147-L153
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (run) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/ast-grep.md?plain=1#L8
+    machine_output (--json) https://github.com/ast-grep/ast-grep/blob/HEAD/crates/cli/src/utils/args.rs#L147-L153
+- name: tree-sitter
+  repo: https://github.com/tree-sitter/tree-sitter
+  stars: 27793
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install tree-sitter-cli
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Code structure
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/tree-sitter/tree-sitter
+  - https://api.github.com/repos/tree-sitter/tree-sitter
+  - https://github.com/tree-sitter/tree-sitter/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/t/tree-sitter-cli.rb
+  - https://github.com/tree-sitter/tree-sitter/blob/HEAD/docs/src/cli/parse.md?plain=1#L8
+  - https://github.com/tree-sitter/tree-sitter/blob/HEAD/docs/src/cli/parse.md?plain=1#L93-L96
+  - https://github.com/tree-sitter/tree-sitter/blob/HEAD/docs/src/cli/parse.md?plain=1#L5
+  not_verified:
+  - auth_via_env
+  notes: |-
+    noninteractive (parse) https://github.com/tree-sitter/tree-sitter/blob/HEAD/docs/src/cli/parse.md?plain=1#L8
+    machine_output (--json-summary) https://github.com/tree-sitter/tree-sitter/blob/HEAD/docs/src/cli/parse.md?plain=1#L93-L96
+    exit_codes (parse_errors) https://github.com/tree-sitter/tree-sitter/blob/HEAD/docs/src/cli/parse.md?plain=1#L5
+- name: delta
+  repo: https://github.com/dandavison/delta
+  stars: 33076
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install git-delta
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Diff and review
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/dandavison/delta
+  - https://api.github.com/repos/dandavison/delta
+  - https://github.com/dandavison/delta/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/g/git-delta.rb
+  - https://github.com/dandavison/delta/blob/HEAD/manual/src/full---help-output.md?plain=1#L697-L700
+  not_verified:
+  - machine_output
+  - exit_codes
+  - auth_via_env
+  notes: noninteractive (--paging_never) https://github.com/dandavison/delta/blob/HEAD/manual/src/full---help-output.md?plain=1#L697-L700
+- name: difftastic
+  repo: https://github.com/Wilfred/difftastic
+  stars: 26396
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install difftastic
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Diff and review
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/Wilfred/difftastic
+  - https://api.github.com/repos/Wilfred/difftastic
+  - https://github.com/Wilfred/difftastic/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/d/difftastic.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/difft.md?plain=1#L9
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/difft.md?plain=1#L17
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (file_pair) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/difft.md?plain=1#L9
+    machine_output (--display_json) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/difft.md?plain=1#L17
+- name: gh
+  repo: https://github.com/cli/cli
+  stars: 47594
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install gh
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Git forges
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/cli/cli
+  - https://api.github.com/repos/cli/cli
+  - https://github.com/cli/cli/blob/trunk/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/g/gh.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/cli/cli/blob/HEAD/pkg/cmd/root/help_topic.go#L112-L113
+  - https://github.com/cli/cli/blob/HEAD/pkg/cmd/root/help_topic.go#L213
+  - https://github.com/cli/cli/blob/HEAD/pkg/cmd/root/help_topic.go#L320-L326
+  - https://github.com/cli/cli/blob/HEAD/pkg/cmd/root/help_topic.go#L45-L47
+  on_shelf: gh
+  notes: |-
+    noninteractive (GH_PROMPT_DISABLED) https://github.com/cli/cli/blob/HEAD/pkg/cmd/root/help_topic.go#L112-L113
+    machine_output (--json) https://github.com/cli/cli/blob/HEAD/pkg/cmd/root/help_topic.go#L213
+    exit_codes (status) https://github.com/cli/cli/blob/HEAD/pkg/cmd/root/help_topic.go#L320-L326
+    auth_via_env (GH_TOKEN) https://github.com/cli/cli/blob/HEAD/pkg/cmd/root/help_topic.go#L45-L47
+- name: uv
+  repo: https://github.com/astral-sh/uv
+  stars: 93367
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install uv
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Packaging
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/astral-sh/uv
+  - https://api.github.com/repos/astral-sh/uv
+  - https://github.com/astral-sh/uv/blob/main/LICENSE-APACHE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/u/uv.rb
+  - https://github.com/astral-sh/uv/blob/HEAD/docs/pip/inspection.md?plain=1#L14
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (pip_list) https://github.com/astral-sh/uv/blob/HEAD/docs/pip/inspection.md?plain=1#L14
+    machine_output (--format_json) https://github.com/astral-sh/uv/blob/HEAD/docs/pip/inspection.md?plain=1#L14
+- name: pnpm
+  repo: https://github.com/pnpm/pnpm
+  stars: 37278
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install pnpm
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Packaging
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/pnpm/pnpm
+  - https://api.github.com/repos/pnpm/pnpm
+  - https://github.com/pnpm/pnpm/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/pnpm.rb
+  - https://github.com/pnpm/pnpm.io/blob/HEAD/docs/cli/list.md?plain=1#L13
+  - https://github.com/pnpm/pnpm.io/blob/HEAD/docs/cli/list.md?plain=1#L31-L33
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (list) https://github.com/pnpm/pnpm.io/blob/HEAD/docs/cli/list.md?plain=1#L13
+    machine_output (--json) https://github.com/pnpm/pnpm.io/blob/HEAD/docs/cli/list.md?plain=1#L31-L33
+- name: brew
+  repo: https://github.com/Homebrew/brew
+  stars: 50609
+  stars_checked: '2026-12-17'
+  license: BSD-2-Clause
+  install: Homebrew installer
+  platforms:
+  - linux
+  - macos
+  mcp: true
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Packaging
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/Homebrew/brew
+  - https://api.github.com/repos/Homebrew/brew
+  - https://github.com/Homebrew/brew/blob/main/LICENSE.txt
+  - https://github.com/Homebrew/brew/blob/HEAD/docs/Installation.md
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/Homebrew/brew/blob/HEAD/docs/Manpage.md?plain=1#L1328
+  - https://github.com/Homebrew/brew/blob/HEAD/docs/Manpage.md?plain=1#L1362-L1366
+  - https://github.com/Homebrew/brew/blob/HEAD/docs/Manpage.md?plain=1#L854-L859
+  - https://github.com/Homebrew/brew/blob/HEAD/docs/Manpage.md?plain=1#L1708-L1710
+  on_shelf: homebrew
+  not_verified:
+  - auth_via_env
+  notes: |-
+    noninteractive (info) https://github.com/Homebrew/brew/blob/HEAD/docs/Manpage.md?plain=1#L1328
+    machine_output (--installed_--json=v2) https://github.com/Homebrew/brew/blob/HEAD/docs/Manpage.md?plain=1#L1362-L1366
+    exit_codes (bundle_check) https://github.com/Homebrew/brew/blob/HEAD/docs/Manpage.md?plain=1#L854-L859
+- name: ruff
+  repo: https://github.com/astral-sh/ruff
+  stars: 51969
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install ruff
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Lint and format
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/astral-sh/ruff
+  - https://api.github.com/repos/astral-sh/ruff
+  - https://github.com/astral-sh/ruff/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/r/ruff.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/ruff-check.md?plain=1#L9
+  - https://github.com/astral-sh/ruff/blob/HEAD/crates/ruff_workspace/src/options.rs#L96-L99
+  - https://github.com/astral-sh/ruff/blob/HEAD/docs/linter.md?plain=1#L735-L745
+  not_verified:
+  - auth_via_env
+  notes: |-
+    noninteractive (check) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/ruff-check.md?plain=1#L9
+    machine_output (JSON) https://github.com/astral-sh/ruff/blob/HEAD/crates/ruff_workspace/src/options.rs#L96-L99
+    exit_codes (check_status) https://github.com/astral-sh/ruff/blob/HEAD/docs/linter.md?plain=1#L735-L745
+- name: biome
+  repo: https://github.com/biomejs/biome
+  stars: 26386
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install biome
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Lint and format
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/biomejs/biome
+  - https://api.github.com/repos/biomejs/biome
+  - https://github.com/biomejs/biome/blob/main/LICENSE-APACHE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/b/biome.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/biome.md?plain=1#L16
+  not_verified:
+  - machine_output
+  - exit_codes
+  - auth_via_env
+  notes: noninteractive (format) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/biome.md?plain=1#L16
+- name: shellcheck
+  repo: https://github.com/koalaman/shellcheck
+  stars: 40475
+  stars_checked: '2026-12-17'
+  license: GPL-3.0-or-later
+  install: brew install shellcheck
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Lint and format
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/koalaman/shellcheck
+  - https://api.github.com/repos/koalaman/shellcheck
+  - https://github.com/koalaman/shellcheck/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/s/shellcheck.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/shellcheck.md?plain=1#L8
+  - https://github.com/koalaman/shellcheck/blob/HEAD/shellcheck.1.md?plain=1#L204-L208
+  - https://github.com/koalaman/shellcheck/blob/HEAD/shellcheck.1.md?plain=1#L401-L412
+  not_verified:
+  - auth_via_env
+  notes: |-
+    noninteractive (script) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/shellcheck.md?plain=1#L8
+    machine_output (json1) https://github.com/koalaman/shellcheck/blob/HEAD/shellcheck.1.md?plain=1#L204-L208
+    exit_codes (status) https://github.com/koalaman/shellcheck/blob/HEAD/shellcheck.1.md?plain=1#L401-L412
+- name: hyperfine
+  repo: https://github.com/sharkdp/hyperfine
+  stars: 29508
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install hyperfine
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Test and bench
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/sharkdp/hyperfine
+  - https://api.github.com/repos/sharkdp/hyperfine
+  - https://github.com/sharkdp/hyperfine/blob/master/LICENSE-APACHE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/h/hyperfine.rb
+  - https://github.com/sharkdp/hyperfine/blob/HEAD/README.md?plain=1#L28
+  - https://github.com/sharkdp/hyperfine/blob/HEAD/README.md?plain=1#L20
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (benchmark) https://github.com/sharkdp/hyperfine/blob/HEAD/README.md?plain=1#L28
+    machine_output (JSON) https://github.com/sharkdp/hyperfine/blob/HEAD/README.md?plain=1#L20
+- name: playwright-cli
+  repo: https://github.com/microsoft/playwright-cli
+  stars: 16073
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install -g @playwright/cli
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Browser automation
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/microsoft/playwright-cli
+  - https://api.github.com/repos/microsoft/playwright-cli
+  - https://github.com/microsoft/playwright-cli/blob/main/LICENSE
+  - https://github.com/microsoft/playwright-cli/blob/HEAD/README.md
+  - https://github.com/microsoft/playwright-cli/blob/HEAD/README.md?plain=1#L76
+  - https://github.com/microsoft/playwright-cli/blob/HEAD/README.md?plain=1#L516
+  - https://github.com/microsoft/playwright-cli/blob/HEAD/README.md?plain=1#L30-L32
+  not_verified:
+  - platforms
+  - auth_via_env
+  notes: |-
+    Browser runs headless by default. Playwright MCP is a separate interface.
+    noninteractive (headless) https://github.com/microsoft/playwright-cli/blob/HEAD/README.md?plain=1#L76
+    machine_output (--json) https://github.com/microsoft/playwright-cli/blob/HEAD/README.md?plain=1#L516
+    exit_codes (startup_errors) https://github.com/microsoft/playwright-cli/blob/HEAD/README.md?plain=1#L30-L32
+- name: docker
+  repo: https://github.com/docker/cli
+  stars: 6174
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install docker
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Containers
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/docker/cli
+  - https://api.github.com/repos/docker/cli
+  - https://github.com/docker/cli/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/d/docker.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/docker.md?plain=1#L9
+  - https://github.com/docker/cli/blob/HEAD/docs/reference/commandline/ps.md?plain=1#L16
+  on_shelf: docker
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (ps) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/docker.md?plain=1#L9
+    machine_output (--format_json) https://github.com/docker/cli/blob/HEAD/docs/reference/commandline/ps.md?plain=1#L16
+- name: compose
+  repo: https://github.com/docker/compose
+  stars: 39300
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install docker-compose
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Containers
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/docker/compose
+  - https://api.github.com/repos/docker/compose
+  - https://github.com/docker/compose/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/d/docker-compose.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/docker-compose.md?plain=1#L9
+  - https://github.com/docker/compose/blob/HEAD/docs/reference/docker_compose_ps.yaml#L136
+  on_shelf: docker
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (ps) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/docker-compose.md?plain=1#L9
+    machine_output (--format_json) https://github.com/docker/compose/blob/HEAD/docs/reference/docker_compose_ps.yaml#L136
+- name: podman
+  repo: https://github.com/podman-container-tools/podman
+  stars: 33538
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install podman
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Containers
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/podman-container-tools/podman
+  - https://api.github.com/repos/podman-container-tools/podman
+  - https://github.com/podman-container-tools/podman/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/podman.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/podman.md?plain=1#L9
+  - https://github.com/podman-container-tools/podman/blob/HEAD/docs/source/markdown/podman-ps.1.md.in#L45
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (ps) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/podman.md?plain=1#L9
+    machine_output (JSON) https://github.com/podman-container-tools/podman/blob/HEAD/docs/source/markdown/podman-ps.1.md.in#L45
+- name: aws
+  repo: https://github.com/aws/aws-cli
+  stars: 17429
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install awscli
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Cloud
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/aws/aws-cli
+  - https://api.github.com/repos/aws/aws-cli
+  - https://github.com/aws/aws-cli/blob/v2/LICENSE.txt
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/a/awscli.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/aws/aws-cli/blob/HEAD/awscli/examples/s3api/list-buckets.rst#L6
+  - https://github.com/aws/aws-cli/blob/v2/README.rst#L140
+  - https://github.com/aws/aws-cli/blob/HEAD/awscli/topics/return-codes.rst#L9-L13
+  - https://github.com/aws/aws-cli/blob/v2/README.rst#L144-L145
+  on_shelf: aws
+  notes: |-
+    noninteractive (list-buckets) https://github.com/aws/aws-cli/blob/HEAD/awscli/examples/s3api/list-buckets.rst#L6
+    machine_output (JSON) https://github.com/aws/aws-cli/blob/v2/README.rst#L140
+    exit_codes (status) https://github.com/aws/aws-cli/blob/HEAD/awscli/topics/return-codes.rst#L9-L13
+    auth_via_env (AWS_ACCESS_KEY_ID) https://github.com/aws/aws-cli/blob/v2/README.rst#L144-L145
+- name: az
+  repo: https://github.com/Azure/azure-cli
+  stars: 4681
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: mcr.microsoft.com/azure-cli image
+  platforms:
+  - docker
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Cloud
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/Azure/azure-cli
+  - https://api.github.com/repos/Azure/azure-cli
+  - https://github.com/Azure/azure-cli/blob/dev/LICENSE
+  - https://github.com/Azure/azure-cli/blob/HEAD/README.md
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/az-account.md?plain=1#L9
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/az-account.md?plain=1#L25
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (account_list) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/az-account.md?plain=1#L9
+    machine_output (JSON) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/az-account.md?plain=1#L25
+- name: rclone
+  repo: https://github.com/rclone/rclone
+  stars: 61751
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install rclone
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Cloud
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/rclone/rclone
+  - https://api.github.com/repos/rclone/rclone
+  - https://github.com/rclone/rclone/blob/master/COPYING
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/r/rclone.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/rclone/rclone/blob/HEAD/docs/content/commands/rclone_lsjson.md?plain=1#L2-L3
+  - https://github.com/rclone/rclone/blob/HEAD/docs/content/commands/rclone_lsjson.md?plain=1#L3
+  - https://github.com/rclone/rclone/blob/HEAD/docs/content/docs.md?plain=1#L3608-L3623
+  - https://github.com/rclone/rclone/blob/HEAD/docs/content/docs.md?plain=1#L3692-L3693
+  on_shelf: rclone
+  notes: |-
+    noninteractive (lsjson) https://github.com/rclone/rclone/blob/HEAD/docs/content/commands/rclone_lsjson.md?plain=1#L2-L3
+    machine_output (JSON) https://github.com/rclone/rclone/blob/HEAD/docs/content/commands/rclone_lsjson.md?plain=1#L3
+    exit_codes (status) https://github.com/rclone/rclone/blob/HEAD/docs/content/docs.md?plain=1#L3608-L3623
+    auth_via_env (S3_env) https://github.com/rclone/rclone/blob/HEAD/docs/content/docs.md?plain=1#L3692-L3693
+- name: s3cmd
+  repo: https://github.com/s3tools/s3cmd
+  stars: 4916
+  stars_checked: '2026-12-17'
+  license: GPL-2.0-or-later
+  install: brew install s3cmd
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Cloud
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/s3tools/s3cmd
+  - https://api.github.com/repos/s3tools/s3cmd
+  - https://github.com/s3tools/s3cmd/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/s/s3cmd.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/s3cmd.md?plain=1#L12
+  - https://github.com/s3tools/s3cmd/blob/HEAD/S3/Config.py#L288-L289
+  on_shelf: s3cmd
+  not_verified:
+  - machine_output
+  - exit_codes
+  notes: |-
+    noninteractive (ls) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/s3cmd.md?plain=1#L12
+    auth_via_env (AWS_ACCESS_KEY_ID) https://github.com/s3tools/s3cmd/blob/HEAD/S3/Config.py#L288-L289
+- name: s5cmd
+  repo: https://github.com/peak/s5cmd
+  stars: 4261
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install s5cmd
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Cloud
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/peak/s5cmd
+  - https://api.github.com/repos/peak/s5cmd
+  - https://github.com/peak/s5cmd/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/s/s5cmd.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/peak/s5cmd/blob/HEAD/README.md?plain=1#L167
+  - https://github.com/peak/s5cmd/blob/HEAD/README.md?plain=1#L647-L652
+  - https://github.com/peak/s5cmd/blob/HEAD/README.md?plain=1#L148
+  on_shelf: s5cmd
+  not_verified:
+  - exit_codes
+  notes: |-
+    noninteractive (ls) https://github.com/peak/s5cmd/blob/HEAD/README.md?plain=1#L167
+    machine_output (--json) https://github.com/peak/s5cmd/blob/HEAD/README.md?plain=1#L647-L652
+    auth_via_env (credentials_file) https://github.com/peak/s5cmd/blob/HEAD/README.md?plain=1#L148
+- name: minio
+  repo: https://github.com/minio/minio
+  stars: 61214
+  stars_checked: '2026-12-17'
+  license: AGPL-3.0-or-later
+  install: brew install minio
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Cloud
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/minio/minio
+  - https://api.github.com/repos/minio/minio
+  - https://github.com/minio/minio/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/m/minio.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/minio/minio/blob/HEAD/README.md?plain=1#L75
+  - https://github.com/minio/minio/blob/HEAD/docs/config/README.md?plain=1#L26-L30
+  on_shelf: minio
+  archived: true
+  not_verified:
+  - machine_output
+  - exit_codes
+  notes: |-
+    Archived upstream. Inventory only pending maintenance review.
+    noninteractive (server) https://github.com/minio/minio/blob/HEAD/README.md?plain=1#L75
+    auth_via_env (root_env) https://github.com/minio/minio/blob/HEAD/docs/config/README.md?plain=1#L26-L30
+- name: psql
+  repo: https://github.com/postgres/postgres
+  stars: 23220
+  stars_checked: '2026-12-17'
+  license: PostgreSQL
+  install: PostgreSQL source build
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Databases
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/postgres/postgres
+  - https://api.github.com/repos/postgres/postgres
+  - https://github.com/postgres/postgres/blob/master/COPYRIGHT
+  - https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/installation.sgml
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/ref/psql-ref.sgml#L485-L490
+  - https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/ref/psql-ref.sgml#L147-L151
+  - https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/ref/psql-ref.sgml#L630-L634
+  - https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/libpq.sgml#L9003-L9006
+  on_shelf: postgres
+  notes: |-
+    PostgreSQL mirror. Client for the postgres shelf service.
+    noninteractive (--no-password) https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/ref/psql-ref.sgml#L485-L490
+    machine_output (--csv) https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/ref/psql-ref.sgml#L147-L151
+    exit_codes (status) https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/ref/psql-ref.sgml#L630-L634
+    auth_via_env (PGPASSFILE) https://github.com/postgres/postgres/blob/HEAD/doc/src/sgml/libpq.sgml#L9003-L9006
+- name: sqlite3
+  repo: https://github.com/sqlite/sqlite
+  stars: 11371
+  stars_checked: '2026-12-17'
+  license: not verified
+  install: brew install sqlite
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Databases
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/sqlite/sqlite
+  - https://api.github.com/repos/sqlite/sqlite
+  - https://github.com/sqlite/sqlite/blob/master/LICENSE.md
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/s/sqlite.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/sqlite3.md?plain=1#L16
+  - https://github.com/sqlite/sqlite/blob/HEAD/src/shell.c.in#L14778
+  not_verified:
+  - license
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    Public domain dedication. No SPDX license ID verified.
+    noninteractive (inline_SQL) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/sqlite3.md?plain=1#L16
+    machine_output (-json) https://github.com/sqlite/sqlite/blob/HEAD/src/shell.c.in#L14778
+- name: duckdb
+  repo: https://github.com/duckdb/duckdb
+  stars: 44056
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install duckdb
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Databases
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/duckdb/duckdb
+  - https://api.github.com/repos/duckdb/duckdb
+  - https://github.com/duckdb/duckdb/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/d/duckdb.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/duckdb.md?plain=1#L16
+  not_verified:
+  - machine_output
+  - exit_codes
+  - auth_via_env
+  notes: noninteractive (-c) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/duckdb.md?plain=1#L16
+- name: usql
+  repo: https://github.com/xo/usql
+  stars: 10209
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: Release binary
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Databases
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/xo/usql
+  - https://api.github.com/repos/xo/usql
+  - https://github.com/xo/usql/blob/main/LICENSE
+  - https://github.com/xo/usql/blob/HEAD/README.md
+  - https://github.com/xo/usql/blob/HEAD/README.md?plain=1#L551
+  - https://github.com/xo/usql/blob/HEAD/README.md?plain=1#L537
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (--no-password) https://github.com/xo/usql/blob/HEAD/README.md?plain=1#L551
+    machine_output (--json) https://github.com/xo/usql/blob/HEAD/README.md?plain=1#L537
+- name: mongosh
+  repo: https://github.com/mongodb-js/mongosh
+  stars: 404
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: brew install mongosh
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Databases
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/mongodb-js/mongosh
+  - https://api.github.com/repos/mongodb-js/mongosh
+  - https://github.com/mongodb-js/mongosh/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/m/mongosh.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/mongosh.md?plain=1#L21
+  on_shelf: mongo-meilisearch
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    Separate shell for the MongoDB service.
+    noninteractive (--eval) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/mongosh.md?plain=1#L21
+    machine_output (JSON.stringify) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/mongosh.md?plain=1#L21
+- name: meilisearch
+  repo: https://github.com/meilisearch/meilisearch
+  stars: 60235
+  stars_checked: '2026-12-17'
+  license: MIT AND BUSL-1.1
+  install: brew install meilisearch
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Databases
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/meilisearch/meilisearch
+  - https://api.github.com/repos/meilisearch/meilisearch
+  - https://github.com/meilisearch/meilisearch/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/m/meilisearch.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/meilisearch/meilisearch/blob/HEAD/README.md?plain=1#L75
+  - https://github.com/meilisearch/meilisearch/blob/HEAD/crates/meilisearch/src/option.rs#L228
+  on_shelf: mongo-meilisearch
+  license_class: source-available
+  not_verified:
+  - machine_output
+  - exit_codes
+  notes: |-
+    MIT core and BUSL-1.1 enterprise portions. Evaluate core separately.
+    noninteractive (server) https://github.com/meilisearch/meilisearch/blob/HEAD/README.md?plain=1#L75
+    auth_via_env (MEILI_MASTER_KEY) https://github.com/meilisearch/meilisearch/blob/HEAD/crates/meilisearch/src/option.rs#L228
+- name: pandoc
+  repo: https://github.com/jgm/pandoc
+  stars: 47313
+  stars_checked: '2026-12-17'
+  license: GPL-2.0-or-later
+  install: brew install pandoc
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Docs
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/jgm/pandoc
+  - https://api.github.com/repos/jgm/pandoc
+  - https://github.com/jgm/pandoc/blob/main/COPYING.md
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/pandoc.rb
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/pandoc.md?plain=1#L8
+  - https://github.com/jgm/pandoc/blob/HEAD/MANUAL.txt#L346
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (file) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/pandoc.md?plain=1#L8
+    machine_output (JSON_AST) https://github.com/jgm/pandoc/blob/HEAD/MANUAL.txt#L346
+- name: just
+  repo: https://github.com/casey/just
+  stars: 37126
+  stars_checked: '2026-12-17'
+  license: CC0-1.0
+  install: brew install just
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Task runners
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/casey/just
+  - https://api.github.com/repos/casey/just
+  - https://github.com/casey/just/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/j/just.rb
+  - https://github.com/casey/just/blob/HEAD/README.md?plain=1#L4612-L4613
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (--dump) https://github.com/casey/just/blob/HEAD/README.md?plain=1#L4612-L4613
+    machine_output (--dump-format_json) https://github.com/casey/just/blob/HEAD/README.md?plain=1#L4612-L4613
+- name: make
+  repo: https://github.com/mirror/make
+  stars: 253
+  stars_checked: '2026-12-17'
+  license: GPL-3.0-only
+  install: brew install make
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Task runners
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: 'yes'
+    auth_via_env: not verified
+  source:
+  - https://github.com/mirror/make
+  - https://api.github.com/repos/mirror/make
+  - https://github.com/mirror/make/blob/master/COPYING
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/m/make.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/make.md?plain=1#L9
+  - https://github.com/mirror/make/blob/HEAD/doc/make.texi#L8973-L8984
+  on_shelf: system-deps
+  not_verified:
+  - machine_output
+  - auth_via_env
+  notes: |-
+    GNU Make mirror. Build essentials detection command.
+    noninteractive (default_target) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/make.md?plain=1#L9
+    exit_codes (status) https://github.com/mirror/make/blob/HEAD/doc/make.texi#L8973-L8984
+- name: git
+  repo: https://github.com/git/git
+  stars: 64812
+  stars_checked: '2026-12-17'
+  license: GPL-2.0-only
+  install: brew install git
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/git/git
+  - https://api.github.com/repos/git/git
+  - https://github.com/git/git/blob/master/COPYING
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/g/git.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/git.md?plain=1#L17
+  - https://github.com/git/git/blob/HEAD/Documentation/git-status.adoc#L270-L273
+  - https://github.com/git/git/blob/HEAD/Documentation/diff-options.adoc#L815-L818
+  - https://github.com/git/git/blob/HEAD/Documentation/gitcredentials.adoc#L31-L34
+  on_shelf: git
+  notes: |-
+    GIT_ASKPASS requires a configured noninteractive helper.
+    noninteractive (status) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/git.md?plain=1#L17
+    machine_output (porcelain_v1) https://github.com/git/git/blob/HEAD/Documentation/git-status.adoc#L270-L273
+    exit_codes (diff_--exit-code) https://github.com/git/git/blob/HEAD/Documentation/diff-options.adoc#L815-L818
+    auth_via_env (GIT_ASKPASS) https://github.com/git/git/blob/HEAD/Documentation/gitcredentials.adoc#L31-L34
+- name: go
+  repo: https://github.com/golang/go
+  stars: 138316
+  stars_checked: '2026-12-17'
+  license: BSD-3-Clause
+  install: brew install go
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/golang/go
+  - https://api.github.com/repos/golang/go
+  - https://github.com/golang/go/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/g/go.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/golang/go/blob/HEAD/src/cmd/go/alldocs.go#L479
+  - https://github.com/golang/go/blob/HEAD/src/cmd/go/alldocs.go#L488
+  on_shelf: go
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (env) https://github.com/golang/go/blob/HEAD/src/cmd/go/alldocs.go#L479
+    machine_output (-json) https://github.com/golang/go/blob/HEAD/src/cmd/go/alldocs.go#L488
+- name: python3
+  repo: https://github.com/python/cpython
+  stars: 76805
+  stars_checked: '2026-12-17'
+  license: Python-2.0
+  install: brew install python@3.14
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/python/cpython
+  - https://api.github.com/repos/python/cpython
+  - https://github.com/python/cpython/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/python@3.14.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/python/cpython/blob/HEAD/Doc/library/json.rst#L131
+  on_shelf: python
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (stdin) https://github.com/python/cpython/blob/HEAD/Doc/library/json.rst#L131
+    machine_output (json_module) https://github.com/python/cpython/blob/HEAD/Doc/library/json.rst#L131
+- name: pyenv
+  repo: https://github.com/pyenv/pyenv
+  stars: 45196
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install pyenv
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/pyenv/pyenv
+  - https://api.github.com/repos/pyenv/pyenv
+  - https://github.com/pyenv/pyenv/blob/master/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/p/pyenv.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/pyenv.md?plain=1#L9
+  on_shelf: python
+  not_verified:
+  - machine_output
+  - exit_codes
+  - auth_via_env
+  notes: noninteractive (commands) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/pyenv.md?plain=1#L9
+- name: node
+  repo: https://github.com/nodejs/node
+  stars: 122547
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install node
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/nodejs/node
+  - https://api.github.com/repos/nodejs/node
+  - https://github.com/nodejs/node/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/n/node.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/node.md?plain=1#L8
+  - https://github.com/nodejs/node/blob/HEAD/doc/api/debugger.md?plain=1#L288-L294
+  on_shelf: node
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (script) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/node.md?plain=1#L8
+    machine_output (debug_JSON) https://github.com/nodejs/node/blob/HEAD/doc/api/debugger.md?plain=1#L288-L294
+- name: nvm
+  repo: https://github.com/nvm-sh/nvm
+  stars: 96394
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install nvm
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/nvm-sh/nvm
+  - https://api.github.com/repos/nvm-sh/nvm
+  - https://github.com/nvm-sh/nvm/blob/master/LICENSE.md
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/n/nvm.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/nvm.md?plain=1#L22
+  on_shelf: node
+  not_verified:
+  - machine_output
+  - exit_codes
+  - auth_via_env
+  notes: noninteractive (ls-remote) https://github.com/tldr-pages/tldr/blob/HEAD/pages/common/nvm.md?plain=1#L22
+- name: code
+  repo: https://github.com/microsoft/vscode
+  stars: 194451
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install --cask visual-studio-code
+  platforms:
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/microsoft/vscode
+  - https://api.github.com/repos/microsoft/vscode
+  - https://github.com/microsoft/vscode/blob/main/LICENSE.txt
+  - https://github.com/Homebrew/homebrew-cask/blob/HEAD/Casks/v/visual-studio-code.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/microsoft/vscode-docs/blob/HEAD/docs/configure/command-line.md?plain=1#L93
+  on_shelf: vscode
+  not_verified:
+  - machine_output
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    MIT applies to Code - OSS source. The cask distributes the Microsoft build.
+    noninteractive (--list-extensions) https://github.com/microsoft/vscode-docs/blob/HEAD/docs/configure/command-line.md?plain=1#L93
+- name: dotnet
+  repo: https://github.com/dotnet/sdk
+  stars: 3260
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install dotnet
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/dotnet/sdk
+  - https://api.github.com/repos/dotnet/sdk
+  - https://github.com/dotnet/sdk/blob/main/LICENSE.TXT
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/d/dotnet.rb
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/dotnet/docs/blob/HEAD/docs/core/tools/dotnet-package-list.md?plain=1#L190
+  on_shelf: dotnet
+  not_verified:
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    noninteractive (package_list) https://github.com/dotnet/docs/blob/HEAD/docs/core/tools/dotnet-package-list.md?plain=1#L190
+    machine_output (--format_json) https://github.com/dotnet/docs/blob/HEAD/docs/core/tools/dotnet-package-list.md?plain=1#L190
+- name: Hermes
+  repo: https://github.com/NousResearch/hermes-agent
+  stars: 273785
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: Hermes source installer
+  platforms:
+  - linux
+  - macos
+  - wsl2
+  - windows
+  mcp: true
+  cli: true
+  track:
+  - C
+  kind: harness
+  category: Harnesses
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/NousResearch/hermes-agent
+  - https://api.github.com/repos/NousResearch/hermes-agent
+  - https://github.com/NousResearch/hermes-agent/blob/main/LICENSE
+  - https://github.com/NousResearch/hermes-agent/blob/HEAD/apps/docs/content/en/getting-started/installation.md
+  - https://github.com/NousResearch/hermes-agent/blob/HEAD/README.md
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/NousResearch/hermes-agent/blob/HEAD/apps/docs/content/en/reference/cli-commands.md?plain=1#L175-L180
+  - https://github.com/NousResearch/hermes-agent/blob/HEAD/apps/docs/content/en/reference/cli-commands.md?plain=1#L177-L180
+  - https://github.com/NousResearch/hermes-agent/blob/HEAD/apps/docs/content/en/reference/cli-commands.md?plain=1#L199-L203
+  - https://github.com/NousResearch/hermes-agent/blob/HEAD/.env.example#L17
+  - https://github.com/NousResearch/hermes-agent/blob/HEAD/agent/transports/hermes_tools_mcp_server.py#L1
+  on_shelf: hermes
+  notes: |-
+    noninteractive (chat_-q) https://github.com/NousResearch/hermes-agent/blob/HEAD/apps/docs/content/en/reference/cli-commands.md?plain=1#L175-L180
+    machine_output (stream-json) https://github.com/NousResearch/hermes-agent/blob/HEAD/apps/docs/content/en/reference/cli-commands.md?plain=1#L177-L180
+    exit_codes (turn_status) https://github.com/NousResearch/hermes-agent/blob/HEAD/apps/docs/content/en/reference/cli-commands.md?plain=1#L199-L203
+    auth_via_env (OPENROUTER_API_KEY) https://github.com/NousResearch/hermes-agent/blob/HEAD/.env.example#L17
+- name: OpenClaw
+  repo: https://github.com/openclaw/openclaw
+  stars: 396350
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: npm install -g openclaw
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: true
+  cli: true
+  track:
+  - C
+  kind: harness
+  category: Harnesses
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/openclaw/openclaw
+  - https://api.github.com/repos/openclaw/openclaw
+  - https://github.com/openclaw/openclaw/blob/main/LICENSE
+  - https://github.com/openclaw/openclaw/blob/HEAD/README.md
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/openclaw/openclaw/blob/HEAD/docs/cli/agent.md?plain=1#L44
+  - https://github.com/openclaw/openclaw/blob/HEAD/docs/cli/agent.md?plain=1#L31
+  - https://github.com/openclaw/openclaw/blob/HEAD/docs/cli/agent.md?plain=1#L29
+  - https://github.com/openclaw/openclaw/blob/HEAD/docs/gateway/authentication.md?plain=1#L25
+  - https://github.com/openclaw/openclaw/blob/HEAD/docs/cli/mcp.md?plain=1#L13
+  on_shelf: openclaw
+  notes: |-
+    noninteractive (agent_exec) https://github.com/openclaw/openclaw/blob/HEAD/docs/cli/agent.md?plain=1#L44
+    machine_output (--json) https://github.com/openclaw/openclaw/blob/HEAD/docs/cli/agent.md?plain=1#L31
+    exit_codes (turn_status) https://github.com/openclaw/openclaw/blob/HEAD/docs/cli/agent.md?plain=1#L29
+    auth_via_env (provider_env) https://github.com/openclaw/openclaw/blob/HEAD/docs/gateway/authentication.md?plain=1#L25
+- name: OpenMausBot
+  repo: https://github.com/milind-soni/OpenMausBot
+  stars: 32652
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install -g openmausbot
+  platforms:
+  - linux
+  - macos
+  - windows
+  mcp: true
+  cli: true
+  track:
+  - C
+  kind: harness
+  category: Harnesses
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: 'yes'
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/milind-soni/OpenMausBot
+  - https://api.github.com/repos/milind-soni/OpenMausBot
+  - https://github.com/milind-soni/OpenMausBot/blob/main/LICENSE
+  - https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md
+  - https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L11-L15
+  - https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L110-L112
+  - https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L116-L121
+  - https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L89
+  - https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L161
+  notes: |-
+    noninteractive (headless_run) https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L11-L15
+    machine_output (--json) https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L110-L112
+    exit_codes (status) https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L116-L121
+    auth_via_env (OPENMAUSBOT_TOKEN) https://github.com/milind-soni/OpenMausBot/blob/HEAD/docs/headless-cli.md?plain=1#L89
+- name: Rakazo
+  repo: https://github.com/elie222/rakazo
+  stars: 12020
+  stars_checked: '2026-12-17'
+  license: Apache-2.0
+  install: npm install -g @rakazo/cli
+  platforms: not verified
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: harness
+  category: Harnesses
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: 'yes'
+  source:
+  - https://github.com/elie222/rakazo
+  - https://api.github.com/repos/elie222/rakazo
+  - https://github.com/elie222/rakazo/blob/main/LICENSE
+  - https://github.com/elie222/rakazo/blob/HEAD/apps/cli/README.md
+  - https://github.com/elie222/rakazo/blob/HEAD/apps/cli/README.md?plain=1#L29-L32
+  - https://github.com/elie222/rakazo/blob/HEAD/apps/cli/README.md?plain=1#L37-L38
+  - https://github.com/elie222/rakazo/blob/HEAD/apps/cli/README.md?plain=1#L39
+  not_verified:
+  - platforms
+  - exit_codes
+  notes: |-
+    noninteractive (task_get) https://github.com/elie222/rakazo/blob/HEAD/apps/cli/README.md?plain=1#L29-L32
+    machine_output (--json) https://github.com/elie222/rakazo/blob/HEAD/apps/cli/README.md?plain=1#L37-L38
+    auth_via_env (RAKAZO_API_KEY) https://github.com/elie222/rakazo/blob/HEAD/apps/cli/README.md?plain=1#L39
+excluded:
+- name: glab
+  repo: https://gitlab.com/gitlab-org/cli
+  stars: 1177
+  stars_checked: '2026-12-17'
+  license: MIT
+  install: brew install glab
+  platforms:
+  - linux
+  - macos
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Git forges
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: 'yes'
+    exit_codes: not verified
+    auth_via_env: 'yes'
+  source:
+  - https://gitlab.com/gitlab-org/cli
+  - https://gitlab.com/api/v4/projects/gitlab-org%2Fcli
+  - https://gitlab.com/gitlab-org/cli/-/blob/main/LICENSE
+  - https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/g/glab.rb
+  - https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/mr/list.md#L42
+  - https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/mr/list.md#L81
+  - https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/auth/login.md#L36-L38
+  exclusion_reason: GitLab stars only. GitHub threshold not verified.
+  not_verified:
+  - exit_codes
+  notes: |-
+    GitLab stars only. GitHub threshold not verified.
+    noninteractive (mr_list) https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/mr/list.md#L42
+    machine_output (--output_json) https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/mr/list.md#L81
+    auth_via_env (GITLAB_TOKEN) https://gitlab.com/gitlab-org/cli/-/blob/main/docs/source/auth/login.md#L36-L38
+- name: tekt
+  repo: https://github.com/Anant/tekt.md
+  stars: 1
+  stars_checked: '2026-12-17'
+  license: not verified
+  install: Copy tekt script per catalog
+  platforms:
+  - linux
+  - windows
+  mcp: false
+  cli: true
+  track:
+  - C
+  kind: cli
+  category: Development
+  agent_drivable:
+    noninteractive: 'yes'
+    machine_output: not verified
+    exit_codes: not verified
+    auth_via_env: not verified
+  source:
+  - https://github.com/Anant/tekt.md
+  - https://api.github.com/repos/Anant/tekt.md
+  - https://github.com/Anant/tekt.md/blob/HEAD/README.md
+  - https://github.com/Anant/tekt.md/blob/d37407fe7fb5cea785821c81803e484937d33018/tekt.catalog.yaml
+  - https://github.com/Anant/tekt.md/blob/HEAD/README.md?plain=1#L131-L138
+  on_shelf: tekt-cli
+  exclusion_reason: Below the GitHub star threshold.
+  not_verified:
+  - license
+  - machine_output
+  - exit_codes
+  - auth_via_env
+  notes: |-
+    Below the GitHub star threshold.
+    noninteractive (status) https://github.com/Anant/tekt.md/blob/HEAD/README.md?plain=1#L131-L138
+surface: []
