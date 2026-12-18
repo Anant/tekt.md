@@ -241,7 +241,7 @@ function classify(key,r) {
 
 function licenseClass(id) {
   if (/^(BUSL-|SSPL-|Elastic-|LicenseRef-)/.test(id)) return 'source-available'
-  if (/^(MIT|Apache-|B(SD|SL)-|ISC|MPL-|EPL-|[AL]?GPL-|Unlicense|Zlib|Artistic-|EUPL-)/.test(id)) return 'osi'
+  if (/^(MIT|Apache-|B(SD|SL)-|ISC|MPL-|EPL-|[AL]?GPL-|Unlicense|Zlib|Artistic-|EUPL-)/.test(id) || id==='UPL-1.0' || id==='PostgreSQL') return 'osi'
   return 'unknown'
 }
 function render(data) {
@@ -256,7 +256,7 @@ function render(data) {
     'GitHub REST metadata and LICENSE fallback. Server identification uses names, descriptions, directory listings, community links and README setup signals. Classification is heuristic. No runtime checks. CLI false means no CLI verified.'
   ].join(' ')
   const output={snapshot:{checked,method},candidates:[],excluded:[]}
-  for (const [key,r] of Object.entries(repos).sort((a,b)=>b[1].stars-a[1].stars||a[0].localeCompare(b[0]))) {
+  for (const [key,r] of Object.entries(repos).sort((a,b)=>b[1].stars-a[1].stars||(a[0]<b[0]?-1:a[0]>b[0]?1:0))) {
     const reason=classify(key,r)
     const repo=gh+r.full_name
     const id=r.detected??r.license??unknown
@@ -273,7 +273,7 @@ function render(data) {
         name,repo,stars:r.stars,stars_checked:checked,license,license_class:licenseClass(id),
         install:unknown,platforms:unknown,mcp:!reason,cli:false,track:['A'],source,
         archived:r.archived,stars_scope:dir?'monorepo':'repo',
-        not_verified:['install','platforms','transport','cli']
+        not_verified:['install','platforms']
       }
       if (r.pushed_at) item.last_push=r.pushed_at.slice(0,10)
       if (id.startsWith('LicenseRef-')) item.notes='Custom license ('+id.slice(11)+'). SPDX ID not verified.'
