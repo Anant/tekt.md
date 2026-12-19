@@ -1,0 +1,927 @@
+# MCP-03 Track A shortlist (#134). Schema: ../schema.json. Check: node docs/issues/131-mcp-cli/tools/check-candidates.js
+# Scores for every long-list candidate are in ../track-a-mcp-servers.md. excluded is empty: the long list is the record of what was set aside.
+snapshot:
+  checked: '2026-12-17'
+  method: 'MCP-03 shortlist from the MCP-02 long list (docs/issues/131-mcp-cli/data/track-a.longlist.yaml, 2286 candidates, stars read 2026-12-17). Every candidate scored 0-5 on popularity, freshness, maintainer, local-first, license and category fit; see track-a-mcp-servers.md. Shortlisted records were read at the pinned commit (README, package manifest, server.json, LICENSE) from raw.githubusercontent.com; commits from git ls-remote on 2026-12-18. The GitHub REST API for repositories outside this project was not reachable from the session, so star counts are the MCP-02 values and owner type comes from the LICENSE holder and README. Read-only: no server or installer was run.'
+candidates:
+  - name: git
+    repo: https://github.com/modelcontextprotocol/servers
+    stars: 92963
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: uvx mcp-server-git --repository path/to/git/repo
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: devtools
+    commit: 172e0d52ae4add9ce7bbade3bfa842fce34157ce
+    transport:
+      - stdio
+    needs_account: false
+    env:
+      - GIT_AUTHOR_NAME
+      - GIT_AUTHOR_EMAIL
+      - GIT_COMMITTER_NAME
+      - GIT_COMMITTER_EMAIL
+    maintainer: vendor-official
+    last_push: '2026-12-13'
+    archived: false
+    stars_scope: monorepo
+    source:
+      - https://github.com/modelcontextprotocol/servers
+      - https://github.com/modelcontextprotocol/servers/blob/172e0d52ae4add9ce7bbade3bfa842fce34157ce/src/git/README.md#L222-L224
+      - https://github.com/modelcontextprotocol/servers/blob/172e0d52ae4add9ce7bbade3bfa842fce34157ce/src/git/pyproject.toml#L10
+      - https://github.com/modelcontextprotocol/servers/blob/172e0d52ae4add9ce7bbade3bfa842fce34157ce/src/git/README.md#L125
+      - https://api.github.com/repos/modelcontextprotocol/servers
+    notes: 'Rank 1 of 2286, score 30/30 (rank fill). Verdict: evaluate. Overlap: Complements the shelf `github` server (remote API) with local repository work. Same monorepo as the shelf `filesystem`, `fetch`, `memory`, `sequential-thinking` and `time` servers. Package license is MIT (src/git/pyproject.toml). The repository LICENSE records a move from MIT to Apache-2.0 for new contributions. Platforms follow from the uvx and Docker paths in the README.'
+  - name: chrome-devtools-mcp
+    repo: https://github.com/ChromeDevTools/chrome-devtools-mcp
+    stars: 63853
+    stars_checked: '2026-12-17'
+    license: BSD-3-Clause
+    license_class: osi
+    install: npx -y chrome-devtools-mcp@latest
+    platforms:
+      - linux
+      - macos
+      - windows
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: browser
+    commit: 2446cc747d575c314884db321b30896c317fc326
+    transport:
+      - stdio
+    needs_account: false
+    env: []
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/ChromeDevTools/chrome-devtools-mcp
+      - https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/2446cc747d575c314884db321b30896c317fc326/README.md#L76-L77
+      - https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/2446cc747d575c314884db321b30896c317fc326/LICENSE#L1-L3
+      - https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/2446cc747d575c314884db321b30896c317fc326/README.md#L62-L66
+      - https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/2446cc747d575c314884db321b30896c317fc326/server.json
+      - https://api.github.com/repos/ChromeDevTools/chrome-devtools-mcp
+    notes: 'Rank 2 of 2286, score 30/30 (rank fill). Verdict: evaluate. Overlap: Same job as Playwright MCP (#112): browser control for agents. Chrome-only, with DevTools-level debugging that Playwright MCP does not expose. Platforms follow from the Node.js and Chrome requirements in the README; per-OS runs not verified.'
+  - name: browser-use/mcp
+    repo: https://github.com/browser-use/browser-use
+    stars: 123747
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: uv tool install browser-use==1.0.12 && browser-use --mcp
+    platforms:
+      - linux
+      - macos
+      - windows
+      - hosted
+    mcp: true
+    cli: true
+    track:
+      - A
+    kind: mcp-server
+    category: browser
+    commit: 68dd14f0b5203a086dac0f50acee6b3322e4bd7f
+    transport:
+      - stdio
+      - streamable-http
+    needs_account: false
+    env:
+      - BROWSER_USE_API_KEY
+    maintainer: vendor-official
+    last_push: '2026-12-16'
+    archived: false
+    stars_scope: monorepo
+    source:
+      - https://github.com/browser-use/browser-use
+      - https://github.com/browser-use/browser-use/blob/68dd14f0b5203a086dac0f50acee6b3322e4bd7f/README.md#L100-L105
+      - https://github.com/browser-use/browser-use/blob/68dd14f0b5203a086dac0f50acee6b3322e4bd7f/pyproject.toml#L7
+      - https://github.com/browser-use/browser-use/blob/68dd14f0b5203a086dac0f50acee6b3322e4bd7f/server.json
+      - https://github.com/browser-use/browser-use/blob/68dd14f0b5203a086dac0f50acee6b3322e4bd7f/README.md#L88-L90
+      - https://api.github.com/repos/browser-use/browser-use
+    notes: 'Rank 3 of 2286, score 29/30 (rank fill). Verdict: watch. Overlap: Overlaps Playwright MCP (#112) and chrome-devtools-mcp, with a coarser single-tool interface. Stars are the browser-use monorepo total. streamable-http is the hosted Browser Use Cloud endpoint (server.json). Platforms follow from Python 3.11+; per-OS runs not verified.'
+  - name: lightpanda
+    repo: https://github.com/lightpanda-io/browser
+    stars: 43437
+    stars_checked: '2026-12-17'
+    license: AGPL-3.0
+    license_class: osi
+    install: curl -fsSL https://pkg.lightpanda.io/install.sh | bash && lightpanda mcp
+    platforms:
+      - linux
+      - macos
+      - wsl2
+    mcp: true
+    cli: true
+    track:
+      - A
+    kind: mcp-server
+    category: browser
+    commit: dcd68d4756d6f50650ea5cb71326a88c65aeafed
+    transport:
+      - stdio
+      - streamable-http
+    needs_account: false
+    env: []
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/lightpanda-io/browser
+      - https://github.com/lightpanda-io/browser/blob/dcd68d4756d6f50650ea5cb71326a88c65aeafed/README.md#L51-L54
+      - https://github.com/lightpanda-io/browser/blob/dcd68d4756d6f50650ea5cb71326a88c65aeafed/LICENSE#L1-L3
+      - https://github.com/lightpanda-io/browser/blob/dcd68d4756d6f50650ea5cb71326a88c65aeafed/README.md#L186-L200
+      - https://github.com/lightpanda-io/browser/blob/dcd68d4756d6f50650ea5cb71326a88c65aeafed/README.md#L209-L215
+      - https://api.github.com/repos/lightpanda-io/browser
+    notes: 'Rank 4 of 2286, score 29/30 (rank fill). Verdict: watch. Overlap: Overlaps Playwright MCP (#112) and chrome-devtools-mcp as the browser backend. Windows only through WSL2 (README L51). Transport over a port is JSON-RPC POST to /mcp with Mcp-Session-Id, recorded as streamable-http.'
+  - name: playwright-mcp
+    repo: https://github.com/microsoft/playwright-mcp
+    stars: 41163
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: npx @playwright/mcp@latest
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: browser
+    commit: 8725bb0ab6791d126c60561ba9c78b2782fe7779
+    transport:
+      - stdio
+      - streamable-http
+      - sse
+    needs_account: false
+    env: []
+    maintainer: vendor-official
+    last_push: '2026-12-15'
+    archived: false
+    stars_scope: repo
+    related_issue: '#112'
+    source:
+      - https://github.com/microsoft/playwright-mcp
+      - https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/README.md#L101
+      - https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/LICENSE#L1-L3
+      - https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/README.md#L876-L883
+      - https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/README.md#L905-L925
+      - https://github.com/microsoft/playwright-mcp/blob/8725bb0ab6791d126c60561ba9c78b2782fe7779/server.json
+      - https://api.github.com/repos/microsoft/playwright-mcp
+    notes: 'Rank 5 of 2286, score 29/30 (rank fill). Verdict: evaluate. Overlap: This is #112. chrome-devtools-mcp, browser-use and lightpanda cover parts of the same ground. --port enables HTTP transport (README L876-L883; option table describes SSE and MCP transports).'
+  - name: context7
+    repo: https://github.com/upstash/context7
+    stars: 66545
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: npx -y @upstash/context7-mcp --api-key YOUR_API_KEY
+    platforms:
+      - linux
+      - macos
+      - windows
+      - hosted
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: docs
+    commit: 927e4d467e5872c940a6425d4a061998942f517d
+    transport:
+      - stdio
+      - streamable-http
+    needs_account: false
+    env:
+      - CONTEXT7_API_KEY
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: monorepo
+    related_issue: '#115'
+    source:
+      - https://github.com/upstash/context7
+      - https://github.com/upstash/context7/blob/927e4d467e5872c940a6425d4a061998942f517d/README.md#L122-L130
+      - https://github.com/upstash/context7/blob/927e4d467e5872c940a6425d4a061998942f517d/packages/mcp/package.json#L35
+      - https://github.com/upstash/context7/blob/927e4d467e5872c940a6425d4a061998942f517d/README.md#L44-L59
+      - https://github.com/upstash/context7/blob/927e4d467e5872c940a6425d4a061998942f517d/server.json
+      - https://api.github.com/repos/upstash/context7
+    notes: 'Rank 7 of 2286, score 28/30 (rank fill). Verdict: evaluate. Overlap: This is #115. AWS and Cloudflare docs servers are vendor-specific subsets of the same job. README L44 states the API backend, parsing and crawling engines are private. Platforms follow from npx; the hosted endpoint is the documented default.'
+  - name: codebase-memory-mcp
+    repo: https://github.com/DeusData/codebase-memory-mcp
+    stars: 50105
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: curl -fsSL https://raw.githubusercontent.com/DeusData/codebase-memory-mcp/main/install.sh | bash
+    platforms:
+      - linux
+      - macos
+      - windows
+    mcp: true
+    cli: true
+    track:
+      - A
+    kind: mcp-server
+    category: devtools
+    commit: 9d0be54803cf9abebfbc14646dffc6a5ada0633a
+    transport:
+      - stdio
+    needs_account: false
+    env: []
+    maintainer: org
+    last_push: '2026-12-16'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/DeusData/codebase-memory-mcp
+      - https://github.com/DeusData/codebase-memory-mcp/blob/9d0be54803cf9abebfbc14646dffc6a5ada0633a/README.md#L73
+      - https://github.com/DeusData/codebase-memory-mcp/blob/9d0be54803cf9abebfbc14646dffc6a5ada0633a/LICENSE#L1-L3
+      - https://github.com/DeusData/codebase-memory-mcp/blob/9d0be54803cf9abebfbc14646dffc6a5ada0633a/README.md#L12
+      - https://github.com/DeusData/codebase-memory-mcp/blob/9d0be54803cf9abebfbc14646dffc6a5ada0633a/README.md#L618
+      - https://github.com/DeusData/codebase-memory-mcp/blob/9d0be54803cf9abebfbc14646dffc6a5ada0633a/server.json
+      - https://api.github.com/repos/DeusData/codebase-memory-mcp
+    notes: 'Rank 9 of 2286, score 27/30 (rank fill). Verdict: evaluate. Overlap: Name aside, this is code intelligence, not the shelf `memory` server. Overlaps serena. Also published to npm and PyPI (server.json). Owner type is inferred from the LICENSE holder (DeusData).'
+  - name: serena
+    repo: https://github.com/oraios/serena
+    stars: 32317
+    stars_checked: '2026-12-17'
+    license: GPL-3.0-or-later
+    license_class: osi
+    install: uv tool install -p 3.13 serena-agent
+    platforms:
+      - linux
+      - macos
+      - windows
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: devtools
+    commit: 15c49a362957deeb31adacabe482ec1e32b1667c
+    transport:
+      - stdio
+    needs_account: false
+    env: []
+    maintainer: org
+    last_push: '2026-12-14'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/oraios/serena
+      - https://github.com/oraios/serena/blob/15c49a362957deeb31adacabe482ec1e32b1667c/README.md#L226-L228
+      - https://github.com/oraios/serena/blob/15c49a362957deeb31adacabe482ec1e32b1667c/pyproject.toml#L12
+      - https://github.com/oraios/serena/blob/15c49a362957deeb31adacabe482ec1e32b1667c/LICENSE#L1-L5
+      - https://github.com/oraios/serena/blob/15c49a362957deeb31adacabe482ec1e32b1667c/server.json
+      - https://api.github.com/repos/oraios/serena
+    notes: 'Rank 11 of 2286, score 27/30 (rank fill). Verdict: watch. Overlap: Overlaps codebase-memory-mcp on code navigation. SolidLSP is MIT; the Serena application is GPL-3.0-or-later (LICENSE L1-L5). Platforms follow from uv; per-OS runs not verified.'
+  - name: mcp-toolbox
+    repo: https://github.com/googleapis/mcp-toolbox
+    stars: 17283
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: npx -y @toolbox-sdk/server --prebuilt=postgres --stdio
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: database
+    commit: 762caf9e2b24345316432a2e6abb4cac071b4581
+    transport:
+      - stdio
+      - streamable-http
+    needs_account: false
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/googleapis/mcp-toolbox
+      - https://github.com/googleapis/mcp-toolbox/blob/762caf9e2b24345316432a2e6abb4cac071b4581/README.md#L78-L92
+      - https://github.com/googleapis/mcp-toolbox/blob/762caf9e2b24345316432a2e6abb4cac071b4581/LICENSE#L1-L3
+      - https://github.com/googleapis/mcp-toolbox/blob/762caf9e2b24345316432a2e6abb4cac071b4581/README.md#L381
+      - https://github.com/googleapis/mcp-toolbox/blob/762caf9e2b24345316432a2e6abb4cac071b4581/README.md#L393
+      - https://github.com/googleapis/mcp-toolbox/blob/762caf9e2b24345316432a2e6abb4cac071b4581/README.md#L448
+      - https://github.com/googleapis/mcp-toolbox/blob/762caf9e2b24345316432a2e6abb4cac071b4581/server.json
+      - https://api.github.com/repos/googleapis/mcp-toolbox
+    notes: 'Rank 12 of 2286, score 27/30 (rank fill). Verdict: evaluate. Overlap: Overlaps mongodb-mcp-server and mcp-clickhouse for those engines. Install paths: npx, brew, go install, Docker image (README L381, L393, L448). env omitted because the variable names live in the external prebuilt reference.'
+  - name: aws-documentation-mcp-server
+    repo: https://github.com/awslabs/mcp
+    stars: 10036
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: uvx awslabs.aws-documentation-mcp-server@latest
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: docs
+    commit: 6138d154f27e3a4f5a8665427cee864de14ef3d1
+    transport:
+      - stdio
+    needs_account: false
+    env:
+      - FASTMCP_LOG_LEVEL
+      - AWS_DOCUMENTATION_PARTITION
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: monorepo
+    source:
+      - https://github.com/awslabs/mcp
+      - https://github.com/awslabs/mcp/blob/6138d154f27e3a4f5a8665427cee864de14ef3d1/src/aws-documentation-mcp-server/README.md#L31-L44
+      - https://github.com/awslabs/mcp/blob/6138d154f27e3a4f5a8665427cee864de14ef3d1/LICENSE#L1-L3
+      - https://github.com/awslabs/mcp/blob/6138d154f27e3a4f5a8665427cee864de14ef3d1/src/aws-documentation-mcp-server/README.md#L82
+      - https://github.com/awslabs/mcp/blob/6138d154f27e3a4f5a8665427cee864de14ef3d1/src/aws-documentation-mcp-server/README.md#L88-L104
+      - https://api.github.com/repos/awslabs/mcp
+    notes: 'Rank 13 of 2286, score 26/30 (rank fill). Verdict: watch. Overlap: Vendor-specific subset of Context7 (#115). Shares the awslabs monorepo with about 60 other AWS servers in the long list. Stars are the awslabs/mcp monorepo total. One server per repository is shortlisted.'
+  - name: mcp-server-qdrant
+    repo: https://github.com/qdrant/mcp-server-qdrant
+    stars: 1591
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: QDRANT_URL="http://localhost:6333" COLLECTION_NAME="my-collection" EMBEDDING_MODEL="sentence-transformers/all-MiniLM-L6-v2" uvx mcp-server-qdrant
+    platforms:
+      - linux
+      - macos
+      - windows
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: database
+    commit: f161fe03b3f577dfae09d999039d57f76e6ff216
+    transport:
+      - stdio
+      - sse
+      - streamable-http
+    needs_account: false
+    env:
+      - QDRANT_URL
+      - QDRANT_API_KEY
+      - QDRANT_LOCAL_PATH
+      - COLLECTION_NAME
+      - EMBEDDING_PROVIDER
+      - EMBEDDING_MODEL
+    maintainer: vendor-official
+    last_push: '2026-12-04'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/qdrant/mcp-server-qdrant
+      - https://github.com/qdrant/mcp-server-qdrant/blob/f161fe03b3f577dfae09d999039d57f76e6ff216/README.md#L86-L91
+      - https://github.com/qdrant/mcp-server-qdrant/blob/f161fe03b3f577dfae09d999039d57f76e6ff216/LICENSE#L1-L3
+      - https://github.com/qdrant/mcp-server-qdrant/blob/f161fe03b3f577dfae09d999039d57f76e6ff216/README.md#L39-L56
+      - https://github.com/qdrant/mcp-server-qdrant/blob/f161fe03b3f577dfae09d999039d57f76e6ff216/README.md#L95-L109
+      - https://api.github.com/repos/qdrant/mcp-server-qdrant
+    notes: 'Rank 16 of 2286, score 26/30 (rank fill). Verdict: watch. Overlap: Semantic memory: overlaps the shelf `memory` server, engram and uteke. Platforms follow from uvx; per-OS runs not verified.'
+  - name: cloudflare-docs
+    repo: https://github.com/cloudflare/mcp-server-cloudflare
+    stars: 4544
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: https://docs.mcp.cloudflare.com/mcp (remote; no install)
+    platforms:
+      - hosted
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: docs
+    commit: a21972e219289337731a066befb5c66886b9ce7b
+    transport:
+      - streamable-http
+    needs_account: false
+    env: []
+    maintainer: vendor-official
+    last_push: '2026-10-22'
+    archived: false
+    stars_scope: monorepo
+    source:
+      - https://github.com/cloudflare/mcp-server-cloudflare
+      - https://github.com/cloudflare/mcp-server-cloudflare/blob/a21972e219289337731a066befb5c66886b9ce7b/apps/docs-ai-search/README.md#L25-L29
+      - https://github.com/cloudflare/mcp-server-cloudflare/blob/a21972e219289337731a066befb5c66886b9ce7b/LICENSE#L1-L3
+      - https://github.com/cloudflare/mcp-server-cloudflare/blob/a21972e219289337731a066befb5c66886b9ce7b/README.md#L14
+      - https://api.github.com/repos/cloudflare/mcp-server-cloudflare
+    notes: 'Rank 20 of 2286, score 25/30 (rank fill). Verdict: skip. Overlap: Vendor-specific subset of Context7 (#115). Same repository as 15 other Cloudflare servers in the long list. Stars are the mcp-server-cloudflare monorepo total. The retired /sse URL returns 410 (README).'
+  - name: mcp-grafana
+    repo: https://github.com/grafana/mcp-grafana
+    stars: 3792
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: uvx mcp-grafana
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+      - hosted
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: cloud
+    commit: db83813563ceae0278b678a3430bf499ed3d1aaa
+    transport:
+      - stdio
+      - sse
+      - streamable-http
+    needs_account: true
+    env:
+      - GRAFANA_URL
+      - GRAFANA_SERVICE_ACCOUNT_TOKEN
+      - GRAFANA_USERNAME
+      - GRAFANA_PASSWORD
+      - GRAFANA_ORG_ID
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/grafana/mcp-grafana
+      - https://github.com/grafana/mcp-grafana/blob/db83813563ceae0278b678a3430bf499ed3d1aaa/README.md#L14-L30
+      - https://github.com/grafana/mcp-grafana/blob/db83813563ceae0278b678a3430bf499ed3d1aaa/LICENSE#L1-L3
+      - https://github.com/grafana/mcp-grafana/blob/db83813563ceae0278b678a3430bf499ed3d1aaa/README.md#L534-L538
+      - https://github.com/grafana/mcp-grafana/blob/db83813563ceae0278b678a3430bf499ed3d1aaa/server.json
+      - https://api.github.com/repos/grafana/mcp-grafana
+    notes: 'Rank 21 of 2286, score 25/30 (rank fill). Verdict: evaluate. Overlap: None on the shelf. needs_account means a Grafana credential, which can be on a self-hosted instance.'
+  - name: mongodb-mcp-server
+    repo: https://github.com/mongodb-js/mongodb-mcp-server
+    stars: 1173
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: npx -y mongodb-mcp-server@latest --readOnly
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: database
+    commit: 560c40651001ce422c88f95b05c6d6d02a87d50d
+    transport:
+      - stdio
+      - streamable-http
+    needs_account: false
+    env:
+      - MDB_MCP_CONNECTION_STRING
+      - MDB_MCP_API_CLIENT_ID
+      - MDB_MCP_API_CLIENT_SECRET
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/mongodb-js/mongodb-mcp-server
+      - https://github.com/mongodb-js/mongodb-mcp-server/blob/560c40651001ce422c88f95b05c6d6d02a87d50d/README.md#L112-L127
+      - https://github.com/mongodb-js/mongodb-mcp-server/blob/560c40651001ce422c88f95b05c6d6d02a87d50d/LICENSE#L1-L3
+      - https://github.com/mongodb-js/mongodb-mcp-server/blob/560c40651001ce422c88f95b05c6d6d02a87d50d/README.md#L37
+      - https://github.com/mongodb-js/mongodb-mcp-server/blob/560c40651001ce422c88f95b05c6d6d02a87d50d/README.md#L139
+      - https://github.com/mongodb-js/mongodb-mcp-server/blob/560c40651001ce422c88f95b05c6d6d02a87d50d/README.md#L209
+      - https://api.github.com/repos/mongodb-js/mongodb-mcp-server
+    notes: 'Rank 23 of 2286, score 25/30 (rank fill). Verdict: evaluate. Overlap: Pairs with the shelf `mongo-meilisearch` database stack (no MCP server for it today). HTTP transport options are documented in the configuration table (MDB_MCP_HTTP_* rows).'
+  - name: mcp-clickhouse
+    repo: https://github.com/ClickHouse/mcp-clickhouse
+    stars: 934
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: uv run --with mcp-clickhouse --python 3.12 mcp-clickhouse
+    platforms:
+      - linux
+      - macos
+      - windows
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: database
+    commit: df7da491cf31f276824e3920f886c3352278ce69
+    transport:
+      - stdio
+      - sse
+      - streamable-http
+    needs_account: false
+    env:
+      - CLICKHOUSE_HOST
+      - CLICKHOUSE_PORT
+      - CLICKHOUSE_USER
+      - CLICKHOUSE_PASSWORD
+      - CLICKHOUSE_ROLE
+      - CLICKHOUSE_SECURE
+      - CLICKHOUSE_VERIFY
+      - CLICKHOUSE_CONNECT_TIMEOUT
+    maintainer: vendor-official
+    last_push: '2026-12-11'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/ClickHouse/mcp-clickhouse
+      - https://github.com/ClickHouse/mcp-clickhouse/blob/df7da491cf31f276824e3920f886c3352278ce69/README.md#L445-L468
+      - https://github.com/ClickHouse/mcp-clickhouse/blob/df7da491cf31f276824e3920f886c3352278ce69/LICENSE#L1-L3
+      - https://github.com/ClickHouse/mcp-clickhouse/blob/df7da491cf31f276824e3920f886c3352278ce69/README.md#L183-L193
+      - https://github.com/ClickHouse/mcp-clickhouse/blob/df7da491cf31f276824e3920f886c3352278ce69/README.md#L606
+      - https://api.github.com/repos/ClickHouse/mcp-clickhouse
+    notes: 'Rank 24 of 2286, score 25/30 (rank fill). Verdict: watch. Overlap: mcp-toolbox covers several SQL engines; this one is ClickHouse-specific. Transport names from the health-check section (HTTP or SSE). Platforms follow from uv; per-OS runs not verified.'
+  - name: apify-mcp-server
+    repo: https://github.com/apify/apify-mcp-server
+    stars: 21264
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: npx -y @apify/actors-mcp-server
+    platforms:
+      - linux
+      - macos
+      - windows
+      - hosted
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: search
+    commit: c9cb2b2dbeb9768bc5c4853a0d62e9a67d99241f
+    transport:
+      - stdio
+      - streamable-http
+    needs_account: true
+    env:
+      - APIFY_TOKEN
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/apify/apify-mcp-server
+      - https://github.com/apify/apify-mcp-server/blob/c9cb2b2dbeb9768bc5c4853a0d62e9a67d99241f/README.md#L158-L172
+      - https://github.com/apify/apify-mcp-server/blob/c9cb2b2dbeb9768bc5c4853a0d62e9a67d99241f/LICENSE.md#L1-L3
+      - https://github.com/apify/apify-mcp-server/blob/c9cb2b2dbeb9768bc5c4853a0d62e9a67d99241f/README.md#L59
+      - https://github.com/apify/apify-mcp-server/blob/c9cb2b2dbeb9768bc5c4853a0d62e9a67d99241f/README.md#L186-L191
+      - https://github.com/apify/apify-mcp-server/blob/c9cb2b2dbeb9768bc5c4853a0d62e9a67d99241f/README.md#L405-L415
+      - https://github.com/apify/apify-mcp-server/blob/c9cb2b2dbeb9768bc5c4853a0d62e9a67d99241f/server.json
+      - https://api.github.com/repos/apify/apify-mcp-server
+    notes: 'Rank 30 of 2286, score 24/30 (rank fill). Verdict: watch. Overlap: Overlaps the shelf `fetch` server for simple pages. Local stdio server requires Node.js 22 or later (README L160). Disable telemetry with TELEMETRY_ENABLED=false.'
+  - name: exa-mcp-server
+    repo: https://github.com/exa-labs/exa-mcp-server
+    stars: 5344
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: codex mcp add exa --url https://mcp.exa.ai/mcp
+    platforms:
+      - hosted
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: search
+    commit: bbe98d3bafe9f6ed08e76d549e6947c34775296b
+    transport:
+      - streamable-http
+    needs_account: false
+    env: []
+    maintainer: vendor-official
+    last_push: '2026-12-13'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/exa-labs/exa-mcp-server
+      - https://github.com/exa-labs/exa-mcp-server/blob/bbe98d3bafe9f6ed08e76d549e6947c34775296b/README.md#L50-L68
+      - https://github.com/exa-labs/exa-mcp-server/blob/bbe98d3bafe9f6ed08e76d549e6947c34775296b/LICENSE#L1-L3
+      - https://github.com/exa-labs/exa-mcp-server/blob/bbe98d3bafe9f6ed08e76d549e6947c34775296b/README.md#L136-L140
+      - https://github.com/exa-labs/exa-mcp-server/blob/bbe98d3bafe9f6ed08e76d549e6947c34775296b/server.json
+      - https://api.github.com/repos/exa-labs/exa-mcp-server
+    notes: 'Rank 37 of 2286, score 24/30 (rank fill). Verdict: watch. Overlap: Overlaps the shelf `fetch` server for page retrieval; adds search. The README documents only the hosted endpoint; the package ships a stdio build used for development.'
+  - name: notion-mcp-server
+    repo: https://github.com/makenotion/notion-mcp-server
+    stars: 4754
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: npx -y @notionhq/notion-mcp-server
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: docs
+    commit: a4c90f62901780cf5c3a6a98a78bcc69aa67a1f7
+    transport:
+      - stdio
+      - streamable-http
+    needs_account: true
+    env:
+      - NOTION_TOKEN
+    maintainer: vendor-official
+    last_push: '2026-12-10'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/makenotion/notion-mcp-server
+      - https://github.com/makenotion/notion-mcp-server/blob/a4c90f62901780cf5c3a6a98a78bcc69aa67a1f7/README.md#L138-L152
+      - https://github.com/makenotion/notion-mcp-server/blob/a4c90f62901780cf5c3a6a98a78bcc69aa67a1f7/LICENSE#L1-L3
+      - https://github.com/makenotion/notion-mcp-server/blob/a4c90f62901780cf5c3a6a98a78bcc69aa67a1f7/README.md#L5-L35
+      - https://github.com/makenotion/notion-mcp-server/blob/a4c90f62901780cf5c3a6a98a78bcc69aa67a1f7/README.md#L225-L245
+      - https://api.github.com/repos/makenotion/notion-mcp-server
+    notes: 'Rank 38 of 2286, score 24/30 (rank fill). Verdict: skip. Overlap: None on the shelf; managers'' notes and docs. Docker images documented (README L225-L245).'
+  - name: DebugMCP
+    repo: https://github.com/microsoft/DebugMCP
+    stars: 599
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: npm install --global debugmcp
+    platforms:
+      - linux
+      - macos
+      - windows
+    mcp: true
+    cli: true
+    track:
+      - A
+    kind: mcp-server
+    category: devtools
+    commit: d0b4a334a6a3d8d600c5aa75ec60d9de272af3c4
+    transport:
+      - stdio
+    needs_account: false
+    env: []
+    maintainer: org
+    last_push: '2026-12-09'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/microsoft/DebugMCP
+      - https://github.com/microsoft/DebugMCP/blob/d0b4a334a6a3d8d600c5aa75ec60d9de272af3c4/README.md#L160
+      - https://github.com/microsoft/DebugMCP/blob/d0b4a334a6a3d8d600c5aa75ec60d9de272af3c4/LICENSE.txt#L1-L3
+      - https://github.com/microsoft/DebugMCP/blob/d0b4a334a6a3d8d600c5aa75ec60d9de272af3c4/README.md#L38
+      - https://github.com/microsoft/DebugMCP/blob/d0b4a334a6a3d8d600c5aa75ec60d9de272af3c4/README.md#L199-L204
+      - https://github.com/microsoft/DebugMCP/blob/d0b4a334a6a3d8d600c5aa75ec60d9de272af3c4/README.md#L214-L226
+      - https://api.github.com/repos/microsoft/DebugMCP
+    notes: 'Rank 45 of 2286, score 24/30 (rank fill). Verdict: watch. Overlap: None on the shelf. Published from the microsoft organization; the VS Code extension publisher is an individual (package.json). The VS Code extension uses an HTTP entry; the standalone CLI is stdio.'
+  - name: DesktopCommanderMCP
+    repo: https://github.com/wonderwhy-er/DesktopCommanderMCP
+    stars: 10634
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: npx -y @wonderwhy-er/desktop-commander@latest
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: filesystem
+    commit: 31b85a4d8aee5ff63b35ba0b48a6de2d958ee410
+    transport:
+      - stdio
+    needs_account: false
+    env: []
+    maintainer: individual
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/wonderwhy-er/DesktopCommanderMCP
+      - https://github.com/wonderwhy-er/DesktopCommanderMCP/blob/31b85a4d8aee5ff63b35ba0b48a6de2d958ee410/README.md#L370
+      - https://github.com/wonderwhy-er/DesktopCommanderMCP/blob/31b85a4d8aee5ff63b35ba0b48a6de2d958ee410/LICENSE#L1-L3
+      - https://github.com/wonderwhy-er/DesktopCommanderMCP/blob/31b85a4d8aee5ff63b35ba0b48a6de2d958ee410/README.md#L94-L104
+      - https://github.com/wonderwhy-er/DesktopCommanderMCP/blob/31b85a4d8aee5ff63b35ba0b48a6de2d958ee410/README.md#L199-L205
+      - https://github.com/wonderwhy-er/DesktopCommanderMCP/blob/31b85a4d8aee5ff63b35ba0b48a6de2d958ee410/server.json
+      - https://api.github.com/repos/wonderwhy-er/DesktopCommanderMCP
+    notes: 'Rank 57 of 2286, score 23/30 (rank fill). Verdict: skip. Overlap: Overlaps the default shelf `filesystem` server and adds shell execution. Docker installer documented (README L199-L205). The hosted relay (desktop-commander/remote-desktop-commander) is a separate long-list row.'
+  - name: engram
+    repo: https://github.com/Gentleman-Programming/engram
+    stars: 8596
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: brew install gentleman-programming/tap/engram && engram setup claude-code
+    platforms:
+      - linux
+      - macos
+      - windows
+    mcp: true
+    cli: true
+    track:
+      - A
+    kind: mcp-server
+    category: memory
+    commit: f575a0bbf96fb61a01fa94e8f59642d67cdc544c
+    transport:
+      - stdio
+    needs_account: false
+    env:
+      - ENGRAM_DATA_DIR
+    maintainer: individual
+    last_push: '2026-12-16'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/Gentleman-Programming/engram
+      - https://github.com/Gentleman-Programming/engram/blob/f575a0bbf96fb61a01fa94e8f59642d67cdc544c/README.md#L214-L226
+      - https://github.com/Gentleman-Programming/engram/blob/f575a0bbf96fb61a01fa94e8f59642d67cdc544c/LICENSE#L1-L3
+      - https://github.com/Gentleman-Programming/engram/blob/f575a0bbf96fb61a01fa94e8f59642d67cdc544c/README.md#L16
+      - https://github.com/Gentleman-Programming/engram/blob/f575a0bbf96fb61a01fa94e8f59642d67cdc544c/README.md#L120
+      - https://github.com/Gentleman-Programming/engram/blob/f575a0bbf96fb61a01fa94e8f59642d67cdc544c/README.md#L130
+      - https://api.github.com/repos/Gentleman-Programming/engram
+    notes: 'Rank 62 of 2286, score 23/30 (rank fill). Verdict: evaluate. Overlap: Same role as the shelf `memory` server, with search and session history; uteke and Qdrant overlap. Owner account is an organization name; the LICENSE holder is an individual, recorded as individual.'
+  - name: jina-mcp
+    repo: https://github.com/jina-ai/MCP
+    stars: 942
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: 'claude mcp add -s user --transport http jina https://mcp.jina.ai/v1 --header "Authorization: Bearer ${JINA_API_KEY}"'
+    platforms:
+      - hosted
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: search
+    commit: ea60be52a30e3e34ddb1b8b2f7ddd185f5af4a9b
+    transport:
+      - streamable-http
+    needs_account: false
+    env:
+      - JINA_API_KEY
+    maintainer: vendor-official
+    last_push: '2026-12-16'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/jina-ai/MCP
+      - https://github.com/jina-ai/MCP/blob/ea60be52a30e3e34ddb1b8b2f7ddd185f5af4a9b/README.md#L25-L29
+      - https://github.com/jina-ai/MCP/blob/ea60be52a30e3e34ddb1b8b2f7ddd185f5af4a9b/LICENSE#L1-L3
+      - https://github.com/jina-ai/MCP/blob/ea60be52a30e3e34ddb1b8b2f7ddd185f5af4a9b/README.md#L7-L20
+      - https://api.github.com/repos/jina-ai/MCP
+    notes: 'Rank 82 of 2286, score 23/30 (rank fill). Verdict: watch. Overlap: Overlaps the shelf `fetch` server (URL to Markdown) and Exa. Stars are low (942) but the vendor maintains it.'
+  - name: uteke
+    repo: https://github.com/codecoradev/uteke
+    stars: 338
+    stars_checked: '2026-12-17'
+    license: Apache-2.0
+    license_class: osi
+    install: curl -sSL https://codecora.dev/uteke/install | sh
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: true
+    track:
+      - A
+    kind: mcp-server
+    category: memory
+    commit: 2d9343e7382219a1b205a6487b5500cd1e4a680f
+    transport:
+      - stdio
+    needs_account: false
+    env: []
+    maintainer: org
+    last_push: '2026-12-15'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/codecoradev/uteke
+      - https://github.com/codecoradev/uteke/blob/2d9343e7382219a1b205a6487b5500cd1e4a680f/README.md#L34-L38
+      - https://github.com/codecoradev/uteke/blob/2d9343e7382219a1b205a6487b5500cd1e4a680f/LICENSE#L1-L3
+      - https://github.com/codecoradev/uteke/blob/2d9343e7382219a1b205a6487b5500cd1e4a680f/README.md#L52-L59
+      - https://github.com/codecoradev/uteke/blob/2d9343e7382219a1b205a6487b5500cd1e4a680f/README.md#L72-L76
+      - https://api.github.com/repos/codecoradev/uteke
+    notes: 'Rank 95 of 2286, score 23/30 (rank fill). Verdict: watch. Overlap: Same role as the shelf `memory` server and engram. Docker image listed in the README badges; Windows via release binary or PowerShell installer (README L74-L75).'
+  - name: Azure.Mcp.Server
+    repo: https://github.com/microsoft/mcp
+    stars: 3943
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: npx -y @azure/mcp@latest server start
+    platforms:
+      - linux
+      - macos
+      - windows
+    mcp: true
+    cli: false
+    track:
+      - A
+    kind: mcp-server
+    category: cloud
+    commit: dd5ab8c9ebb6132086920b695d4422ace8f30fba
+    transport:
+      - stdio
+    needs_account: true
+    env: []
+    maintainer: vendor-official
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: monorepo
+    source:
+      - https://github.com/microsoft/mcp
+      - https://github.com/microsoft/mcp/blob/dd5ab8c9ebb6132086920b695d4422ace8f30fba/servers/Azure.Mcp.Server/README.md#L169-L177
+      - https://github.com/microsoft/mcp/blob/dd5ab8c9ebb6132086920b695d4422ace8f30fba/LICENSE#L1-L3
+      - https://github.com/microsoft/mcp/blob/dd5ab8c9ebb6132086920b695d4422ace8f30fba/servers/Azure.Mcp.Server/README.md#L121
+      - https://github.com/microsoft/mcp/blob/dd5ab8c9ebb6132086920b695d4422ace8f30fba/servers/Azure.Mcp.Server/README.md#L252-L262
+      - https://github.com/microsoft/mcp/blob/dd5ab8c9ebb6132086920b695d4422ace8f30fba/servers/Azure.Mcp.Server/server.json
+      - https://api.github.com/repos/microsoft/mcp
+    notes: 'Rank 190 of 2286, score 22/30 (rank fill). Verdict: watch. Overlap: None on the shelf; the Track C `az` CLI covers the same account from the terminal. Also published for NuGet (dnx) and PyPI (uvx) per server.json. Stars are the microsoft/mcp monorepo total. env omitted: credentials come from the Azure credential chain.'
+  - name: mcp_agent_mail_rust
+    repo: https://github.com/Dicklesworthstone/mcp_agent_mail_rust
+    stars: 326
+    stars_checked: '2026-12-17'
+    license: MIT
+    license_class: osi
+    install: curl -fsSL "https://raw.githubusercontent.com/Dicklesworthstone/mcp_agent_mail_rust/main/install.sh?$(date +%s)" | bash
+    platforms:
+      - linux
+      - macos
+      - windows
+      - docker
+    mcp: true
+    cli: true
+    track:
+      - A
+    kind: mcp-server
+    category: comms
+    commit: b9d4c0f72ecd102b23d37bd5e0c2463ff8f0c326
+    transport:
+      - stdio
+      - streamable-http
+    needs_account: false
+    env:
+      - HTTP_BEARER_TOKEN
+    maintainer: individual
+    last_push: '2026-12-17'
+    archived: false
+    stars_scope: repo
+    source:
+      - https://github.com/Dicklesworthstone/mcp_agent_mail_rust
+      - https://github.com/Dicklesworthstone/mcp_agent_mail_rust/blob/b9d4c0f72ecd102b23d37bd5e0c2463ff8f0c326/README.md#L25
+      - https://github.com/Dicklesworthstone/mcp_agent_mail_rust/blob/b9d4c0f72ecd102b23d37bd5e0c2463ff8f0c326/LICENSE#L1-L3
+      - https://github.com/Dicklesworthstone/mcp_agent_mail_rust/blob/b9d4c0f72ecd102b23d37bd5e0c2463ff8f0c326/README.md#L28-L29
+      - https://github.com/Dicklesworthstone/mcp_agent_mail_rust/blob/b9d4c0f72ecd102b23d37bd5e0c2463ff8f0c326/README.md#L319-L322
+      - https://github.com/Dicklesworthstone/mcp_agent_mail_rust/blob/b9d4c0f72ecd102b23d37bd5e0c2463ff8f0c326/README.md#L346-L356
+      - https://github.com/Dicklesworthstone/mcp_agent_mail_rust/blob/b9d4c0f72ecd102b23d37bd5e0c2463ff8f0c326/README.md#L494-L512
+      - https://api.github.com/repos/Dicklesworthstone/mcp_agent_mail_rust
+    notes: 'Rank 488 of 2286, score 20/30 (category floor). Verdict: watch. Overlap: None on the shelf; it is agent-to-agent comms, not Slack or email. Installer needs minisign on PATH (README L28-L29). Chosen by the one-per-category floor: no human-channel comms server cleared the gate above it.'
+excluded: []
