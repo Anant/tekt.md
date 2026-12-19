@@ -821,7 +821,7 @@ candidates:
     stars_checked: '2026-12-17'
     license: Apache-2.0
     license_class: osi
-    install: curl -sSL codecora.dev/uteke/install | sh
+    install: curl -sSL https://codecora.dev/uteke/install | sh
     platforms:
       - linux
       - macos
